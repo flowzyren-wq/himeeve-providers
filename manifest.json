@@ -45,6 +45,36 @@
     "notes": "Anime fallback #2 with rich synopsis, genres & episode counts (info only)."
   },
   {
+    "display_name": "Studio Ghibli API (Anime)",
+    "value": "ghibliAnime",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "anime",
+    "priority": 4,
+    "source": "public-api",
+    "baseUrl": "https://ghibliapi.vercel.app",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": false,
+    "notes": "Official-style Studio Ghibli film catalog with high-res posters, banners & scores (metadata only)."
+  },
+  {
+    "display_name": "Ani.Zip ID & Episode Mapper (Anime)",
+    "value": "aniZipMappings",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "anime",
+    "priority": 5,
+    "source": "public-api",
+    "baseUrl": "https://api.ani.zip",
+    "disabled": false,
+    "supportsSearch": false,
+    "supportsEpisodes": true,
+    "supportsStream": false,
+    "notes": "Cross-ID bridge (AniList <-> MAL <-> Kitsu <-> IMDb/TVDB) plus rich episode metadata."
+  },
+  {
     "display_name": "Cinemeta (Film & Series)",
     "value": "cinemetaFilm",
     "version": "1.0.0",
@@ -90,6 +120,36 @@
     "notes": "Legal public-domain feature films with direct playable MP4 streams."
   },
   {
+    "display_name": "Blender Open Movies (Film & Anim)",
+    "value": "blenderOpenMovies",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "film",
+    "priority": 4,
+    "source": "public-api",
+    "baseUrl": "https://video.blender.org",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "Legal CC-licensed HD open-source movies & animation with direct MP4/HLS streams."
+  },
+  {
+    "display_name": "IMDb Suggestion Search (Film)",
+    "value": "imdbSuggestion",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "film",
+    "priority": 5,
+    "source": "public-api",
+    "baseUrl": "https://v3.sg.media-imdb.com",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": false,
+    "notes": "Ultra-fast search fallback with high-res IMDb posters and IDs."
+  },
+  {
     "display_name": "Tokusatsu Catalog",
     "value": "tokuCatalog",
     "version": "1.0.0",
@@ -118,6 +178,21 @@
     "supportsEpisodes": false,
     "supportsStream": true,
     "notes": "Legal public-domain classic Kaiju/Tokusatsu (Gamera, Godzilla, Ultraman) with direct playable MP4 streams."
+  },
+  {
+    "display_name": "Tokusatsu Fandom Wiki (Kamen/Ultra/Sentai)",
+    "value": "tokuFandomWiki",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "tokusatsu",
+    "priority": 3,
+    "source": "public-api",
+    "baseUrl": "https://kamenrider.fandom.com/api.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": false,
+    "notes": "MediaWiki search API across Kamen Rider, Ultraman & Super Sentai encyclopedias (metadata/info)."
   },
   {
     "display_name": "Jikan MAL (Anime)",

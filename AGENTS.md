@@ -1,6 +1,6 @@
-# Vega App Provider - AI Agent Instructions
+# HimeEve App Provider - AI Agent Instructions
 
-You are an AI coding assistant helping a developer build a "Provider" (extension) for the Vega App.
+You are an AI coding assistant helping a developer build a "Provider" (extension) for the HimeEve App.
 A Provider is a scraping module that extracts catalog, metadata, streaming, and episode information from a specific movie/TV show streaming website.
 
 Follow these strict rules and conventions when creating or modifying a provider:
@@ -80,7 +80,7 @@ export const getEpisodes = async function ({ url, providerContext }): Promise<Ep
 ```
 
 ## 3. LinkList Rules (`meta.ts`)
-The `linkList` array in `meta.ts` tells the Vega app what media is available.
+The `linkList` array in `meta.ts` tells the HimeEve app what media is available.
 - For **Movies**: 
   ```ts
   linkList: [
@@ -99,7 +99,7 @@ The `linkList` array in `meta.ts` tells the Vega app what media is available.
     }
   ]
   ```
-- For **Series (Dynamic)**: If each season requires an extra HTTP request, OMIT `directLinks` entirely and provide an `episodesLink`. The Vega app will call `episodes.ts` using the `episodesLink` to load the episodes.
+- For **Series (Dynamic)**: If each season requires an extra HTTP request, OMIT `directLinks` entirely and provide an `episodesLink`. The HimeEve app will call `episodes.ts` using the `episodesLink` to load the episodes.
   ```ts
   linkList: [
     { title: "Season 1", episodesLink: season1Link },
@@ -108,11 +108,11 @@ The `linkList` array in `meta.ts` tells the Vega app what media is available.
   ```
 
 ## 4. Dependencies and Error Handling
-- Use `axios` and `cheerio` provided in `providerContext`. Do NOT use `fetch` or import cheerio globally, because the context objects are injected with special caching/interceptor logic by the Vega app.
+- Use `axios` and `cheerio` provided in `providerContext`. Do NOT use `fetch` or import cheerio globally, because the context objects are injected with special caching/interceptor logic by the HimeEve app.
 - Use `commonHeaders` from `providerContext` when making axios requests to avoid blocking.
 - When an extractor fails, you can use `throwProviderError(providerName, functionName, err)` to throw standard errors.
 
 ## 5. Bundling
 After modifying or creating a provider, it MUST be built using:
 `npm run build`
-This generates the CommonJS outputs into the `dist/` folder, which the Vega app consumes.
+This generates the CommonJS outputs into the `dist/` folder, which the HimeEve app consumes.

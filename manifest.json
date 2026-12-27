@@ -1,5 +1,311 @@
 [
   {
+    "display_name": "Blender Open Movies (HD HLS)",
+    "value": "blenderOpenMovies",
+    "version": "1.1.0",
+    "icon": "https://video.blender.org/lazy-static/previews/logo.png",
+    "type": "anime",
+    "role": "playable_stream",
+    "sourceType": "peertube_channel",
+    "origin": "https://video.blender.org",
+    "channel": "blender_open_movies",
+    "priority": 1,
+    "source": "verified_open",
+    "baseUrl": "https://video.blender.org/api/v1/video-channels/blender_open_movies/videos",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "CC-licensed HD/4K animated movies (SINGULARITY, Spring, WING IT!, Charge, Big Buck Bunny 4K) via adaptive HLS."
+  },
+  {
+    "display_name": "Archive Anime Klasik (PD)",
+    "value": "archiveJapaneseAnim",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/momotaro-sacred-sailors",
+    "type": "anime",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND year:[1915 TO 1946] AND (subject:\"japanese animation\" OR subject:\"anime\" OR title:Momotaro OR title:Namakura)",
+    "priority": 2,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "Public-domain pre-1946 Japanese anime films (Momotaro Sacred Sailors, Umi No Momotaro, Issunboushi)."
+  },
+  {
+    "display_name": "Kartun Klasik (Public Domain)",
+    "value": "archiveClassicCartoons",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/superman_eleventh_hour",
+    "type": "anime",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:classic_cartoons AND downloads:[5000 TO *]",
+    "priority": 3,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "81+ public-domain classic cartoons (Superman Fleischer, Betty Boop, Mighty Mouse, Gabby) with H.264 MP4."
+  },
+  {
+    "display_name": "Animasi & Shorts (Archive)",
+    "value": "archiveAnimation",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/HaveYouGotAnyCastles",
+    "type": "anime",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:animationandcartoons AND downloads:[5000 TO *]",
+    "priority": 4,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "1,300+ public-domain animated shorts and classics with direct H.264 MP4."
+  },
+  {
+    "display_name": "Film Klasik Gratis (Feature)",
+    "value": "archivePublicFilm",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/angel_and_the_badman",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:feature_films AND downloads:[100000 TO *]",
+    "priority": 1,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "733+ full public-domain feature films with H.264 MP4."
+  },
+  {
+    "display_name": "Film Noir Klasik",
+    "value": "archiveFilmNoir",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/99riverstreet1953usajohnpayneevelynkeyesbraddexterfilmnoirfullmovie",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:Film_Noir AND downloads:[10000 TO *]",
+    "priority": 2,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "349+ Film Noir full movies with H.264 MP4."
+  },
+  {
+    "display_name": "Sci-Fi & Horor Klasik",
+    "value": "archiveSciFiHorror",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/BloodyPitOfHorror",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:SciFi_Horror AND downloads:[10000 TO *]",
+    "priority": 3,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "453+ public-domain Sci-Fi & Horror movies with H.264 MP4."
+  },
+  {
+    "display_name": "Komedi Klasik",
+    "value": "archiveComedyFilms",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/CC_1914_10_26_DoughandDynamite",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:feature_films AND subject:comedy AND downloads:[10000 TO *]",
+    "priority": 4,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "596+ public-domain comedy films (Buster Keaton, Chaplin, dll.)."
+  },
+  {
+    "display_name": "Misteri & Detektif",
+    "value": "archiveMystery",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/CanaryMurderCase",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:feature_films AND subject:mystery AND downloads:[5000 TO *]",
+    "priority": 5,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "495+ mystery & detective full movies with H.264 MP4."
+  },
+  {
+    "display_name": "Western Klasik",
+    "value": "archiveWesterns",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/HandsAcrossTheBorder",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:feature_films AND subject:western AND downloads:[10000 TO *]",
+    "priority": 6,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "350+ classic western films with H.264 MP4."
+  },
+  {
+    "display_name": "Horor Klasik",
+    "value": "archiveHorror",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/mad_monster",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:feature_films AND subject:horror AND downloads:[10000 TO *]",
+    "priority": 7,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "467+ classic horror films with H.264 MP4."
+  },
+  {
+    "display_name": "Dokumenter (Archive)",
+    "value": "archiveDocumentaries",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/AttackInThePacific",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:feature_films AND subject:documentary AND downloads:[2000 TO *]",
+    "priority": 8,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "109+ documentary films with H.264 MP4."
+  },
+  {
+    "display_name": "Film Bisu Klasik",
+    "value": "archiveSilentFilms",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/Cops",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:silent_films AND downloads:[10000 TO *]",
+    "priority": 9,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "510+ silent cinema classics with H.264 MP4."
+  },
+  {
+    "display_name": "NASA Space & Sci-Fi HD",
+    "value": "nasaVideoApi",
+    "version": "1.1.0",
+    "icon": "https://images-assets.nasa.gov/image/PIA18033/PIA18033~thumb.jpg",
+    "type": "film",
+    "role": "playable_stream",
+    "sourceType": "nasa_video",
+    "priority": 10,
+    "source": "verified_open",
+    "baseUrl": "https://images-api.nasa.gov/search?q=earth+space&media_type=video&page_size=20",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "1,800+ NASA public-domain HD MP4 documentaries & Earth/Space reels."
+  },
+  {
+    "display_name": "Kaiju & Monster Klasik",
+    "value": "archivePdKaiju",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/mad_monster",
+    "type": "tokusatsu",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:(feature_films OR SciFi_Horror) AND (title:monster OR title:shrews OR title:gila OR title:reptilicus OR title:gorgo) AND downloads:[2000 TO *]",
+    "priority": 1,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "51+ classic Kaiju & monster movies (Caltiki, Mad Monster, Monster On Campus, Killer Shrews)."
+  },
+  {
+    "display_name": "Serial Sci-Fi Tokusatsu Era",
+    "value": "archiveSciFiSerials",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/the-purple-monster-strikes-1945-colorized-cliffhanger-serial",
+    "type": "tokusatsu",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND (title:\"Flash Gordon\" OR title:\"Commando Cody\" OR title:\"Purple Monster\" OR title:\"Radar Men\" OR title:\"Captain Video\") AND downloads:[2000 TO *]",
+    "priority": 2,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": true,
+    "supportsStream": true,
+    "notes": "118+ classic sci-fi cliffhanger serial episodes (Flash Gordon, Purple Monster Strikes, Commando Cody)."
+  },
+  {
+    "display_name": "Serial Hero Klasik",
+    "value": "archiveHeroSerials",
+    "version": "1.1.0",
+    "icon": "https://archive.org/services/img/superman_eleventh_hour",
+    "type": "tokusatsu",
+    "role": "playable_stream",
+    "sourceType": "archive_org",
+    "query": "mediatype:movies AND collection:(feature_films OR classic_tv OR SciFi_Horror) AND (title:\"Green Hornet\" OR title:\"Captain Marvel\" OR title:\"Superman\" OR title:\"Rocketship\" OR title:\"Dinosaurus\") AND downloads:[2000 TO *]",
+    "priority": 3,
+    "source": "verified_open",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": true,
+    "supportsStream": true,
+    "notes": "18+ classic masked-hero & sci-fi serials (Green Hornet, Captain Marvel, Superman, Dinosaurus)."
+  },
+  {
     "display_name": "AniList (Anime)",
     "value": "anilistAnime",
     "version": "1.0.0",
@@ -8,11 +314,12 @@
     "priority": 1,
     "source": "public-api",
     "baseUrl": "https://graphql.anilist.co",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Primary anime catalog, search, details, trailers & official links."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Kitsu (Anime)",
@@ -23,11 +330,12 @@
     "priority": 2,
     "source": "public-api",
     "baseUrl": "https://kitsu.io/api/edge",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Anime fallback #1 with full episode listings."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Shikimori (Anime)",
@@ -38,11 +346,12 @@
     "priority": 3,
     "source": "public-api",
     "baseUrl": "https://shikimori.one/api",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Anime fallback #2 with rich synopsis, genres & episode counts (info only)."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Studio Ghibli API (Anime)",
@@ -53,11 +362,12 @@
     "priority": 4,
     "source": "public-api",
     "baseUrl": "https://ghibliapi.vercel.app",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Official-style Studio Ghibli film catalog with high-res posters, banners & scores (metadata only)."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Ani.Zip ID & Episode Mapper (Anime)",
@@ -68,11 +378,12 @@
     "priority": 5,
     "source": "public-api",
     "baseUrl": "https://api.ani.zip",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": false,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Cross-ID bridge (AniList <-> MAL <-> Kitsu <-> IMDb/TVDB) plus rich episode metadata."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Dragon Ball API (Anime)",
@@ -83,11 +394,12 @@
     "priority": 6,
     "source": "public-api",
     "baseUrl": "https://dragonball-api.com/api/characters",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (473ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Blender Open Movies (HD)",
@@ -98,11 +410,12 @@
     "priority": 6,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "62 legal CC-licensed Blender Foundation animated open movies & reels with direct MP4."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Dattebayo Naruto API (Anime)",
@@ -113,26 +426,12 @@
     "priority": 7,
     "source": "public-api",
     "baseUrl": "https://dattebayo-api.onrender.com/characters",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (150ms) — legal public metadata/search API."
-  },
-  {
-    "display_name": "Archive.org Classic Japanese Animation",
-    "value": "archiveJapaneseAnim",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "anime",
-    "priority": 7,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Public/archive Japanese animation items (filter carefully for rights before community listing)."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "PokéAPI (Anime)",
@@ -143,11 +442,12 @@
     "priority": 8,
     "source": "public-api",
     "baseUrl": "https://pokeapi.co/api/v2/pokemon",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (105ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Digimon API (Anime)",
@@ -158,11 +458,12 @@
     "priority": 9,
     "source": "public-api",
     "baseUrl": "https://digi-api.com/api/v1/digimon",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (136ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Yu-Gi-Oh! YGOProDeck API (Anime)",
@@ -173,11 +474,12 @@
     "priority": 10,
     "source": "public-api",
     "baseUrl": "https://db.ygoprodeck.com/api/v7/cardinfo.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (6760ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "One Piece Wiki API (Anime)",
@@ -188,11 +490,12 @@
     "priority": 11,
     "source": "public-api",
     "baseUrl": "https://onepiece.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (591ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Naruto Wiki API (Anime)",
@@ -203,11 +506,12 @@
     "priority": 12,
     "source": "public-api",
     "baseUrl": "https://naruto.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (587ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Bleach Wiki API (Anime)",
@@ -218,11 +522,12 @@
     "priority": 13,
     "source": "public-api",
     "baseUrl": "https://bleach.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (649ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Jujutsu Kaisen Wiki API (Anime)",
@@ -233,11 +538,12 @@
     "priority": 14,
     "source": "public-api",
     "baseUrl": "https://jujutsu-kaisen.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (600ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "My Hero Academia Wiki API (Anime)",
@@ -248,11 +554,12 @@
     "priority": 15,
     "source": "public-api",
     "baseUrl": "https://myheroacademia.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (640ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Demon Slayer Wiki API (Anime)",
@@ -263,11 +570,12 @@
     "priority": 16,
     "source": "public-api",
     "baseUrl": "https://kimetsu-no-yaiba.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (594ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Attack on Titan Wiki API (Anime)",
@@ -278,11 +586,12 @@
     "priority": 17,
     "source": "public-api",
     "baseUrl": "https://attackontitan.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (449ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Hunter x Hunter Wiki API (Anime)",
@@ -293,11 +602,12 @@
     "priority": 18,
     "source": "public-api",
     "baseUrl": "https://hunterxhunter.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (431ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Frieren Wiki API (Anime)",
@@ -308,11 +618,12 @@
     "priority": 19,
     "source": "public-api",
     "baseUrl": "https://frieren.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (533ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Chainsaw Man Wiki API (Anime)",
@@ -323,11 +634,12 @@
     "priority": 20,
     "source": "public-api",
     "baseUrl": "https://chainsaw-man.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (582ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Sword Art Online Wiki API (Anime)",
@@ -338,11 +650,12 @@
     "priority": 21,
     "source": "public-api",
     "baseUrl": "https://swordartonline.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (554ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Gundam Wiki API (Anime)",
@@ -353,11 +666,12 @@
     "priority": 22,
     "source": "public-api",
     "baseUrl": "https://gundam.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (643ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Evangelion Wiki API (Anime)",
@@ -368,11 +682,12 @@
     "priority": 23,
     "source": "public-api",
     "baseUrl": "https://evangelion.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (587ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "JoJo Wiki API (Anime)",
@@ -383,11 +698,12 @@
     "priority": 24,
     "source": "public-api",
     "baseUrl": "https://jojowiki.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (490ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Detective Conan Wiki API (Anime)",
@@ -398,11 +714,12 @@
     "priority": 25,
     "source": "public-api",
     "baseUrl": "https://detectiveconan.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (601ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Doraemon Wiki API (Anime)",
@@ -413,11 +730,12 @@
     "priority": 26,
     "source": "public-api",
     "baseUrl": "https://doraemon.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (493ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Blue Lock Wiki API (Anime)",
@@ -428,11 +746,12 @@
     "priority": 27,
     "source": "public-api",
     "baseUrl": "https://bluelock.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (517ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "AnimeChan Quotes API (Anime)",
@@ -443,11 +762,12 @@
     "priority": 28,
     "source": "public-api",
     "baseUrl": "https://api.animechan.io/v1/quotes/random",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (879ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Trace.moe Scene Search (Anime)",
@@ -458,41 +778,12 @@
     "priority": 29,
     "source": "public-api",
     "baseUrl": "https://api.trace.moe/me",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (495ms) — legal public metadata/search API."
-  },
-  {
-    "display_name": "Archive.org Classic Cartoons (Animation)",
-    "value": "archiveClassicCartoons",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "anime",
-    "priority": 30,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (901ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Animation & Cartoons",
-    "value": "archiveAnimation",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "anime",
-    "priority": 31,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (1023ms) — legal public-domain/CC video catalog."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Cinemeta (Film & Series)",
@@ -503,11 +794,12 @@
     "priority": 1,
     "source": "public-api",
     "baseUrl": "https://v3-cinemeta.strem.io",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Primary movie & series catalog with IMDb IDs, seasons, and official trailers."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "TVMaze (Series)",
@@ -518,26 +810,12 @@
     "priority": 2,
     "source": "public-api",
     "baseUrl": "https://api.tvmaze.com",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Series & TV catalog fallback with complete episode guides."
-  },
-  {
-    "display_name": "Internet Archive (Public Domain Film)",
-    "value": "archivePublicFilm",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 3,
-    "source": "public-api",
-    "baseUrl": "https://archive.org",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Legal public-domain feature films with direct playable MP4 streams."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Open Movies HLS (Tears of Steel / BBB)",
@@ -548,26 +826,12 @@
     "priority": 3,
     "source": "public-api",
     "baseUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": false,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified multi-bitrate CC-licensed Open Movie HLS streams (Tears of Steel & Big Buck Bunny)."
-  },
-  {
-    "display_name": "Blender Open Movies (Film & Anim)",
-    "value": "blenderOpenMovies",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 4,
-    "source": "public-api",
-    "baseUrl": "https://video.blender.org",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Legal CC-licensed HD open-source movies & animation with direct MP4/HLS streams."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "IMDb Suggestion Search (Film)",
@@ -578,26 +842,12 @@
     "priority": 5,
     "source": "public-api",
     "baseUrl": "https://v3.sg.media-imdb.com",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Ultra-fast search fallback with high-res IMDb posters and IDs."
-  },
-  {
-    "display_name": "Archive.org Sci-Fi & Horror (Film)",
-    "value": "archiveSciFiHorror",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 6,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (1731ms) — legal public-domain/CC video catalog."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Public Domain Free IMDb Index",
@@ -608,56 +858,12 @@
     "priority": 6,
     "source": "public-api",
     "baseUrl": "https://raw.githubusercontent.com/petterreinholdtsen/public-domain-free-imdb/master/free-movies-publicdomainmovies-net.json",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Curated index of 1,261 free public-domain movies mapped from publicdomainmovie.net."
-  },
-  {
-    "display_name": "Archive.org Film Noir (Film)",
-    "value": "archiveFilmNoir",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 7,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (765ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Silent Films (Film)",
-    "value": "archiveSilentFilms",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 8,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (412ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Comedy Films (Film)",
-    "value": "archiveComedyFilms",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 9,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (380ms) — legal public-domain/CC video catalog."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Short Films (Film)",
@@ -668,11 +874,12 @@
     "priority": 10,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (195ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Classic TV (Series)",
@@ -683,11 +890,12 @@
     "priority": 11,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (486ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Prelinger Archives (Film)",
@@ -698,86 +906,12 @@
     "priority": 12,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (602ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Documentaries (Film)",
-    "value": "archiveDocumentaries",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 13,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (215ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Mystery Films (Film)",
-    "value": "archiveMystery",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 14,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (196ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Westerns (Film)",
-    "value": "archiveWesterns",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 15,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (1336ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "Archive.org Horror Films (Film)",
-    "value": "archiveHorror",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 16,
-    "source": "public-api",
-    "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (250ms) — legal public-domain/CC video catalog."
-  },
-  {
-    "display_name": "NASA Video Library API (Film/Doc)",
-    "value": "nasaVideoApi",
-    "version": "1.0.0",
-    "icon": "",
-    "type": "film",
-    "priority": 17,
-    "source": "public-api",
-    "baseUrl": "https://images-api.nasa.gov/search",
-    "disabled": false,
-    "supportsSearch": true,
-    "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (174ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "TILvids PeerTube (CC Video)",
@@ -788,11 +922,12 @@
     "priority": 18,
     "source": "public-api",
     "baseUrl": "https://tilvids.com/api/v1/videos",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (1376ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Framatube PeerTube (CC Video)",
@@ -803,11 +938,12 @@
     "priority": 19,
     "source": "public-api",
     "baseUrl": "https://framatube.org/api/v1/videos",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (994ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Diode.zone PeerTube (CC Video)",
@@ -818,11 +954,12 @@
     "priority": 20,
     "source": "public-api",
     "baseUrl": "https://diode.zone/api/v1/videos",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (1814ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "MakerTube PeerTube (CC Video)",
@@ -833,11 +970,12 @@
     "priority": 21,
     "source": "public-api",
     "baseUrl": "https://makertube.net/api/v1/videos",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (4369ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "PeerTube.tv (CC Video)",
@@ -848,11 +986,12 @@
     "priority": 22,
     "source": "public-api",
     "baseUrl": "https://peertube.tv/api/v1/videos",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (830ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Wikipedia Film Summary API (Film)",
@@ -863,11 +1002,12 @@
     "priority": 23,
     "source": "public-api",
     "baseUrl": "https://en.wikipedia.org/api/rest_v1/page/summary/Inception",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (210ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Wikidata Entity Search (Film)",
@@ -878,11 +1018,12 @@
     "priority": 24,
     "source": "public-api",
     "baseUrl": "https://www.wikidata.org/w/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (357ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "TVMaze US Broadcast Schedule (Series)",
@@ -893,11 +1034,12 @@
     "priority": 25,
     "source": "public-api",
     "baseUrl": "https://api.tvmaze.com/schedule",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (607ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Tokusatsu Catalog",
@@ -908,11 +1050,12 @@
     "priority": 1,
     "source": "public-api",
     "baseUrl": "https://api.tvmaze.com",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Curated Kamen Rider, Super Sentai, Ultraman, Garo, Metal Hero & Kaiju."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Internet Archive (Public Domain Tokusatsu)",
@@ -923,11 +1066,12 @@
     "priority": 2,
     "source": "public-api",
     "baseUrl": "https://archive.org",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Legal public-domain classic Kaiju/Tokusatsu (Gamera, Godzilla, Ultraman) with direct playable MP4 streams."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Tokusatsu Fandom Wiki (Kamen/Ultra/Sentai)",
@@ -938,11 +1082,12 @@
     "priority": 3,
     "source": "public-api",
     "baseUrl": "https://kamenrider.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "MediaWiki search API across Kamen Rider, Ultraman & Super Sentai encyclopedias (metadata/info)."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Ultraman Wiki API (Tokusatsu)",
@@ -953,11 +1098,12 @@
     "priority": 4,
     "source": "public-api",
     "baseUrl": "https://ultra.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (746ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Super Sentai / PR Wiki API (Tokusatsu)",
@@ -968,11 +1114,12 @@
     "priority": 5,
     "source": "public-api",
     "baseUrl": "https://powerrangers.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (676ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Godzilla Wiki API (Tokusatsu)",
@@ -983,11 +1130,12 @@
     "priority": 6,
     "source": "public-api",
     "baseUrl": "https://godzilla.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (999ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Garo Wiki API (Tokusatsu)",
@@ -998,11 +1146,12 @@
     "priority": 7,
     "source": "public-api",
     "baseUrl": "https://garo.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (747ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Metal Hero Wiki API (Tokusatsu)",
@@ -1013,11 +1162,12 @@
     "priority": 8,
     "source": "public-api",
     "baseUrl": "https://metalheroes.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (434ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Wikizilla / Gamera Wiki API (Tokusatsu)",
@@ -1028,11 +1178,12 @@
     "priority": 9,
     "source": "public-api",
     "baseUrl": "https://wikizilla.org/w/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (477ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Gridman / Ultra Wiki API (Tokusatsu)",
@@ -1043,11 +1194,12 @@
     "priority": 10,
     "source": "public-api",
     "baseUrl": "https://ultra.fandom.com/api.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
     "supportsStream": false,
-    "notes": "Verified HTTP 200 (429ms) — legal public metadata/search API."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Kaiju (Tokusatsu)",
@@ -1058,11 +1210,12 @@
     "priority": 11,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (675ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Godzilla (Tokusatsu)",
@@ -1073,11 +1226,12 @@
     "priority": 12,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (577ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Gamera (Tokusatsu)",
@@ -1088,11 +1242,12 @@
     "priority": 13,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (666ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Archive.org Ultraman (Tokusatsu)",
@@ -1103,11 +1258,12 @@
     "priority": 14,
     "source": "public-api",
     "baseUrl": "https://archive.org/advancedsearch.php",
-    "disabled": false,
+    "disabled": true,
     "supportsSearch": true,
     "supportsEpisodes": false,
-    "supportsStream": true,
-    "notes": "Verified HTTP 200 (537ms) — legal public-domain/CC video catalog."
+    "supportsStream": false,
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "Jikan MAL (Anime)",
@@ -1122,7 +1278,8 @@
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Unreachable in last automated test (toggle on anytime from registry)."
+    "notes": "Hidden from user-facing catalog: metadata/wiki only or unfiltered third-party feed.",
+    "role": "metadata_hidden"
   },
   {
     "display_name": "HimeEve (Legacy)",
@@ -1132,7 +1289,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MultiStream",
@@ -1142,7 +1302,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MoviesDrive",
@@ -1152,7 +1315,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MultiMovies",
@@ -1162,7 +1328,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "4khdHub",
@@ -1172,7 +1341,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Cinewood",
@@ -1182,7 +1354,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "World4uFree",
@@ -1192,7 +1367,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "KatMoviesHd",
@@ -1202,7 +1380,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MoviesMod",
@@ -1212,7 +1393,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "UHDMovies",
@@ -1222,7 +1406,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "ProtonMovies",
@@ -1232,7 +1419,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "CinemaLuxe",
@@ -1242,7 +1432,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "FilmyFly",
@@ -1252,7 +1445,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MovieBox App",
@@ -1262,7 +1458,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MovieBox Web",
@@ -1272,7 +1471,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "GokuHD",
@@ -1282,7 +1484,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MKVDrama",
@@ -1292,7 +1497,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "EonMovies",
@@ -1302,7 +1510,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Movies4U",
@@ -1312,7 +1523,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "KmMovies",
@@ -1322,7 +1536,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Zeefliz",
@@ -1332,7 +1549,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "KatMovieFix",
@@ -1342,7 +1562,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Ringz",
@@ -1352,7 +1575,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "NetflixMirror",
@@ -1362,7 +1588,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "PrimeMirror",
@@ -1372,7 +1601,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "HdHub4u",
@@ -1382,7 +1614,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Ogomovies",
@@ -1392,7 +1627,10 @@
     "type": "india",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "A.111477",
@@ -1402,7 +1640,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "VadaPav",
@@ -1412,7 +1653,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MoviesApi",
@@ -1422,7 +1666,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "MoviezWap",
@@ -1432,7 +1679,10 @@
     "type": "india",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "ShowBox",
@@ -1442,7 +1692,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "RidoMovies",
@@ -1452,7 +1705,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "FlixHQ",
@@ -1462,7 +1718,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Primewire",
@@ -1472,7 +1731,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "HiAnime",
@@ -1482,7 +1744,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Animetsu",
@@ -1492,7 +1757,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "TokyoInsider",
@@ -1502,7 +1770,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "KissKh",
@@ -1512,7 +1783,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Dooflix",
@@ -1522,7 +1796,10 @@
     "type": "india",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "RogMovies",
@@ -1532,7 +1809,10 @@
     "type": "india",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "TopMovies",
@@ -1542,7 +1822,10 @@
     "type": "india",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "GuardaHD",
@@ -1552,7 +1835,10 @@
     "type": "italy",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "SkyMovieHD",
@@ -1562,7 +1848,10 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Joya9tv",
@@ -1572,7 +1861,10 @@
     "type": "india",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "AnimeStream",
@@ -1582,7 +1874,10 @@
     "type": "english",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   },
   {
     "display_name": "Torrentio",
@@ -1592,6 +1887,9 @@
     "type": "global",
     "disabled": true,
     "source": "legacy",
-    "priority": 99
+    "priority": 99,
+    "supportsStream": false,
+    "role": "disabled_legacy",
+    "notes": "Disabled legacy entry (no verified legal stream)."
   }
 ]

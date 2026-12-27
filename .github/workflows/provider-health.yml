@@ -27,7 +27,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run live provider health check
+      - name: Install ffmpeg/ffprobe for real video decode verification
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Run live provider playback health check
         run: node tests/health-check.js
 
       - name: Commit updated health-report.json if changed

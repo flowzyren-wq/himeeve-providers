@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-27T21:27:58.727Z",
+  "checkedAt": "2026-12-27T21:30:48.843Z",
   "verificationMethod": "ffprobe + ffmpeg 1-frame video decode",
   "totals": {
     "activePlayable": 17,
-    "decodeVerified": 15,
-    "failed": 2,
+    "decodeVerified": 17,
+    "failed": 0,
     "hiddenOrDisabled": 108,
     "byCategory": {
       "anime": 4,
-      "film": 8,
+      "film": 10,
       "tokusatsu": 3
     }
   },
@@ -23,7 +23,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 3640,
+      "latencyMs": 751,
       "error": null
     },
     {
@@ -36,7 +36,7 @@
       "durationSec": 4458,
       "totalCount": 38,
       "sampleTitle": "Momotaro Sacred Sailors",
-      "latencyMs": 241,
+      "latencyMs": 374,
       "error": null
     },
     {
@@ -49,7 +49,7 @@
       "durationSec": 615,
       "totalCount": 81,
       "sampleTitle": "Superman: The Mechanical Monsters",
-      "latencyMs": 447,
+      "latencyMs": 128,
       "error": null
     },
     {
@@ -62,7 +62,7 @@
       "durationSec": 646,
       "totalCount": 1307,
       "sampleTitle": "1949",
-      "latencyMs": 238,
+      "latencyMs": 996,
       "error": null
     },
     {
@@ -75,34 +75,34 @@
       "durationSec": 5420,
       "totalCount": 733,
       "sampleTitle": "Go for Broke!",
-      "latencyMs": 2024,
+      "latencyMs": 183,
       "error": null
     },
     {
       "value": "archiveFilmNoir",
       "category": "film",
-      "status": "FAILED_OR_DEAD",
-      "decodeVerified": false,
-      "codec": null,
-      "resolution": null,
-      "durationSec": 0,
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "650x480",
+      "durationSec": 6618,
       "totalCount": 349,
       "sampleTitle": "1950 - Sunset Boulevard - El crepúsculo de los dioses - El ocaso de una vida - Billy Wilder",
-      "latencyMs": 189,
-      "error": ""
+      "latencyMs": 143,
+      "error": null
     },
     {
       "value": "archiveSciFiHorror",
       "category": "film",
-      "status": "FAILED_OR_DEAD",
-      "decodeVerified": false,
-      "codec": null,
-      "resolution": null,
-      "durationSec": 0,
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x480",
+      "durationSec": 4944,
       "totalCount": 453,
       "sampleTitle": "Bloody Pit Of Horror",
-      "latencyMs": 133,
-      "error": "spawnSync ffprobe ETIMEDOUT"
+      "latencyMs": 130,
+      "error": null
     },
     {
       "value": "archiveComedyFilms",
@@ -114,7 +114,7 @@
       "durationSec": 1234,
       "totalCount": 596,
       "sampleTitle": "Buster Keaton's \"The Paleface\" (1922)",
-      "latencyMs": 1792,
+      "latencyMs": 158,
       "error": null
     },
     {
@@ -127,7 +127,7 @@
       "durationSec": 4615,
       "totalCount": 495,
       "sampleTitle": "The Canary Murder Case",
-      "latencyMs": 148,
+      "latencyMs": 171,
       "error": null
     },
     {
@@ -140,7 +140,7 @@
       "durationSec": 3150,
       "totalCount": 350,
       "sampleTitle": "Hands Across the Border",
-      "latencyMs": 736,
+      "latencyMs": 242,
       "error": null
     },
     {
@@ -153,7 +153,7 @@
       "durationSec": 611,
       "totalCount": 467,
       "sampleTitle": "BOOTLEGGER'S DRIVE-IN SATURDAY NIGHT: BLOODLUST & CARNIVAL OF SOULS",
-      "latencyMs": 156,
+      "latencyMs": 193,
       "error": null
     },
     {
@@ -166,7 +166,7 @@
       "durationSec": 3119,
       "totalCount": 109,
       "sampleTitle": "Attack in the Pacific",
-      "latencyMs": 181,
+      "latencyMs": 155,
       "error": null
     },
     {
@@ -179,7 +179,7 @@
       "durationSec": 223,
       "totalCount": 510,
       "sampleTitle": "\"Children in the Surf, Coney Island\" (1904) cinematographer Billy Bitzer",
-      "latencyMs": 230,
+      "latencyMs": 127,
       "error": null
     },
     {
@@ -192,7 +192,7 @@
       "durationSec": 201,
       "totalCount": 1821,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 350,
+      "latencyMs": 195,
       "error": null
     },
     {
@@ -205,7 +205,7 @@
       "durationSec": 4533,
       "totalCount": 51,
       "sampleTitle": "Caltiki, the Immortal Monster",
-      "latencyMs": 487,
+      "latencyMs": 414,
       "error": null
     },
     {
@@ -218,7 +218,7 @@
       "durationSec": 1726,
       "totalCount": 118,
       "sampleTitle": "334 Flash Gordon Ep 17",
-      "latencyMs": 566,
+      "latencyMs": 184,
       "error": null
     },
     {
@@ -231,7 +231,7 @@
       "durationSec": 1274,
       "totalCount": 18,
       "sampleTitle": "Green Hornet",
-      "latencyMs": 280,
+      "latencyMs": 139,
       "error": null
     }
   ]

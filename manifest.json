@@ -30,19 +30,19 @@
     "notes": "Anime fallback #1 with full episode listings."
   },
   {
-    "display_name": "Jikan MAL (Anime)",
-    "value": "jikanAnime",
+    "display_name": "Shikimori (Anime)",
+    "value": "shikimoriAnime",
     "version": "1.0.0",
     "icon": "",
     "type": "anime",
     "priority": 3,
     "source": "public-api",
-    "baseUrl": "https://api.jikan.moe/v4",
-    "disabled": true,
+    "baseUrl": "https://shikimori.one/api",
+    "disabled": false,
     "supportsSearch": true,
     "supportsEpisodes": true,
     "supportsStream": false,
-    "notes": "Unreachable in last automated test (toggle on anytime from registry)."
+    "notes": "Anime fallback #2 with rich synopsis, genres & episode counts (info only)."
   },
   {
     "display_name": "Cinemeta (Film & Series)",
@@ -75,6 +75,21 @@
     "notes": "Series & TV catalog fallback with complete episode guides."
   },
   {
+    "display_name": "Internet Archive (Public Domain Film)",
+    "value": "archivePublicFilm",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "film",
+    "priority": 3,
+    "source": "public-api",
+    "baseUrl": "https://archive.org",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "Legal public-domain feature films with direct playable MP4 streams."
+  },
+  {
     "display_name": "Tokusatsu Catalog",
     "value": "tokuCatalog",
     "version": "1.0.0",
@@ -88,6 +103,36 @@
     "supportsEpisodes": true,
     "supportsStream": false,
     "notes": "Curated Kamen Rider, Super Sentai, Ultraman, Garo, Metal Hero & Kaiju."
+  },
+  {
+    "display_name": "Internet Archive (Public Domain Tokusatsu)",
+    "value": "archiveTokusatsu",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "tokusatsu",
+    "priority": 2,
+    "source": "public-api",
+    "baseUrl": "https://archive.org",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "Legal public-domain classic Kaiju/Tokusatsu (Gamera, Godzilla, Ultraman) with direct playable MP4 streams."
+  },
+  {
+    "display_name": "Jikan MAL (Anime)",
+    "value": "jikanAnime",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "anime",
+    "priority": 3,
+    "source": "public-api",
+    "baseUrl": "https://api.jikan.moe/v4",
+    "disabled": true,
+    "supportsSearch": true,
+    "supportsEpisodes": true,
+    "supportsStream": false,
+    "notes": "Unreachable in last automated test (toggle on anytime from registry)."
   },
   {
     "display_name": "HimeEve (Legacy)",

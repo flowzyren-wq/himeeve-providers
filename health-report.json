@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-27T17:52:58.605Z",
+  "checkedAt": "2026-12-27T17:53:56.877Z",
   "totalActiveTested": 74,
   "totalDisabledLegacy": 48,
   "overall": {
     "ACTIVE_VIDEO_VERIFIED": 29,
     "ACTIVE_EPISODES_METADATA": 7,
-    "ACTIVE_METADATA_ONLY": 38,
+    "ACTIVE_METADATA_ONLY": 36,
     "ACTIVE_METADATA_VIDEO_FAILED": 0,
-    "FAILED_OR_DEAD": 0
+    "FAILED_OR_DEAD": 2
   },
   "categories": {
     "anime": {
       "total": 33,
       "videoVerified": 4,
       "episodesMetadata": 4,
-      "metadataOnly": 25,
+      "metadataOnly": 24,
       "videoFailed": 0,
-      "failedOrDead": 0
+      "failedOrDead": 1
     },
     "film": {
       "total": 27,
@@ -30,9 +30,9 @@
       "total": 14,
       "videoVerified": 5,
       "episodesMetadata": 1,
-      "metadataOnly": 8,
+      "metadataOnly": 7,
       "videoFailed": 0,
-      "failedOrDead": 0
+      "failedOrDead": 1
     }
   },
   "providers": [
@@ -49,7 +49,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-      "latencyMs": 220,
+      "latencyMs": 286,
       "error": null
     },
     {
@@ -65,7 +65,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Attack on Titan",
-      "latencyMs": 471,
+      "latencyMs": 411,
       "error": null
     },
     {
@@ -81,7 +81,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Shingeki no Kyojin",
-      "latencyMs": 559,
+      "latencyMs": 707,
       "error": null
     },
     {
@@ -113,7 +113,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Frieren: Beyond Journey`s End",
-      "latencyMs": 144,
+      "latencyMs": 251,
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Goku",
-      "latencyMs": 465,
+      "latencyMs": 512,
       "error": null
     },
     {
@@ -145,7 +145,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "bigbuckbunnyshort",
-      "latencyMs": 3082,
+      "latencyMs": 298,
       "error": null
     },
     {
@@ -161,7 +161,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Naruto Uzumaki",
-      "latencyMs": 157,
+      "latencyMs": 181,
       "error": null
     },
     {
@@ -177,7 +177,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Fashion 「ファッション」",
-      "latencyMs": 4210,
+      "latencyMs": 304,
       "error": null
     },
     {
@@ -193,7 +193,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "bulbasaur",
-      "latencyMs": 101,
+      "latencyMs": 125,
       "error": null
     },
     {
@@ -209,7 +209,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Agumon",
-      "latencyMs": 143,
+      "latencyMs": 331,
       "error": null
     },
     {
@@ -225,7 +225,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "???",
-      "latencyMs": 120,
+      "latencyMs": 251,
       "error": null
     },
     {
@@ -241,7 +241,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Monkey D. Luffy/Abilities and Powers",
-      "latencyMs": 527,
+      "latencyMs": 532,
       "error": null
     },
     {
@@ -257,7 +257,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Naruto (series)",
-      "latencyMs": 539,
+      "latencyMs": 483,
       "error": null
     },
     {
@@ -273,7 +273,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Ichigo Kurosaki",
-      "latencyMs": 555,
+      "latencyMs": 595,
       "error": null
     },
     {
@@ -289,7 +289,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Satoru Gojo",
-      "latencyMs": 532,
+      "latencyMs": 483,
       "error": null
     },
     {
@@ -305,7 +305,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Izuku Midoriya",
-      "latencyMs": 536,
+      "latencyMs": 615,
       "error": null
     },
     {
@@ -321,7 +321,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Tanjiro Kamado",
-      "latencyMs": 592,
+      "latencyMs": 578,
       "error": null
     },
     {
@@ -337,7 +337,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Eren Jaeger (Anime)",
-      "latencyMs": 461,
+      "latencyMs": 454,
       "error": null
     },
     {
@@ -353,7 +353,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Gon Freecss",
-      "latencyMs": 464,
+      "latencyMs": 450,
       "error": null
     },
     {
@@ -369,7 +369,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Frieren",
-      "latencyMs": 482,
+      "latencyMs": 514,
       "error": null
     },
     {
@@ -385,7 +385,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Denji",
-      "latencyMs": 450,
+      "latencyMs": 476,
       "error": null
     },
     {
@@ -401,7 +401,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Star King Kirito",
-      "latencyMs": 491,
+      "latencyMs": 545,
       "error": null
     },
     {
@@ -417,7 +417,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Gundam (Mobile Suit)",
-      "latencyMs": 516,
+      "latencyMs": 599,
       "error": null
     },
     {
@@ -433,24 +433,24 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Shinji Ikari",
-      "latencyMs": 502,
+      "latencyMs": 395,
       "error": null
     },
     {
       "value": "jojoFandom",
       "display_name": "JoJo Wiki API (Anime)",
       "category": "anime",
-      "status": "ACTIVE_METADATA_ONLY",
-      "metaOk": true,
-      "itemCount": 3,
+      "status": "FAILED_OR_DEAD",
+      "metaOk": false,
+      "itemCount": 0,
       "episodes": 0,
       "videoFound": false,
       "videoPlayable": false,
       "contentType": null,
       "httpRangeStatus": null,
-      "sampleTitle": "Jotaro Kujo",
-      "latencyMs": 430,
-      "error": null
+      "sampleTitle": "",
+      "latencyMs": 81,
+      "error": "HTTP 403"
     },
     {
       "value": "conanFandom",
@@ -465,7 +465,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Detective Conan Wiki",
-      "latencyMs": 521,
+      "latencyMs": 513,
       "error": null
     },
     {
@@ -481,7 +481,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Doraemon",
-      "latencyMs": 450,
+      "latencyMs": 478,
       "error": null
     },
     {
@@ -497,7 +497,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Yoichi Isagi",
-      "latencyMs": 497,
+      "latencyMs": 469,
       "error": null
     },
     {
@@ -512,8 +512,8 @@
       "videoPlayable": false,
       "contentType": null,
       "httpRangeStatus": null,
-      "sampleTitle": "The World God Only Knows",
-      "latencyMs": 984,
+      "sampleTitle": "Naruto",
+      "latencyMs": 900,
       "error": null
     },
     {
@@ -529,7 +529,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "quota=100",
-      "latencyMs": 455,
+      "latencyMs": 816,
       "error": null
     },
     {
@@ -545,7 +545,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Betty Boop: A Song A Day",
-      "latencyMs": 3129,
+      "latencyMs": 1295,
       "error": null
     },
     {
@@ -561,7 +561,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Betty Boop: Be Human",
-      "latencyMs": 4075,
+      "latencyMs": 236,
       "error": null
     },
     {
@@ -577,7 +577,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Ray Gunn",
-      "latencyMs": 216,
+      "latencyMs": 225,
       "error": null
     },
     {
@@ -593,7 +593,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Breaking Bad",
-      "latencyMs": 415,
+      "latencyMs": 483,
       "error": null
     },
     {
@@ -609,7 +609,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "10 Smart Alecks",
-      "latencyMs": 5107,
+      "latencyMs": 1414,
       "error": null
     },
     {
@@ -641,7 +641,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Inverse Kinematics Bone Constraint",
-      "latencyMs": 544,
+      "latencyMs": 574,
       "error": null
     },
     {
@@ -657,7 +657,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Interstellar",
-      "latencyMs": 283,
+      "latencyMs": 228,
       "error": null
     },
     {
@@ -673,7 +673,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Horror Express",
-      "latencyMs": 5745,
+      "latencyMs": 99,
       "error": null
     },
     {
@@ -689,7 +689,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "1261 public-domain films indexed",
-      "latencyMs": 150,
+      "latencyMs": 342,
       "error": null
     },
     {
@@ -705,7 +705,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "1956 - Over-Exposed - Lewis Seiler - VOSE",
-      "latencyMs": 4789,
+      "latencyMs": 97,
       "error": null
     },
     {
@@ -721,7 +721,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "A Jazzed Honeymoon",
-      "latencyMs": 3451,
+      "latencyMs": 311,
       "error": null
     },
     {
@@ -737,7 +737,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Final Justice(1984) HD",
-      "latencyMs": 4785,
+      "latencyMs": 249,
       "error": null
     },
     {
@@ -753,7 +753,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "1943-03-24 - Die Deutsche Wochenschau Nr. 655",
-      "latencyMs": 2459,
+      "latencyMs": 192,
       "error": null
     },
     {
@@ -769,7 +769,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Crime Television: 'Martin Kane, Private Eye' (Hotel Con Game, 1951)",
-      "latencyMs": 6835,
+      "latencyMs": 221,
       "error": null
     },
     {
@@ -785,7 +785,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Home movie: 000596: 1940s Adirondacks trip and mom with rifle",
-      "latencyMs": 7455,
+      "latencyMs": 320,
       "error": null
     },
     {
@@ -801,7 +801,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "\"Children in the Surf, Coney Island\" (1904) cinematographer Billy Bitzer",
-      "latencyMs": 6314,
+      "latencyMs": 233,
       "error": null
     },
     {
@@ -817,7 +817,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Man In The Dark (1953) Edmond O' Brien, Ted De Corsia - Film Noir",
-      "latencyMs": 5538,
+      "latencyMs": 183,
       "error": null
     },
     {
@@ -833,7 +833,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Boothill Brigade",
-      "latencyMs": 3917,
+      "latencyMs": 159,
       "error": null
     },
     {
@@ -849,7 +849,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Bloody Pit Of Horror",
-      "latencyMs": 6244,
+      "latencyMs": 125,
       "error": null
     },
     {
@@ -865,7 +865,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Earth from Orbit 2013",
-      "latencyMs": 381,
+      "latencyMs": 266,
       "error": null
     },
     {
@@ -881,7 +881,7 @@
       "contentType": "application/vnd.apple.mpegurl",
       "httpRangeStatus": 206,
       "sampleTitle": "Mastodon in 180 Seconds 🐘",
-      "latencyMs": 1401,
+      "latencyMs": 1630,
       "error": null
     },
     {
@@ -897,7 +897,7 @@
       "contentType": "application/vnd.apple.mpegurl",
       "httpRangeStatus": 206,
       "sampleTitle": "What is PeerTube?",
-      "latencyMs": 806,
+      "latencyMs": 1014,
       "error": null
     },
     {
@@ -913,7 +913,7 @@
       "contentType": "application/vnd.apple.mpegurl",
       "httpRangeStatus": 206,
       "sampleTitle": "Bye YouTube, Hello PeerTube 📺 (no ads, decentralised, privacy-friendly! -- Diode Zone)",
-      "latencyMs": 1709,
+      "latencyMs": 1747,
       "error": null
     },
     {
@@ -929,7 +929,7 @@
       "contentType": "application/vnd.apple.mpegurl",
       "httpRangeStatus": 206,
       "sampleTitle": "legends of the weekly 0.03$ item drop",
-      "latencyMs": 609,
+      "latencyMs": 665,
       "error": null
     },
     {
@@ -945,7 +945,7 @@
       "contentType": "application/octet-stream",
       "httpRangeStatus": 206,
       "sampleTitle": "Maja Göpel lässt sich Herbert Diess bei Journalismusdarsteller Markus Lanz nicht die Butter vom Brot nehmen.",
-      "latencyMs": 850,
+      "latencyMs": 1087,
       "error": null
     },
     {
@@ -961,7 +961,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Inception",
-      "latencyMs": 196,
+      "latencyMs": 215,
       "error": null
     },
     {
@@ -977,7 +977,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "interstellar medium",
-      "latencyMs": 303,
+      "latencyMs": 377,
       "error": null
     },
     {
@@ -993,7 +993,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Fashion Forward",
-      "latencyMs": 658,
+      "latencyMs": 708,
       "error": null
     },
     {
@@ -1009,7 +1009,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Kamen Rider Series",
-      "latencyMs": 132,
+      "latencyMs": 123,
       "error": null
     },
     {
@@ -1025,7 +1025,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Gamera tai daiakuju Giron (1969)",
-      "latencyMs": 2360,
+      "latencyMs": 212,
       "error": null
     },
     {
@@ -1041,7 +1041,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Kamen Rider Zero-One",
-      "latencyMs": 612,
+      "latencyMs": 619,
       "error": null
     },
     {
@@ -1057,7 +1057,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Ultraman (series)",
-      "latencyMs": 503,
+      "latencyMs": 517,
       "error": null
     },
     {
@@ -1073,7 +1073,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Super Sentai",
-      "latencyMs": 490,
+      "latencyMs": 568,
       "error": null
     },
     {
@@ -1089,7 +1089,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Godzilla (disambiguation)",
-      "latencyMs": 502,
+      "latencyMs": 512,
       "error": null
     },
     {
@@ -1105,7 +1105,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "GARO Wiki",
-      "latencyMs": 476,
+      "latencyMs": 385,
       "error": null
     },
     {
@@ -1121,24 +1121,24 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Space Sheriff Gavan: The Novel",
-      "latencyMs": 481,
+      "latencyMs": 543,
       "error": null
     },
     {
       "value": "gameraFandom",
       "display_name": "Wikizilla / Gamera Wiki API (Tokusatsu)",
       "category": "tokusatsu",
-      "status": "ACTIVE_METADATA_ONLY",
-      "metaOk": true,
-      "itemCount": 3,
+      "status": "FAILED_OR_DEAD",
+      "metaOk": false,
+      "itemCount": 0,
       "episodes": 0,
       "videoFound": false,
       "videoPlayable": false,
       "contentType": null,
       "httpRangeStatus": null,
-      "sampleTitle": "Gamera",
-      "latencyMs": 494,
-      "error": null
+      "sampleTitle": "",
+      "latencyMs": 125,
+      "error": "HTTP 403"
     },
     {
       "value": "gridmanFandom",
@@ -1153,7 +1153,7 @@
       "contentType": null,
       "httpRangeStatus": null,
       "sampleTitle": "Gridman",
-      "latencyMs": 355,
+      "latencyMs": 315,
       "error": null
     },
     {
@@ -1169,7 +1169,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Kaiju Court (Channel 101)",
-      "latencyMs": 4886,
+      "latencyMs": 234,
       "error": null
     },
     {
@@ -1185,7 +1185,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Godzilla vs. Hedorah (1971) 4K UHD Encode + Eng Subs",
-      "latencyMs": 5848,
+      "latencyMs": 113,
       "error": null
     },
     {
@@ -1201,7 +1201,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "Gamera Vs. Zigra (1971) Japanese Language Trailer",
-      "latencyMs": 7186,
+      "latencyMs": 100,
       "error": null
     },
     {
@@ -1217,7 +1217,7 @@
       "contentType": "video/mp4",
       "httpRangeStatus": 206,
       "sampleTitle": "ULTRAMAN 80 Blu-ray HDremaster",
-      "latencyMs": 7840,
+      "latencyMs": 165,
       "error": null
     }
   ]

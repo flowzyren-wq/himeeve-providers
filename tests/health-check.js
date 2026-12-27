@@ -1,11 +1,12 @@
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const { execFile } = require("child_process");
 
 const MANIFEST_PATH = path.join(__dirname, "..", "manifest.json");
 const REPORT_PATH = path.join(__dirname, "..", "health-report.json");
-const UA = "HimeEveHealthCheck/1.1 (https://github.com/flowzyren-wq/himeeve-providers)";
+const UA = "HimeEveHealthCheck/1.2 (https://github.com/flowzyren-wq/himeeve-providers)";
 const TIMEOUT_MS = 12000;
+const CONCURRENCY = Number(process.env.HEALTH_CONCURRENCY || 6);
 
 async function fetchJson(url) {
   const t0 = Date.now();
@@ -15,25 +16,22 @@ async function fetchJson(url) {
   });
   const text = await res.text();
   let json = null;
-  try {
-    json = JSON.parse(text);
-  } catch {}
+  try { json = JSON.parse(text); } catch {}
   return { ok: res.ok, status: res.status, ms: Date.now() - t0, json };
 }
 
-function hasFfmpeg() {
-  try {
-    execFileSync("ffprobe", ["-version"], { stdio: "ignore" });
-    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
+function execFileAsync(bin, args, timeout) {
+  return new Promise((resolve, reject) => {
+    execFile(bin, args, { timeout, maxBuffer: 2 * 1024 * 1024 }, (err, stdout, stderr) => {
+      if (err) return reject({ err, stderr: String(stderr || err.message || "") });
+      resolve({ stdout: String(stdout || ""), stderr: String(stderr || "") });
+    });
+  });
 }
 
-function verifyVideoDecode(url) {
+async function verifyVideoDecode(url) {
   try {
-    const out = execFileSync(
+    const { stdout } = await execFileAsync(
       "ffprobe",
       [
         "-v", "error",
@@ -41,21 +39,19 @@ function verifyVideoDecode(url) {
         "-show_entries", "stream=codec_name,width,height",
         "-show_entries", "format=duration",
         "-of", "json",
-        "-rw_timeout", "15000000",
+        "-rw_timeout", "18000000",
         url,
       ],
-      { timeout: 25000, encoding: "utf8" }
+      28000
     );
-    const meta = JSON.parse(out);
+    const meta = JSON.parse(stdout);
     const stream = meta.streams && meta.streams[0];
     const duration = Math.round(Number((meta.format && meta.format.duration) || 0));
-    if (!stream || !stream.codec_name) {
-      return { ok: false, error: "No decodable video stream" };
-    }
-    execFileSync(
+    if (!stream || !stream.codec_name) return { ok: false, error: "No video stream" };
+    await execFileAsync(
       "ffmpeg",
-      ["-v", "error", "-rw_timeout", "15000000", "-i", url, "-frames:v", "1", "-f", "null", "-"],
-      { timeout: 25000 }
+      ["-v", "error", "-rw_timeout", "18000000", "-i", url, "-frames:v", "1", "-f", "null", "-"],
+      28000
     );
     return {
       ok: true,
@@ -65,8 +61,7 @@ function verifyVideoDecode(url) {
       error: null,
     };
   } catch (e) {
-    const line = String(e.stderr || e.message || "decode failed").split("\n")[0].slice(0, 140);
-    return { ok: false, error: line };
+    return { ok: false, error: (e.stderr || String(e)).split("\n")[0].slice(0, 140) };
   }
 }
 
@@ -78,7 +73,7 @@ async function resolveSample(entry) {
     if (!res.ok || !docs.length) {
       return { metaOk: false, totalCount: 0, ms: res.ms, error: res.ok ? "Empty docs" : `HTTP ${res.status}` };
     }
-    for (const d of docs) {
+    for (const d of docs.slice(0, 4)) {
       const mRes = await fetchJson(`https://archive.org/metadata/${encodeURIComponent(d.identifier)}/files`);
       const files = mRes.json?.result || [];
       const mp4 = files.find((f) => f && f.name && f.name.toLowerCase().endsWith(".mp4") && Number(f.size || 0) > 50000);
@@ -93,7 +88,7 @@ async function resolveSample(entry) {
         };
       }
     }
-    return { metaOk: true, totalCount: docs.length, ms: res.ms, error: "No MP4 found in sample items" };
+    return { metaOk: true, totalCount: res.json.response.numFound || docs.length, ms: res.ms, error: "No MP4 found in sample items" };
   }
 
   if (entry.sourceType === "peertube_channel" && entry.origin && entry.channel) {
@@ -103,7 +98,7 @@ async function resolveSample(entry) {
     if (!res.ok || !list.length) {
       return { metaOk: false, totalCount: 0, ms: res.ms, error: res.ok ? "Empty channel" : `HTTP ${res.status}` };
     }
-    const candidate = list.find((v) => Number(v.duration || 0) >= 120) || list[0];
+    const candidate = list.find((v) => Number(v.duration || 0) >= 60) || list[0];
     const det = await fetchJson(`${entry.origin}/api/v1/videos/${encodeURIComponent(candidate.uuid)}`);
     const hls = det.json?.streamingPlaylists?.[0]?.playlistUrl;
     const mp4 = det.json?.files?.[0]?.fileDownloadUrl || det.json?.files?.[0]?.fileUrl;
@@ -140,75 +135,89 @@ async function resolveSample(entry) {
   return { metaOk: false, totalCount: 0, ms: 0, error: `Unsupported sourceType: ${entry.sourceType}` };
 }
 
-(async () => {
-  const decodeEnabled = hasFfmpeg();
-  if (!decodeEnabled) {
-    console.error("ERROR: ffmpeg/ffprobe not installed; real playback verification requires ffmpeg.");
-    process.exit(2);
-  }
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-  const active = manifest.filter((e) => !e.disabled && e.role === "playable_stream");
-  const hiddenCount = manifest.length - active.length;
-  console.log(`Testing ${active.length} active playable providers (${hiddenCount} metadata/legacy hidden) with ffprobe + ffmpeg frame decode...`);
-
-  const results = [];
-  for (const entry of active) {
+async function testOne(entry) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const sample = await resolveSample(entry);
       if (!sample.videoUrl) {
-        results.push({
+        if (attempt === 1) continue;
+        return { value: entry.value, category: entry.type, sourceHost: new URL(entry.baseUrl).hostname, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: sample.totalCount || 0, latencyMs: sample.ms || 0, error: sample.error || "No video URL" };
+      }
+      const probe = await verifyVideoDecode(sample.videoUrl);
+      if (probe.ok) {
+        return {
           value: entry.value,
           category: entry.type,
+          sourceHost: new URL(entry.baseUrl).hostname,
+          status: "ACTIVE_PLAYBACK_VERIFIED",
+          decodeVerified: true,
+          codec: probe.codec,
+          resolution: probe.resolution,
+          durationSec: probe.durationSec,
+          totalCount: sample.totalCount || 0,
+          sampleTitle: sample.sampleTitle || "",
+          latencyMs: sample.ms || 0,
+          error: null,
+        };
+      }
+      if (attempt === 2) {
+        return {
+          value: entry.value,
+          category: entry.type,
+          sourceHost: new URL(entry.baseUrl).hostname,
           status: "FAILED_OR_DEAD",
           decodeVerified: false,
           totalCount: sample.totalCount || 0,
+          sampleTitle: sample.sampleTitle || "",
           latencyMs: sample.ms || 0,
-          error: sample.error || "No video URL",
-        });
-        console.log(`FAIL [${entry.type}] ${entry.value}: ${sample.error}`);
-        continue;
+          error: probe.error,
+        };
       }
-      const probe = verifyVideoDecode(sample.videoUrl);
-      const status = probe.ok ? "ACTIVE_PLAYBACK_VERIFIED" : "FAILED_OR_DEAD";
-      results.push({
-        value: entry.value,
-        category: entry.type,
-        status,
-        decodeVerified: probe.ok,
-        codec: probe.codec || null,
-        resolution: probe.resolution || null,
-        durationSec: probe.durationSec || 0,
-        totalCount: sample.totalCount || 0,
-        sampleTitle: sample.sampleTitle || "",
-        latencyMs: sample.ms || 0,
-        error: probe.error,
-      });
-      console.log(
-        `${probe.ok ? "PASS" : "FAIL"} [${entry.type}] ${entry.value} (${sample.totalCount} titles) | "${String(sample.sampleTitle).slice(0, 40)}" | ${probe.ok ? `${probe.codec} ${probe.resolution} ${probe.durationSec}s` : probe.error}`
-      );
     } catch (e) {
-      results.push({
-        value: entry.value,
-        category: entry.type,
-        status: "FAILED_OR_DEAD",
-        decodeVerified: false,
-        totalCount: 0,
-        latencyMs: 0,
-        error: e.message,
-      });
-      console.log(`FAIL [${entry.type}] ${entry.value}: ${e.message}`);
+      if (attempt === 2) {
+        return { value: entry.value, category: entry.type, sourceHost: new URL(entry.baseUrl).hostname, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: 0, latencyMs: 0, error: e.message };
+      }
     }
   }
+}
+
+(async () => {
+  try {
+    await execFileAsync("ffprobe", ["-version"], 5000);
+    await execFileAsync("ffmpeg", ["-version"], 5000);
+  } catch {
+    console.error("ERROR: ffmpeg/ffprobe not installed");
+    process.exit(2);
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+  const active = manifest.filter((e) => !e.disabled && e.role === "playable_stream");
+  const hiddenCount = manifest.length - active.length;
+  console.log(`Testing ${active.length} active playable providers (${hiddenCount} metadata/legacy hidden), concurrency=${CONCURRENCY}...`);
+
+  const results = [];
+  let idx = 0;
+  async function worker() {
+    while (idx < active.length) {
+      const i = idx++;
+      const r = await testOne(active[i]);
+      results[i] = r;
+      console.log(`${r.status === "ACTIVE_PLAYBACK_VERIFIED" ? "PASS" : "FAIL"} [${r.category}] ${r.value} (${r.totalCount}) | ${r.codec ? `${r.codec} ${r.resolution} ${r.durationSec}s` : r.error}`);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, active.length) }, worker));
 
   const verified = results.filter((r) => r.status === "ACTIVE_PLAYBACK_VERIFIED");
+  const hosts = [...new Set(verified.map((r) => r.sourceHost))];
   const report = {
     checkedAt: new Date().toISOString(),
-    verificationMethod: "ffprobe + ffmpeg 1-frame video decode",
+    verificationMethod: "ffprobe + ffmpeg 1-frame video decode (2 attempts)",
     totals: {
       activePlayable: active.length,
       decodeVerified: verified.length,
       failed: results.length - verified.length,
       hiddenOrDisabled: hiddenCount,
+      distinctVideoHosts: hosts,
       byCategory: {
         anime: verified.filter((r) => r.category === "anime").length,
         film: verified.filter((r) => r.category === "film").length,

@@ -1,0 +1,50 @@
+name: Provider Health Check
+
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'manifest.json'
+      - 'tests/health-check.js'
+
+permissions:
+  contents: write
+
+jobs:
+  health-check:
+    name: Test All Active Providers
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run live provider health check
+        run: node tests/health-check.js
+
+      - name: Commit updated health-report.json if changed
+        run: |
+          if [ -n "$(git status --porcelain health-report.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add health-report.json
+            git commit -m "chore(health): update automated provider health-report.json"
+            git push
+          else
+            echo "No change in health-report.json"
+          fi
+
+      - name: Upload health report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-health-report
+          path: health-report.json
+          retention-days: 14

@@ -90,6 +90,21 @@
     "notes": "Verified HTTP 200 (473ms) — legal public metadata/search API."
   },
   {
+    "display_name": "Archive.org Blender Open Movies (HD)",
+    "value": "blenderArchive",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "anime",
+    "priority": 6,
+    "source": "public-api",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "62 legal CC-licensed Blender Foundation animated open movies & reels with direct MP4."
+  },
+  {
     "display_name": "Dattebayo Naruto API (Anime)",
     "value": "dattebayoApi",
     "version": "1.0.0",
@@ -103,6 +118,21 @@
     "supportsEpisodes": false,
     "supportsStream": false,
     "notes": "Verified HTTP 200 (150ms) — legal public metadata/search API."
+  },
+  {
+    "display_name": "Archive.org Classic Japanese Animation",
+    "value": "archiveJapaneseAnim",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "anime",
+    "priority": 7,
+    "source": "public-api",
+    "baseUrl": "https://archive.org/advancedsearch.php",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "Public/archive Japanese animation items (filter carefully for rights before community listing)."
   },
   {
     "display_name": "PokéAPI (Anime)",
@@ -510,6 +540,21 @@
     "notes": "Legal public-domain feature films with direct playable MP4 streams."
   },
   {
+    "display_name": "Open Movies HLS (Tears of Steel / BBB)",
+    "value": "openHlsMovies",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "film",
+    "priority": 3,
+    "source": "public-api",
+    "baseUrl": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "disabled": false,
+    "supportsSearch": false,
+    "supportsEpisodes": false,
+    "supportsStream": true,
+    "notes": "Verified multi-bitrate CC-licensed Open Movie HLS streams (Tears of Steel & Big Buck Bunny)."
+  },
+  {
     "display_name": "Blender Open Movies (Film & Anim)",
     "value": "blenderOpenMovies",
     "version": "1.0.0",
@@ -553,6 +598,21 @@
     "supportsEpisodes": false,
     "supportsStream": true,
     "notes": "Verified HTTP 200 (1731ms) — legal public-domain/CC video catalog."
+  },
+  {
+    "display_name": "Public Domain Free IMDb Index",
+    "value": "publicDomainIndex",
+    "version": "1.0.0",
+    "icon": "",
+    "type": "film",
+    "priority": 6,
+    "source": "public-api",
+    "baseUrl": "https://raw.githubusercontent.com/petterreinholdtsen/public-domain-free-imdb/master/free-movies-publicdomainmovies-net.json",
+    "disabled": false,
+    "supportsSearch": true,
+    "supportsEpisodes": false,
+    "supportsStream": false,
+    "notes": "Curated index of 1,261 free public-domain movies mapped from publicdomainmovie.net."
   },
   {
     "display_name": "Archive.org Film Noir (Film)",

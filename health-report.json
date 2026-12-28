@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-28T10:26:59.381Z",
+  "checkedAt": "2026-12-28T10:28:30.121Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
     "activePlayable": 13,
@@ -42,7 +42,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 778,
+      "latencyMs": 769,
       "error": null
     },
     {
@@ -57,7 +57,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 765,
+      "latencyMs": 825,
       "error": null
     },
     {
@@ -87,7 +87,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 4079,
+      "latencyMs": 5139,
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 37,
+      "latencyMs": 21,
       "error": null
     },
     {
@@ -132,7 +132,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 8919,
+      "latencyMs": 9458,
       "error": null
     },
     {
@@ -147,7 +147,7 @@
       "durationSec": 0,
       "totalCount": 628,
       "sampleTitle": "00s Replay",
-      "latencyMs": 4915,
+      "latencyMs": 4249,
       "error": null
     },
     {
@@ -162,7 +162,7 @@
       "durationSec": 471,
       "totalCount": 1295,
       "sampleTitle": "Cicada",
-      "latencyMs": 151,
+      "latencyMs": 153,
       "error": null
     },
     {
@@ -177,7 +177,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 276,
+      "latencyMs": 637,
       "error": null
     },
     {
@@ -192,7 +192,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 178,
+      "latencyMs": 152,
       "error": null
     },
     {
@@ -207,7 +207,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 200,
+      "latencyMs": 139,
       "error": null
     },
     {
@@ -222,7 +222,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 119,
+      "latencyMs": 91,
       "error": null
     }
   ]

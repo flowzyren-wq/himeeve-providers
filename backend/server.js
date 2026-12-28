@@ -1,24 +1,33 @@
 /**
  * HimeEve Centralized Provider Backend (Zero-Dependency Node 22)
  *
- * Single place to manage ALL providers for every HimeEve APK user without rebuilding the APK.
+ * Manage ALL providers from one web dashboard (/admin) for every HimeEve APK user
+ * without rebuilding or updating the APK.
+ *
+ * Supports:
+ * - Custom JSON catalogs (`custom_json`: array, `{ items: [...] }`, or `{ metas: [...] }`)
+ * - Public API JSON sources (`loc_screening_room`, `nasa_video`, `wikimedia_commons`, `peertube_channel`)
+ * - HLS / Live TV playlists (`iptv_org` / `.m3u8`)
+ * - Subtitle providers (`stremio_subtitles`)
  *
  * Public Endpoints (consumed by APKs):
- *   GET  /health                     -> Service status & provider counts
- *   GET  /manifest.json              -> Live active manifest (no-store, sorted by priority)
- *   GET  /health-report.json         -> Latest automated ffprobe/RSS health report
- *   GET  /curated-catalog.json       -> Bundled curated VOD catalog
- *   GET  /verified-live-channels.json-> Verified HLS live TV list
- *   GET  /api/providers              -> All providers + summary counts
- *   GET  /api/catalog?category=...   -> Unified aggregator with fault isolation & cache
- *   GET  /admin                      -> Pure Light single-page web admin panel
+ *   GET  /health                       -> Service status & provider counts
+ *   GET  /manifest.json                -> Live active manifest (no-store, sorted by priority)
+ *   GET  /health-report.json           -> Latest automated ffprobe health report
+ *   GET  /curated-catalog.json         -> Bundled curated VOD catalog
+ *   GET  /verified-live-channels.json  -> Verified HLS live TV list
+ *   GET  /template-catalog.json        -> Ready-to-copy standard JSON catalog template
+ *   GET  /api/providers                -> All providers + summary counts
+ *   GET  /api/catalog?category=...     -> Unified aggregator with fault isolation & cache
+ *   GET  /admin                        -> Pure Light single-page web admin panel
  *
- * Admin Endpoints (Bearer $ADMIN_TOKEN required when ADMIN_TOKEN is set):
- *   POST   /api/providers            -> Add one provider (auto-detects URL / YouTube ID / JSON)
- *   PUT    /api/providers/:value     -> Update/toggle/re-prioritize one provider
- *   DELETE /api/providers/:value     -> Remove one provider
- *   POST   /api/providers/:value/probe -> Live health probe for one provider
+ * Admin Endpoints (Bearer $ADMIN_TOKEN required outside localhost):
+ *   POST   /api/providers              -> Add one provider (URL JSON / object JSON)
+ *   POST   /api/providers/preview      -> Auto-detect format, metadata & sample items
  *   POST   /api/providers/bulk-import  -> Import array or remote manifest.json URL
+ *   PUT    /api/providers/:value       -> Update/toggle/re-prioritize one provider
+ *   DELETE /api/providers/:value       -> Remove one provider
+ *   POST   /api/providers/:value/probe -> Live health probe for one provider
  */
 
 "use strict";
@@ -34,6 +43,7 @@ const CURATED_PATH = process.env.CURATED_FILE || path.join(ROOT_DIR, "curated-ca
 const LIVE_CHANNELS_PATH = process.env.LIVE_CHANNELS_FILE || path.join(ROOT_DIR, "verified-live-channels.json");
 const HEALTH_REPORT_PATH = process.env.HEALTH_REPORT_FILE || path.join(ROOT_DIR, "health-report.json");
 const ADMIN_HTML_PATH = path.join(__dirname, "admin.html");
+const TEMPLATE_PATH = path.join(__dirname, "template-catalog.json");
 
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || "0.0.0.0";
@@ -41,13 +51,11 @@ const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || "").trim();
 const ALLOW_UNAUTH_LOCAL = process.env.ALLOW_UNAUTH_LOCAL !== "false";
 const REQUEST_TIMEOUT_MS = Number(process.env.REQUEST_TIMEOUT_MS || 10000);
 const CATALOG_CACHE_TTL_MS = Number(process.env.CATALOG_CACHE_TTL_MS || 60000);
-const UA = "HimeEveProviderBackend/1.0 (https://github.com/flowzyren-wq/himeeve-providers)";
+const UA = "HimeEveProviderBackend/1.1 (https://github.com/flowzyren-wq/himeeve-providers)";
 const ALLOW_PRIVATE_HTTP_FOR_TESTS = process.env.ALLOW_PRIVATE_HTTP_FOR_TESTS === "1";
 
 const ALLOWED_TYPES = new Set(["anime", "film", "tokusatsu", "global"]);
 const GH_BLOB_RE = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i;
-const YT_URL_RE = /^https:\/\/(?:www\.|m\.)?youtube\.com\/(?:channel\/(UC[A-Za-z0-9_-]{16,})|feeds\/videos\.xml\?channel_id=(UC[A-Za-z0-9_-]{16,}))/i;
-const BARE_YT_RE = /^UC[A-Za-z0-9_-]{18,}$/;
 
 const catalogCache = new Map();
 const startedAt = Date.now();
@@ -111,7 +119,6 @@ function slugifyId(seed) {
 function summarize(manifest) {
   const active = manifest.filter((p) => !p.disabled);
   const direct = active.filter((p) => p.role === "playable_stream");
-  const yt = active.filter((p) => p.role === "official_youtube" && p.sourceType === "youtube_rss");
   const byCategory = { anime: 0, film: 0, tokusatsu: 0, global: 0 };
   for (const p of active) {
     const k = String(p.type || "film").toLowerCase();
@@ -122,18 +129,11 @@ function summarize(manifest) {
     active: active.length,
     disabled: manifest.length - active.length,
     directPlayable: direct.length,
-    officialYouTubeRss: yt.length,
     subtitleProviders: active.filter((p) => p.role === "subtitle_provider").length,
     byCategory,
   };
 }
 
-/**
- * Normalizes any developer input into a clean ProviderConfig object:
- * - Bare YouTube UC... ID or channel/RSS URL -> `youtube_rss`
- * - Direct HTTPS JSON URL -> `custom_json`
- * - Full JSON object -> validated & filled with safe defaults
- */
 function normalizeProviderInput(input, fallbackCategory = "film") {
   if (!input) return { error: "Payload kosong." };
 
@@ -141,20 +141,11 @@ function normalizeProviderInput(input, fallbackCategory = "film") {
     ? String(fallbackCategory).toLowerCase()
     : "film";
 
-  // Allow string shorthand: { input: "https://..." } or bare string
   if (typeof input === "string") {
     const s = input.trim();
-    if (!s) return { error: "URL atau ID provider kosong." };
+    if (!s) return { error: "URL provider kosong." };
     if (/archive\.org/i.test(s) || /"archive_org"/i.test(s)) {
       return { error: "Sumber archive.org diblokir sesuai kebijakan HimeEve." };
-    }
-    if (BARE_YT_RE.test(s)) {
-      return normalizeProviderInput({ channel: s, type: catDefault, sourceType: "youtube_rss" }, catDefault);
-    }
-    const ytMatch = s.match(YT_URL_RE);
-    if (ytMatch) {
-      const cid = ytMatch[1] || ytMatch[2];
-      return normalizeProviderInput({ channel: cid, type: catDefault, sourceType: "youtube_rss" }, catDefault);
     }
     const url = normalizeGitHubRaw(s);
     if (!isAllowedUrl(url)) {
@@ -164,17 +155,16 @@ function normalizeProviderInput(input, fallbackCategory = "film") {
   }
 
   if (typeof input !== "object" || Array.isArray(input)) {
-    return { error: "Format provider harus berupa objek JSON atau string URL/ID." };
+    return { error: "Format provider harus berupa objek JSON atau string URL HTTPS." };
   }
 
-  // Handle wrapper { input: "...", type: "anime", display_name: "..." }
-  if (typeof input.input === "string" && !input.baseUrl && !input.channel) {
+  if (typeof input.input === "string" && !input.baseUrl) {
     const parsed = normalizeProviderInput(input.input, input.type || catDefault);
     if (parsed.error) return parsed;
     if (input.display_name || input.displayName) {
       parsed.entry.display_name = String(input.display_name || input.displayName).trim();
     }
-    if (input.priority !== undefined) parsed.entry.priority = Number(input.priority) || 20;
+    if (input.priority !== undefined) parsed.entry.priority = Number(input.priority) || 15;
     if (input.notes) parsed.entry.notes = String(input.notes).trim();
     return parsed;
   }
@@ -183,56 +173,23 @@ function normalizeProviderInput(input, fallbackCategory = "film") {
     return { error: "Sumber archive.org diblokir sesuai kebijakan HimeEve." };
   }
 
-  const channel = String(input.channel || "").trim();
-  const rawBaseUrl = normalizeGitHubRaw(input.baseUrl || input.url || "");
-  const sourceType = String(input.sourceType || "").trim() ||
-    (channel.startsWith("UC") && !rawBaseUrl ? "youtube_rss" : "custom_json");
-
-  let baseUrl = rawBaseUrl;
-  if (sourceType === "youtube_rss") {
-    if (!channel || !channel.startsWith("UC")) {
-      const m = rawBaseUrl.match(YT_URL_RE);
-      if (m) {
-        const cid = m[1] || m[2];
-        baseUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`;
-        input.channel = cid;
-      } else {
-        return { error: "Provider youtube_rss butuh channel ID berawalan UC..." };
-      }
-    } else if (!baseUrl) {
-      baseUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channel}`;
-    }
-  } else if (baseUrl && !isAllowedUrl(baseUrl)) {
+  const baseUrl = normalizeGitHubRaw(input.baseUrl || input.url || "");
+  if (!baseUrl) return { error: "baseUrl HTTPS wajib diisi." };
+  if (!isAllowedUrl(baseUrl)) {
     return { error: "baseUrl wajib menggunakan HTTPS dan bukan archive.org." };
-  } else if (!baseUrl && sourceType === "custom_json") {
-    return { error: "baseUrl HTTPS wajib diisi untuk provider custom_json." };
   }
 
-  const finalChannel = String(input.channel || channel || "").trim();
+  const sourceType = String(input.sourceType || "custom_json").trim();
   const type = ALLOWED_TYPES.has(String(input.type || "").toLowerCase())
     ? String(input.type).toLowerCase()
     : catDefault;
-
-  const role = String(input.role || "").trim() || (
-    sourceType === "youtube_rss"
-      ? "official_youtube"
-      : sourceType === "stremio_subtitles"
-        ? "subtitle_provider"
-        : "playable_stream"
-  );
-
-  const value = String(input.value || input.id || "").trim() ||
-    (sourceType === "youtube_rss" && finalChannel
-      ? `yt_${finalChannel.slice(-8)}`
-      : slugifyId(`${sourceType}:${baseUrl}:${finalChannel}`));
+  const role = String(input.role || "").trim() ||
+    (sourceType === "stremio_subtitles" ? "subtitle_provider" : "playable_stream");
+  const value = String(input.value || input.id || "").trim() || slugifyId(`${sourceType}:${baseUrl}`);
 
   let hostLabel = value;
-  try {
-    if (baseUrl) hostLabel = new URL(baseUrl).hostname.replace(/^www\./, "");
-  } catch {}
-
-  const displayName = String(input.display_name || input.displayName || "").trim() ||
-    (sourceType === "youtube_rss" ? `YouTube Resmi · ${finalChannel.slice(-6)}` : `Provider · ${hostLabel}`);
+  try { hostLabel = new URL(baseUrl).hostname.replace(/^www\./, ""); } catch {}
+  const displayName = String(input.display_name || input.displayName || "").trim() || `Provider · ${hostLabel}`;
 
   const entry = {
     display_name: displayName,
@@ -244,49 +201,47 @@ function normalizeProviderInput(input, fallbackCategory = "film") {
     sourceType,
     source: String(input.source || "backend_managed"),
     baseUrl,
-    priority: Number.isFinite(Number(input.priority)) ? Number(input.priority) : 20,
+    priority: Number.isFinite(Number(input.priority)) ? Number(input.priority) : 15,
     disabled: Boolean(input.disabled),
     supportsSearch: input.supportsSearch !== undefined ? Boolean(input.supportsSearch) : role !== "subtitle_provider",
     supportsEpisodes: input.supportsEpisodes !== undefined ? Boolean(input.supportsEpisodes) : role === "playable_stream",
     supportsStream: input.supportsStream !== undefined ? Boolean(input.supportsStream) : role === "playable_stream",
-    notes: String(input.notes || "Dikelola lewat HimeEve Centralized Provider Backend."),
+    notes: String(input.notes || "Dikelola lewat HimeEve Provider Backend."),
   };
-  if (finalChannel) entry.channel = finalChannel;
   if (input.origin) entry.origin = String(input.origin).trim();
+  if (input.channel) entry.channel = String(input.channel).trim();
   if (input.query) entry.query = String(input.query).trim();
-
   return { entry };
 }
 
-function decodeXml(s) {
-  return String(s || "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
-}
-
-function parseYouTubeRssItems(xml, provider) {
+function parseM3uItems(text, provider) {
+  const lines = String(text || "").split(/\r?\n/);
   const items = [];
-  for (const m of String(xml).matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
-    const b = m[1];
-    const vid = (b.match(/<yt:videoId>([^<]+)<\/yt:videoId>/) || [])[1];
-    const title = decodeXml((b.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").trim();
-    if (!vid || !title) continue;
-    const thumb = (b.match(/<media:thumbnail[^>]*url="([^"]+)"/) || [])[1] || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
-    const yearMatch = (b.match(/<published>(\d{4})-/) || [])[1];
-    items.push({
-      id: `yt:${vid}`,
-      title,
-      category: provider.type,
-      year: yearMatch ? Number(yearMatch) : 0,
-      image: thumb,
-      streamUrl: `https://www.youtube.com/watch?v=${vid}`,
-      streamType: "youtube",
-      provider: provider.value,
-      providerName: provider.display_name,
-    });
+  let pendingTitle = "";
+  let pendingLogo = "";
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("#EXTINF:")) {
+      pendingLogo = (line.match(/tvg-logo="([^"]+)"/i) || [])[1] || "";
+      pendingTitle = line.split(",").slice(1).join(",").trim() || "Stream HLS";
+    } else if (line.startsWith("https://") || (ALLOW_PRIVATE_HTTP_FOR_TESTS && line.startsWith("http://"))) {
+      if (isAllowedUrl(line)) {
+        items.push({
+          id: slugifyId(line),
+          title: pendingTitle || "Live Stream",
+          category: provider.type,
+          image: pendingLogo,
+          streamUrl: line,
+          streamType: "m3u8",
+          quality: "HLS",
+          provider: provider.value,
+          providerName: provider.display_name,
+        });
+      }
+      pendingTitle = "";
+      pendingLogo = "";
+    }
   }
   return items;
 }
@@ -319,23 +274,19 @@ async function fetchProviderItems(provider, limit = 12) {
       }));
   }
 
-  if (provider.sourceType === "youtube_rss") {
-    const url = provider.baseUrl || `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(provider.channel || "")}`;
-    const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-    if (!res.ok) throw new Error(`RSS HTTP ${res.status}`);
-    const xml = await res.text();
-    return parseYouTubeRssItems(xml, provider).slice(0, limit);
-  }
-
   if (provider.sourceType === "custom_json") {
     if (!isAllowedUrl(provider.baseUrl)) throw new Error("Invalid custom_json URL");
     const res = await fetch(provider.baseUrl, {
-      headers: { "User-Agent": UA, Accept: "application/json" },
+      headers: { "User-Agent": UA, Accept: "application/json, text/plain" },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!res.ok) throw new Error(`JSON HTTP ${res.status}`);
-    const json = await res.json();
-    const rawItems = Array.isArray(json) ? json : (json.items || json.metas || []);
+    const text = await res.text();
+    if (text.trimStart().startsWith("#EXTM3U")) {
+      return parseM3uItems(text, provider).slice(0, limit);
+    }
+    const json = JSON.parse(text);
+    const rawItems = Array.isArray(json) ? json : (json.items || json.metas || json.data || json.results || []);
     return rawItems
       .filter((x) => x && (x.title || x.name) && (x.streamUrl || x.url) && isAllowedUrl(x.streamUrl || x.url))
       .slice(0, limit)
@@ -479,14 +430,12 @@ function createServer() {
     const pathname = url.pathname;
 
     try {
-      // Admin Web Dashboard
       if (req.method === "GET" && (pathname === "/" || pathname === "/admin")) {
         const html = fs.readFileSync(ADMIN_HTML_PATH, "utf8");
         res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
         return res.end(html);
       }
 
-      // Public static-compatible endpoints consumed directly by HimeEve APK
       if (req.method === "GET" && pathname === "/manifest.json") {
         return sendJson(res, 200, loadManifest());
       }
@@ -499,12 +448,15 @@ function createServer() {
       if (req.method === "GET" && pathname === "/verified-live-channels.json") {
         return sendJson(res, 200, readJsonFile(LIVE_CHANNELS_PATH, { channels: [] }));
       }
+      if (req.method === "GET" && pathname === "/template-catalog.json") {
+        return sendJson(res, 200, readJsonFile(TEMPLATE_PATH, { items: [] }));
+      }
       if (req.method === "GET" && pathname === "/health") {
         const manifest = loadManifest();
         return sendJson(res, 200, {
           ok: true,
           service: "himeeve-provider-backend",
-          version: "1.0.0",
+          version: "1.1.0",
           uptimeSec: Math.round((Date.now() - startedAt) / 1000),
           authRequired: Boolean(ADMIN_TOKEN),
           archiveOrgExcluded: true,
@@ -512,7 +464,6 @@ function createServer() {
         });
       }
 
-      // Public provider list + summary
       if (req.method === "GET" && pathname === "/api/providers") {
         const manifest = loadManifest();
         const catFilter = (url.searchParams.get("category") || "").toLowerCase();
@@ -522,7 +473,6 @@ function createServer() {
         return sendJson(res, 200, { summary: summarize(manifest), providers: items });
       }
 
-      // Public unified aggregator (isolates dead/failing providers automatically!)
       if (req.method === "GET" && pathname === "/api/catalog") {
         const category = (url.searchParams.get("category") || "all").toLowerCase();
         const query = (url.searchParams.get("q") || "").trim().toLowerCase();
@@ -569,11 +519,6 @@ function createServer() {
         return sendJson(res, 200, payload);
       }
 
-      // Public template catalog compatible with CustomJsonProviderAdapter
-      if (req.method === "GET" && pathname === "/template-catalog.json") {
-        return sendJson(res, 200, readJsonFile(path.join(__dirname, "template-catalog.json"), { items: [] }));
-      }
-
       // --- Admin endpoints ---
       if (["POST", "PUT", "DELETE"].includes(req.method) && pathname.startsWith("/api/providers")) {
         if (!isAuthorized(req)) {
@@ -584,7 +529,7 @@ function createServer() {
           });
         }
 
-        // POST /api/providers/preview -> auto-detect format, metadata & sample items
+        // POST /api/providers/preview -> auto-detect JSON catalog, public API JSON, or #EXTM3U playlist
         if (req.method === "POST" && pathname === "/api/providers/preview") {
           const body = await readBodyJson(req);
           const norm = normalizeProviderInput(body.input || body, body.type || "film");
@@ -592,10 +537,9 @@ function createServer() {
 
           const t0 = Date.now();
           const entry = norm.entry;
-          const fetchUrl = entry.baseUrl;
           try {
-            const r = await fetch(fetchUrl, {
-              headers: { "User-Agent": UA, Accept: "application/json, application/atom+xml, application/xml, text/plain" },
+            const r = await fetch(entry.baseUrl, {
+              headers: { "User-Agent": UA, Accept: "application/json, text/plain, */*" },
               signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
             });
             if (!r.ok) {
@@ -604,22 +548,18 @@ function createServer() {
             const rawText = await r.text();
             const trimmed = rawText.trimStart();
 
-            // 1. Auto-detect YouTube Atom/RSS XML
-            if (trimmed.startsWith("<") && rawText.includes("<entry>") && rawText.includes("yt:videoId")) {
-              const items = parseYouTubeRssItems(rawText, entry);
-              const channelTitle = decodeXml((rawText.match(/<feed[\s\S]*?<title>([\s\S]*?)<\/title>/) || [])[1] || "").trim();
-              if (channelTitle && !body.display_name) entry.display_name = `${channelTitle} (YouTube Resmi)`;
+            if (trimmed.startsWith("#EXTM3U")) {
+              const items = parseM3uItems(rawText, entry);
               return sendJson(res, 200, {
                 ok: true,
-                detectedFormat: "youtube_rss",
+                detectedFormat: "m3u_playlist",
                 itemCount: items.length,
                 latencyMs: Date.now() - t0,
-                samples: items.slice(0, 3).map((x) => ({ title: x.title, year: x.year, image: x.image, streamUrl: x.streamUrl })),
+                samples: items.slice(0, 3).map((x) => ({ title: x.title, image: x.image, streamUrl: x.streamUrl })),
                 suggestedProvider: entry,
               });
             }
 
-            // 2. Auto-detect JSON catalog (custom_json / PeerTube / public API)
             let parsedJson = null;
             try { parsedJson = JSON.parse(rawText); } catch {}
             if (parsedJson !== null) {
@@ -634,7 +574,7 @@ function createServer() {
                   title: x?.title || x?.name || "Tanpa judul",
                   year: Number(x?.year || 0),
                   category: x?.category || entry.type,
-                  image: x?.image || x?.poster || x?.thumbnailPath || "",
+                  image: x?.image || x?.poster || "",
                   streamUrl: x?.streamUrl || x?.url || "",
                 }));
                 return sendJson(res, 200, {
@@ -650,14 +590,13 @@ function createServer() {
 
             return sendJson(res, 422, {
               ok: false,
-              error: "Format belum dikenali otomatis. Pastikan URL mengembalikan JSON array/{items} atau XML Atom/RSS YouTube.",
+              error: "Format belum dikenali. Gunakan JSON array/{items}/{metas} atau playlist #EXTM3U.",
             });
           } catch (err) {
             return sendJson(res, 502, { ok: false, error: `Gagal membaca URL: ${err.message || err}` });
           }
         }
 
-        // POST /api/providers/bulk-import
         if (req.method === "POST" && pathname === "/api/providers/bulk-import") {
           const body = await readBodyJson(req);
           let rawList = [];
@@ -694,7 +633,6 @@ function createServer() {
           return sendJson(res, 200, { ok: true, addedCount: added.length, added, rejected, summary: summarize(saved) });
         }
 
-        // POST /api/providers/:value/probe
         const probeMatch = pathname.match(/^\/api\/providers\/([^/]+)\/probe$/);
         if (req.method === "POST" && probeMatch) {
           const val = decodeURIComponent(probeMatch[1]);
@@ -704,7 +642,6 @@ function createServer() {
           return sendJson(res, result.ok ? 200 : 502, result);
         }
 
-        // POST /api/providers
         if (req.method === "POST" && pathname === "/api/providers") {
           const body = await readBodyJson(req);
           const norm = normalizeProviderInput(body, body.type || "film");
@@ -714,9 +651,7 @@ function createServer() {
           let probe = null;
           if (shouldVerify) {
             probe = await probeProvider(norm.entry);
-            if (!probe.ok) {
-              return sendJson(res, 422, { error: "Verifikasi provider gagal.", probe });
-            }
+            if (!probe.ok) return sendJson(res, 422, { error: "Verifikasi provider gagal.", probe });
           }
 
           const manifest = loadManifest();
@@ -734,7 +669,6 @@ function createServer() {
           });
         }
 
-        // PUT /api/providers/:value
         const itemMatch = pathname.match(/^\/api\/providers\/([^/]+)$/);
         if (req.method === "PUT" && itemMatch) {
           const val = decodeURIComponent(itemMatch[1]);
@@ -754,7 +688,6 @@ function createServer() {
           return sendJson(res, 200, { ok: true, provider: norm.entry, summary: summarize(saved) });
         }
 
-        // DELETE /api/providers/:value
         if (req.method === "DELETE" && itemMatch) {
           const val = decodeURIComponent(itemMatch[1]);
           const manifest = loadManifest();
@@ -784,4 +717,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer, normalizeProviderInput, normalizeGitHubRaw, parseYouTubeRssItems, summarize };
+module.exports = { createServer, normalizeProviderInput, normalizeGitHubRaw, parseM3uItems, summarize };

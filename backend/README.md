@@ -1,35 +1,34 @@
-# HimeEve Centralized Provider Backend
+# HimeEve Provider Backend (Website + API Pusat)
 
-Satu backend pusat (Node 22 tanpa dependency tambahan) untuk mengelola **semua provider** bagi seluruh pengguna APK HimeEve — **tanpa edit kode APK dan tanpa rebuild APK**.
+Kelola semua provider (`custom_json`, API publik, playlist `#EXTM3U`) dari **satu website (`/admin`)** — setiap perubahan otomatis diikuti oleh seluruh APK HimeEve (sinkron tiap 5 menit, tanpa rebuild APK).
 
-## Cara Menjalankan Lokal
-```bash
-node backend/server.js
-# Buka dashboard admin: http://localhost:8787/admin
-# Endpoint APK:         http://localhost:8787/manifest.json
-```
+## Link Repository & File Penting
+- Repo: `https://github.com/flowzyren-wq/himeeve-providers`
+- Backend: `https://github.com/flowzyren-wq/himeeve-providers/tree/main/backend`
+- Dockerfile: `https://github.com/flowzyren-wq/himeeve-providers/blob/main/backend/Dockerfile`
+- Template JSON: `https://raw.githubusercontent.com/flowzyren-wq/himeeve-providers/main/backend/template-catalog.json`
+- Manifest aktif: `https://github.com/flowzyren-wq/himeeve-providers/blob/main/manifest.json`
 
-Untuk produksi, **wajib** set token admin:
-```bash
-ADMIN_TOKEN="ganti-dengan-token-panjang-acak" PORT=8080 node backend/server.js
-```
+## Deploy ke Domain Sendiri
+1. Deploy repo `flowzyren-wq/himeeve-providers` menggunakan `backend/Dockerfile` (VPS / Coolify / Railway / Render / Fly.io / Cloud Run).
+2. Set environment variable:
+   ```env
+   ADMIN_TOKEN=ganti-dengan-token-panjang-acak
+   PORT=8080
+   HOST=0.0.0.0
+   ```
+3. Arahkan DNS domain milikmu (misalnya `api.domainkamu.com`) ke server tersebut.
+4. Buka **`https://api.domainkamu.com/admin`**, masukkan `ADMIN_TOKEN`, lalu tambah/tes/matikan/hapus provider dari website.
+5. Hubungkan APK ke domainmu **1× saja**: ubah `DEFAULT_REMOTE_MANIFEST_URL` di `HimeEve/.../ProviderRegistry.kt` ke `https://api.domainkamu.com/manifest.json`.
 
 ## Endpoint Utama
-### Publik (dibaca otomatis oleh semua APK)
-- `GET /health` — status backend & ringkasan provider
-- `GET /manifest.json` — daftar provider aktif (`Cache-Control: no-store`, diurutkan per `priority`)
-- `GET /api/providers?category=all|anime|film|tokusatsu` — daftar + statistik
-- `GET /api/catalog?category=anime&q=...&limit=10` — aggregator terpadu (isolasi error otomatis: 1 provider mati tidak merusak provider lain)
-- `GET /curated-catalog.json`, `GET /verified-live-channels.json`, `GET /health-report.json`
-
-### Admin (`Authorization: Bearer $ADMIN_TOKEN` di produksi)
-- `POST /api/providers?verify=1` — tambah provider (cukup kirim `{ "input": "https://.../catalog.json", "type": "film" }` atau ID channel YouTube `UC...` atau objek JSON lengkap)
-- `PUT /api/providers/:value` — ubah prioritas / aktifkan / matikan 1 provider
+- `GET /admin` — website dashboard kelola provider
+- `GET /manifest.json` — daftar provider aktif untuk semua APK (`Cache-Control: no-store`)
+- `GET /template-catalog.json` — template JSON siap pakai (Anime / Film / Tokusatsu)
+- `GET /api/catalog?category=all|anime|film|tokusatsu&q=...` — aggregator terpadu dengan isolasi error otomatis
+- `POST /api/providers/preview` — deteksi otomatis format (`custom_json`, `public_api_json`, `m3u_playlist`) & pratinjau metadata
+- `POST /api/providers?verify=1` — tambah & tes provider baru
+- `PUT /api/providers/:value` — ubah / matikan / aktifkan 1 provider
 - `DELETE /api/providers/:value` — hapus 1 provider
-- `POST /api/providers/:value/probe` — tes hidup 1 provider secara langsung
-- `POST /api/providers/bulk-import` — impor array atau URL `manifest.json`
-
-## Deploy & Hubungkan ke Semua APK
-1. Deploy folder ini dengan `backend/Dockerfile` (Cloud Run, Railway, Render, Fly.io, atau VPS).
-2. Jika tanpa server sendiri, cukup edit `manifest.json` langsung di GitHub — semua APK sudah otomatis sinkron dari `raw.githubusercontent.com/flowzyren-wq/himeeve-providers/main/manifest.json` tiap **5 menit** saat aplikasi dibuka.
-3. Jika sudah deploy backend sendiri, cukup arahkan konstanta `DEFAULT_REMOTE_MANIFEST_URL` di `HimeEve/.../ProviderRegistry.kt` ke `https://<domain-backend-kamu>/manifest.json`.
+- `POST /api/providers/:value/probe` — tes ulang 1 provider
+- `POST /api/providers/bulk-import` — impor banyak provider sekaligus

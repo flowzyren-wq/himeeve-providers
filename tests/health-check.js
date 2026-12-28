@@ -190,72 +190,29 @@ async function testOne(entry) {
     }
   }));
 
-  const ytActive = manifest.filter((e) => !e.disabled && e.role === "official_youtube" && e.sourceType === "youtube_rss");
-  console.log(`\nChecking ${ytActive.length} official YouTube RSS feeds...`);
-  const ytResults = await Promise.all(ytActive.map(async (entry) => {
-    const t0 = Date.now();
-    try {
-      const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(entry.channel || "")}`;
-      const res = await fetch(feedUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
-      const xml = await res.text();
-      const count = (xml.match(/<entry>/g) || []).length;
-      const sampleTitle = (xml.match(/<entry>[\s\S]*?<title>([\s\S]*?)<\/title>/) || [])[1] || "";
-      const ok = res.ok && count > 0;
-      const out = {
-        value: entry.value,
-        category: entry.type,
-        sourceType: entry.sourceType,
-        sourceHost: "www.youtube.com",
-        status: ok ? "OFFICIAL_RSS_ACTIVE" : "FAILED_OR_DEAD",
-        decodeVerified: false,
-        entriesCount: count,
-        sampleTitle: sampleTitle.replace(/\s+/g, " ").trim().slice(0, 80),
-        latencyMs: Date.now() - t0,
-        error: ok ? null : `HTTP ${res.status}, entries=${count}`,
-      };
-      console.log(`[YT] ${out.status} | ${entry.type} | ${entry.value} | entries=${count} ${out.error || ""}`);
-      return out;
-    } catch (e) {
-      return { value: entry.value, category: entry.type, sourceType: entry.sourceType, sourceHost: "www.youtube.com", status: "FAILED_OR_DEAD", decodeVerified: false, entriesCount: 0, latencyMs: Date.now() - t0, error: e.message };
-    }
-  }));
-
   const passed = results.filter((r) => r.decodeVerified);
   const failed = results.filter((r) => !r.decodeVerified);
-  const ytPassed = ytResults.filter((r) => r.status === "OFFICIAL_RSS_ACTIVE");
-  const ytFailed = ytResults.filter((r) => r.status !== "OFFICIAL_RSS_ACTIVE");
   const report = {
-    version: "3.1.0",
+    version: "3.3.0",
     archiveOrgExcluded: true,
     checkedAt: new Date().toISOString(),
-    verificationMethod: "ffprobe metadata + ffmpeg 1-frame decode (direct) + Atom XML entry check (official_youtube)",
+    verificationMethod: "ffprobe metadata + ffmpeg 1-frame decode",
     totals: {
       activePlayable: active.length,
       decodeVerified: passed.length,
       failed: failed.length,
-      officialYouTubeRss: ytActive.length,
-      officialYouTubeRssActive: ytPassed.length,
-      officialYouTubeRssFailed: ytFailed.length,
       distinctVideoHosts: [...new Set(passed.map((r) => r.sourceHost))],
-      distinctSourceTypes: [...new Set([...passed.map((r) => r.sourceType), ...ytPassed.map((r) => r.sourceType)])],
+      distinctSourceTypes: [...new Set(passed.map((r) => r.sourceType))],
       byCategory: {
         anime: passed.filter((r) => r.category === "anime").length,
         film: passed.filter((r) => r.category === "film").length,
         tokusatsu: passed.filter((r) => r.category === "tokusatsu").length,
       },
-      officialYouTubeByCategory: {
-        anime: ytPassed.filter((r) => r.category === "anime").length,
-        film: ytPassed.filter((r) => r.category === "film").length,
-        tokusatsu: ytPassed.filter((r) => r.category === "tokusatsu").length,
-      },
     },
-    providers: [
-      ...results.sort((a, b) => a.category.localeCompare(b.category) || a.value.localeCompare(b.value)),
-      ...ytResults.sort((a, b) => a.category.localeCompare(b.category) || a.value.localeCompare(b.value)),
-    ],
+    providers: results.sort((a, b) => a.category.localeCompare(b.category) || a.value.localeCompare(b.value)),
   };
   fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
   console.log("\n=== SUMMARY ===");
   console.log(JSON.stringify(report.totals, null, 2));
-  if (failed.length > 0 || ytFailed.length > 0) process.exitCode = 1;
+  if (failed.length > 0) process.exitCode = 1;
 })();

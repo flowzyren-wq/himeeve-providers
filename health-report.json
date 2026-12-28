@@ -1,15 +1,12 @@
 {
-  "version": "3.1.0",
+  "version": "3.3.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-28T22:04:27.105Z",
-  "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode (direct) + Atom XML entry check (official_youtube)",
+  "checkedAt": "2026-12-28T22:10:55.512Z",
+  "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
     "activePlayable": 13,
     "decodeVerified": 13,
     "failed": 0,
-    "officialYouTubeRss": 29,
-    "officialYouTubeRssActive": 29,
-    "officialYouTubeRssFailed": 0,
     "distinctVideoHosts": [
       "www.loc.gov",
       "raw.githubusercontent.com",
@@ -22,19 +19,13 @@
       "curated_catalog",
       "wikimedia_commons",
       "nasa_video",
-      "peertube_channel",
       "iptv_org",
-      "youtube_rss"
+      "peertube_channel"
     ],
     "byCategory": {
       "anime": 5,
       "film": 8,
       "tokusatsu": 0
-    },
-    "officialYouTubeByCategory": {
-      "anime": 15,
-      "film": 9,
-      "tokusatsu": 5
     }
   },
   "providers": [
@@ -50,7 +41,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 939,
+      "latencyMs": 927,
       "error": null
     },
     {
@@ -65,7 +56,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 996,
+      "latencyMs": 749,
       "error": null
     },
     {
@@ -95,7 +86,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 7424,
+      "latencyMs": 4471,
       "error": null
     },
     {
@@ -110,7 +101,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 2399,
+      "latencyMs": 7767,
       "error": null
     },
     {
@@ -140,7 +131,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 7893,
+      "latencyMs": 8617,
       "error": null
     },
     {
@@ -151,11 +142,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "640x360",
+      "resolution": "1024x576",
       "durationSec": 0,
       "totalCount": 628,
       "sampleTitle": "00s Replay",
-      "latencyMs": 7120,
+      "latencyMs": 3953,
       "error": null
     },
     {
@@ -170,7 +161,7 @@
       "durationSec": 471,
       "totalCount": 1289,
       "sampleTitle": "Cicada",
-      "latencyMs": 2927,
+      "latencyMs": 153,
       "error": null
     },
     {
@@ -185,7 +176,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 410,
+      "latencyMs": 141,
       "error": null
     },
     {
@@ -200,7 +191,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 479,
+      "latencyMs": 238,
       "error": null
     },
     {
@@ -215,7 +206,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 255,
+      "latencyMs": 172,
       "error": null
     },
     {
@@ -230,355 +221,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 210,
-      "error": null
-    },
-    {
-      "value": "ytAnimeLog",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "主人公がイケメンになるアニメ！？【エレモンチャンネル】",
-      "latencyMs": 1002,
-      "error": null
-    },
-    {
-      "value": "ytAniOneAsia",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "2027年1月新番《肌肉魔法使-MASHLE- 三魔對爭神覺者最終試驗篇》預告【Ani-One Asia】",
-      "latencyMs": 244,
-      "error": null
-    },
-    {
-      "value": "ytAniOneIndonesia",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Full Episode | You are Ms. Servant. - Sub Indo 【 Ani-One Indonesia 】",
-      "latencyMs": 853,
-      "error": null
-    },
-    {
-      "value": "ytAniOnePhilippines",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Battle Spirits [Re] ZEKKAI NO KU | Episode #12 (EN Sub / JP Dub) 【Ani-One Philip",
-      "latencyMs": 233,
-      "error": null
-    },
-    {
-      "value": "ytAniOneThailand",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Battle Spirits [Re]: ห้วงมิติเขตแดนสัมบูรณ์ ตอนที่ 12 [ซับไทย]【Ani-One Thailand】",
-      "latencyMs": 221,
-      "error": null
-    },
-    {
-      "value": "ytAtashinchiOfficial",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "「人気ショート動画まとめ㉘」 | 特別映像 | あたしンち",
-      "latencyMs": 254,
-      "error": null
-    },
-    {
-      "value": "ytGundamInfo",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "【EN Dub】Mobile Suit Gundam SEED DESTINY - Episode46",
-      "latencyMs": 79,
-      "error": null
-    },
-    {
-      "value": "ytItsAnimeRemow",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Torikai's story hits hard... That's why Todoroki means so much to him! 💔✨",
-      "latencyMs": 226,
-      "error": null
-    },
-    {
-      "value": "ytMuseAsia",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "《A Certain Dark Item》Anime Highlight",
-      "latencyMs": 469,
-      "error": null
-    },
-    {
-      "value": "ytMuseIndonesia",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Mushoku Tensei: Jobless Reincarnation Season 3 - Episode 13 [Bahasa Indonesia]",
-      "latencyMs": 223,
-      "error": null
-    },
-    {
-      "value": "ytMuseMalaysia",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "《Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!》 PV [Malay Su",
-      "latencyMs": 227,
-      "error": null
-    },
-    {
-      "value": "ytMusePhilippines",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "A Third Lover《The World's Finest Assassin Gets Reincarnated in Another World》Hig",
-      "latencyMs": 234,
-      "error": null
-    },
-    {
-      "value": "ytPokemonAsiaEng",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Pokémon Horizons: Season 3 | Episode 43 | Pokémon Asia ENG",
-      "latencyMs": 152,
-      "error": null
-    },
-    {
-      "value": "ytToeiAnimation",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Star Detective Precure! | Episode 48 Trailer | Anna and Mikuru",
-      "latencyMs": 983,
-      "error": null
-    },
-    {
-      "value": "ytTohoAnimation",
-      "category": "anime",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "【期間限定公開】『ヴィジランテ -僕のヒーローアカデミア ILLEGALS-』相澤学生編アナザービジュアル公開記念｜第2期「相澤学生編」第19話「雨と雲」｜各種",
-      "latencyMs": 263,
-      "error": null
-    },
-    {
-      "value": "ytCultCinemaClassics",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "TORN BETWEEN TRADITION AND BROADWAY! 🎹 The Jazz Singer (1927) | Musical Drama",
-      "latencyMs": 82,
-      "error": null
-    },
-    {
-      "value": "ytDustSciFi",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Lola | Sci-Fi Short Film | DUST",
-      "latencyMs": 246,
-      "error": null
-    },
-    {
-      "value": "ytKoreanClassicFilm",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "여고졸업반 (1975) / Graduating School Girls (Yeogojol-eobban)",
-      "latencyMs": 471,
-      "error": null
-    },
-    {
-      "value": "ytMaverickMovies",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Hoodie Girls Gang | Full Movie | A $10,000 Bail Rescue Turns Into a Dangerous He",
-      "latencyMs": 1104,
-      "error": null
-    },
-    {
-      "value": "ytMosfilmOfficial",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Der Zarenmörder | DRAMA | mit deutschen Untertiteln",
-      "latencyMs": 298,
-      "error": null
-    },
-    {
-      "value": "ytOmeletoCinema",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "SET MENU | Omeleto",
-      "latencyMs": 252,
-      "error": null
-    },
-    {
-      "value": "ytPopcornflix",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "A Birder's Guide To Everything | FULL MOVIE | Comedy | Kodi Smit-McPhee, Alex Wo",
-      "latencyMs": 237,
-      "error": null
-    },
-    {
-      "value": "ytShoutStudios",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "William Shatner's Gonzo Ballet | FULL MOVIE | Ben Folds, Henry Rollins | Music D",
-      "latencyMs": 463,
-      "error": null
-    },
-    {
-      "value": "ytWuTangCollection",
-      "category": "film",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "Wu Tang Collection - Fist of Golden Monkey + Dragon Force Operation",
-      "latencyMs": 251,
-      "error": null
-    },
-    {
-      "value": "ytPowerRangersOfficial",
-      "category": "tokusatsu",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "🔴 LIVE 24/7 | Power Rangers Jungle Fury ⚡️Full Season Episodes 1–38 | Power Ran",
-      "latencyMs": 223,
-      "error": null
-    },
-    {
-      "value": "ytToeiTokusatsu",
-      "category": "tokusatsu",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "KAMEN RIDER MY-TH | #16",
-      "latencyMs": 528,
-      "error": null
-    },
-    {
-      "value": "ytTokuShoutsu",
-      "category": "tokusatsu",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "KAMEN RIDER RYUKI❗️(ALL EPISODES STREAMING NOW) ‼️",
-      "latencyMs": 257,
-      "error": null
-    },
-    {
-      "value": "ytUltramanIndonesiaRTV",
-      "category": "tokusatsu",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "ULTRAMAN TEO RTV | Kemunculan Vialoga | EPISODE 23 PART 1",
-      "latencyMs": 223,
-      "error": null
-    },
-    {
-      "value": "ytUltramanOfficial",
-      "category": "tokusatsu",
-      "sourceType": "youtube_rss",
-      "sourceHost": "www.youtube.com",
-      "status": "OFFICIAL_RSS_ACTIVE",
-      "decodeVerified": false,
-      "entriesCount": 15,
-      "sampleTitle": "グリッドマンシリーズ完全新作アニメーション「NEXT GRIDMAN PROJECT」制作決定PV",
-      "latencyMs": 859,
+      "latencyMs": 141,
       "error": null
     }
   ]

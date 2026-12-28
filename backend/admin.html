@@ -67,6 +67,7 @@
     #msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; display: none; }
     #msg.ok { display: block; background: var(--ok-bg); color: var(--ok); }
     #msg.err { display: block; background: var(--err-bg); color: var(--err); }
+    pre { margin: 0; padding: 12px; border-radius: 10px; background: #f4f5f7; font-size: 12px; overflow: auto; max-height: 190px; }
   </style>
 </head>
 <body>
@@ -74,10 +75,10 @@
     <header>
       <div>
         <h1>HimeEve · Pusat Kelola Provider</h1>
-        <div class="sub">Sekali ubah di sini, otomatis tersinkron ke semua APK user (tanpa rebuild APK).</div>
+        <div class="sub">Tambah provider JSON / API publik / playlist HLS dari satu website — semua APK otomatis mengikuti tanpa rebuild.</div>
       </div>
       <div class="row">
-        <input id="token" type="password" placeholder="ADMIN_TOKEN (opsional lokal)" style="width:220px" />
+        <input id="token" type="password" placeholder="ADMIN_TOKEN" style="width:200px" />
         <button class="btn-ghost" onclick="loadProviders()">Muat Ulang</button>
       </div>
     </header>
@@ -89,12 +90,12 @@
       <h3 style="margin:0 0 12px;font-size:16px">Tambah / Perbarui Provider</h3>
       <div class="grid">
         <div>
-          <label>URL API / JSON / Channel YouTube / ID (UC...)</label>
-          <input id="pInput" placeholder="https://.../catalog.json atau UC..." />
+          <label>URL JSON Katalog / API Publik / Playlist #EXTM3U (HTTPS)</label>
+          <input id="pInput" placeholder="https://domain-kamu.example/catalog.json" />
         </div>
         <div>
           <label>Nama Tampilan (opsional)</label>
-          <input id="pName" placeholder="Contoh: Studio Anime Baru" />
+          <input id="pName" placeholder="Contoh: Katalog Film Utama" />
         </div>
         <div>
           <label>Kategori</label>
@@ -122,13 +123,12 @@
         <h3 style="margin:0;font-size:16px">Format & Template Siap Pakai</h3>
         <a href="/template-catalog.json" target="_blank" style="color:var(--accent);font-size:13px;font-weight:700;text-decoration:none">Unduh template-catalog.json →</a>
       </div>
-      <div class="sub" style="margin-bottom:10px">Ikuti format JSON standar agar backend otomatis mengenali judul, poster, sinopsis, kategori, dan URL stream (MP4/M3U8/WebM).</div>
+      <div class="sub" style="margin-bottom:10px">Output scraper / API kamu cukup mengembalikan format JSON ini (atau playlist <code>#EXTM3U</code>) agar otomatis terbaca oleh backend & APK.</div>
       <div class="row" style="margin-bottom:10px">
-        <button class="btn-soft" onclick="useTemplate('custom_json')">Contoh Katalog JSON</button>
-        <button class="btn-soft" onclick="useTemplate('youtube_rss')">Contoh YouTube RSS</button>
+        <button class="btn-soft" onclick="useTemplate()">Pakai Contoh Template</button>
         <button class="btn-ghost" onclick="copyTemplate()">Salin Template JSON</button>
       </div>
-      <pre id="templateCode" style="margin:0;padding:12px;border-radius:10px;background:#f4f5f7;font-size:12px;overflow:auto;max-height:170px">{
+      <pre id="templateCode">{
   "items": [
     {
       "title": "Judul Anime / Film / Tokusatsu",
@@ -188,7 +188,6 @@ async function loadProviders() {
     ["Total", s.total || 0],
     ["Aktif", s.active || 0],
     ["Direct Stream", s.directPlayable || 0],
-    ["YouTube RSS", s.officialYouTubeRss || 0],
     ["Anime", s.byCategory?.anime || 0],
     ["Film", s.byCategory?.film || 0],
     ["Tokusatsu", s.byCategory?.tokusatsu || 0],
@@ -206,7 +205,7 @@ function renderList() {
           <span class="badge">${(p.type || "").toUpperCase()}</span>
           ${p.display_name}
         </div>
-        <div class="item-meta">${p.value} · ${p.sourceType} · prio ${p.priority} · ${p.baseUrl || p.channel || ""}</div>
+        <div class="item-meta">${p.value} · ${p.sourceType} · prio ${p.priority} · ${p.baseUrl || ""}</div>
       </div>
       <div class="row">
         <button class="btn-soft" onclick="probe('${p.value}')">Tes</button>
@@ -215,6 +214,42 @@ function renderList() {
       </div>
     </div>
   `).join("");
+}
+
+async function previewProvider() {
+  const box = document.getElementById("previewBox");
+  const input = document.getElementById("pInput").value.trim();
+  if (!input) return showMsg("Masukkan URL provider terlebih dahulu.", false);
+  box.style.display = "block";
+  box.innerHTML = `<div class="sub">Mendeteksi format & metadata dari sumber...</div>`;
+  const res = await fetch("/api/providers/preview", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({
+      input,
+      type: document.getElementById("pType").value,
+      display_name: document.getElementById("pName").value.trim(),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    box.innerHTML = `<div style="color:var(--err);font-size:13px;font-weight:600">Gagal deteksi: ${data.error || "Error"}</div>`;
+    return;
+  }
+  const sp = data.suggestedProvider || {};
+  if (!document.getElementById("pName").value.trim() && sp.display_name) {
+    document.getElementById("pName").value = sp.display_name;
+  }
+  if (sp.type) document.getElementById("pType").value = sp.type;
+  const rows = (data.samples || []).map(s =>
+    `<div style="font-size:12px;padding:4px 0;border-top:1px solid var(--line)"><b>${s.title}</b> ${s.year ? "(" + s.year + ")" : ""} ${s.streamUrl ? '— <span style="color:var(--ok)">stream ada</span>' : ""}</div>`
+  ).join("");
+  box.innerHTML = `
+    <div style="font-size:13px;font-weight:700;color:var(--ok);margin-bottom:6px">
+      Terdeteksi: ${data.detectedFormat} · ${data.itemCount} item (${data.latencyMs}ms)
+    </div>
+    ${rows}
+  `;
 }
 
 async function addProvider(verify) {
@@ -269,54 +304,11 @@ async function removeProvider(value) {
   loadProviders();
 }
 
-async function previewProvider() {
-  const box = document.getElementById("previewBox");
-  const input = document.getElementById("pInput").value.trim();
-  if (!input) return showMsg("Masukkan URL atau ID channel terlebih dahulu.", false);
-  box.style.display = "block";
-  box.innerHTML = `<div class="sub">Mendeteksi format & metadata dari sumber...</div>`;
-  const res = await fetch("/api/providers/preview", {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({
-      input,
-      type: document.getElementById("pType").value,
-      display_name: document.getElementById("pName").value.trim(),
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    box.innerHTML = `<div style="color:var(--err);font-size:13px;font-weight:600">Gagal deteksi: ${data.error || "Error"}</div>`;
-    return;
-  }
-  const sp = data.suggestedProvider || {};
-  if (!document.getElementById("pName").value.trim() && sp.display_name) {
-    document.getElementById("pName").value = sp.display_name;
-  }
-  if (sp.type) document.getElementById("pType").value = sp.type;
-  const rows = (data.samples || []).map(s =>
-    `<div style="font-size:12px;padding:4px 0;border-top:1px solid var(--line)"><b>${s.title}</b> ${s.year ? "(" + s.year + ")" : ""} ${s.streamUrl ? '— <span style="color:var(--ok)">stream ada</span>' : ""}</div>`
-  ).join("");
-  box.innerHTML = `
-    <div style="font-size:13px;font-weight:700;color:var(--ok);margin-bottom:6px">
-      Terdeteksi: ${data.detectedFormat} · ${data.itemCount} item (${data.latencyMs}ms)
-    </div>
-    ${rows}
-  `;
-}
-
-function useTemplate(kind) {
-  if (kind === "youtube_rss") {
-    document.getElementById("pInput").value = "UCxxnxya_32jcKj4yN1_kD7A";
-    document.getElementById("pName").value = "Contoh Channel YouTube Resmi";
-    document.getElementById("pType").value = "anime";
-    showMsg("Contoh ID YouTube diisi — klik Deteksi Otomatis untuk melihat isinya.");
-  } else {
-    document.getElementById("pInput").value = location.origin + "/template-catalog.json";
-    document.getElementById("pName").value = "Contoh Katalog JSON";
-    document.getElementById("pType").value = "film";
-    showMsg("URL template lokal diisi — klik Deteksi Otomatis untuk menguji.");
-  }
+function useTemplate() {
+  document.getElementById("pInput").value = location.origin + "/template-catalog.json";
+  document.getElementById("pName").value = "Contoh Katalog JSON";
+  document.getElementById("pType").value = "film";
+  showMsg("URL template lokal diisi — klik Deteksi Otomatis untuk menguji.");
 }
 
 async function copyTemplate() {

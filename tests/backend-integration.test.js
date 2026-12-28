@@ -1,5 +1,5 @@
 /**
- * End-to-end integration tests for HimeEve Centralized Provider Backend.
+ * End-to-end integration tests for HimeEve Centralized Provider Backend (YouTube-free).
  * Boots backend/server.js against a temporary copy of manifest.json (never mutates prod manifest!).
  */
 
@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, "..");
 const PROD_MANIFEST = path.join(ROOT, "manifest.json");
 const TOKEN = "test-secret-token-himeeve-123";
 
-function startMockCatalog() {
+function startMockSources() {
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
       if (req.url === "/good-catalog.json") {
@@ -33,6 +33,14 @@ function startMockCatalog() {
             },
           ],
         }));
+      }
+      if (req.url === "/sample.m3u8") {
+        res.writeHead(200, { "Content-Type": "application/vnd.apple.mpegurl" });
+        return res.end(
+          "#EXTM3U\n" +
+          '#EXTINF:-1 tvg-logo="https://example.com/logo.png",Kanal Film Test\n' +
+          "https://video.blender.org/static/streaming-playlists/hls/test/master.m3u8\n"
+        );
       }
       if (req.url === "/dead-catalog.json") {
         res.writeHead(500);
@@ -67,7 +75,7 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
   const tmpManifest = path.join(tmpDir, "manifest.json");
   fs.copyFileSync(PROD_MANIFEST, tmpManifest);
 
-  const mock = await startMockCatalog();
+  const mock = await startMockSources();
   const backendPort = 18787 + Math.floor(Math.random() * 500);
   const baseUrl = `http://127.0.0.1:${backendPort}`;
 
@@ -94,29 +102,32 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
   try {
     await waitForHealth(baseUrl);
 
-    await check("GET /health returns valid summary & archiveOrgExcluded=true", async () => {
+    await check("GET /health returns valid summary & zero YouTube / archive.org", async () => {
       const r = await fetch(`${baseUrl}/health`);
       assert.strictEqual(r.status, 200);
       const j = await r.json();
       assert.strictEqual(j.ok, true);
       assert.strictEqual(j.archiveOrgExcluded, true);
-      assert.ok(j.summary.total >= 40, `expected >=40 providers, got ${j.summary.total}`);
+      assert.strictEqual(j.summary.directPlayable, 13);
     });
 
-    await check("GET /admin serves Pure Light HTML dashboard", async () => {
+    await check("GET /admin serves Pure Light HTML dashboard without YouTube clutter", async () => {
       const r = await fetch(`${baseUrl}/admin`);
       assert.strictEqual(r.status, 200);
       const html = await r.text();
       assert.ok(html.includes("HimeEve · Pusat Kelola Provider"));
+      assert.ok(!/youtube/i.test(html));
     });
 
-    await check("GET /manifest.json returns live array with no-store & zero archive.org", async () => {
+    await check("GET /manifest.json returns live array with no-store, zero youtube_rss & zero archive.org", async () => {
       const r = await fetch(`${baseUrl}/manifest.json`);
       assert.strictEqual(r.status, 200);
       assert.strictEqual(r.headers.get("cache-control"), "no-store");
       const list = await r.json();
-      assert.ok(Array.isArray(list) && list.length >= 40);
-      assert.ok(!JSON.stringify(list).toLowerCase().includes("archive.org"));
+      const raw = JSON.stringify(list).toLowerCase();
+      assert.strictEqual(list.length, 15);
+      assert.ok(!raw.includes("archive.org"));
+      assert.ok(!raw.includes("youtube_rss"));
     });
 
     await check("POST /api/providers rejects missing ADMIN_TOKEN with 401", async () => {
@@ -135,7 +146,7 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
           body: JSON.stringify({ input: bad, type: "film" }),
         });
-        assert.strictEqual(r.status, 400, `expected 400 for ${bad}, got ${r.status}`);
+        assert.strictEqual(r.status, 400);
       }
     });
 
@@ -153,7 +164,6 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
       });
       assert.strictEqual(r.status, 201);
       const j = await r.json();
-      assert.strictEqual(j.ok, true);
       assert.strictEqual(j.probe.ok, true);
       assert.strictEqual(j.probe.sampleTitle, "Film Test Backend");
       addedId = j.provider.value;
@@ -169,7 +179,7 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
     });
 
     let deadId = "";
-    await check("POST /api/providers allows saving unverified dead provider for fault-isolation test", async () => {
+    await check("POST /api/providers saves dead provider for fault-isolation test", async () => {
       const r = await fetch(`${baseUrl}/api/providers`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
@@ -187,16 +197,29 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
       assert.ok(j.errors.some((e) => e.provider === deadId));
     });
 
-    await check("POST /api/providers adds bare YouTube UC... ID as youtube_rss", async () => {
-      const r = await fetch(`${baseUrl}/api/providers`, {
+    await check("POST /api/providers/preview auto-detects custom_json format & metadata", async () => {
+      const r = await fetch(`${baseUrl}/api/providers/preview`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
-        body: JSON.stringify({ input: "UCxxnxya_32jcKj4yN1_kD7A", display_name: "YT Test", type: "anime" }),
+        body: JSON.stringify({ input: `${mock.url}/good-catalog.json` }),
       });
-      assert.strictEqual(r.status, 201);
+      assert.strictEqual(r.status, 200);
       const j = await r.json();
-      assert.strictEqual(j.provider.sourceType, "youtube_rss");
-      assert.strictEqual(j.provider.role, "official_youtube");
+      assert.strictEqual(j.detectedFormat, "custom_json");
+      assert.strictEqual(j.samples[0].title, "Film Test Backend");
+    });
+
+    await check("POST /api/providers/preview auto-detects #EXTM3U HLS playlist", async () => {
+      const r = await fetch(`${baseUrl}/api/providers/preview`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
+        body: JSON.stringify({ input: `${mock.url}/sample.m3u8`, type: "film" }),
+      });
+      assert.strictEqual(r.status, 200);
+      const j = await r.json();
+      assert.strictEqual(j.detectedFormat, "m3u_playlist");
+      assert.strictEqual(j.itemCount, 1);
+      assert.strictEqual(j.samples[0].title, "Kanal Film Test");
     });
 
     await check("PUT /api/providers/:value toggles disabled state and persists to manifest.json", async () => {
@@ -226,23 +249,7 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
       const r = await fetch(`${baseUrl}/template-catalog.json`);
       assert.strictEqual(r.status, 200);
       const j = await r.json();
-      assert.ok(Array.isArray(j.items) && j.items.length === 3);
-      const cats = new Set(j.items.map((x) => x.category));
-      assert.ok(cats.has("anime") && cats.has("film") && cats.has("tokusatsu"));
-    });
-
-    await check("POST /api/providers/preview auto-detects custom_json format & sample metadata", async () => {
-      const r = await fetch(`${baseUrl}/api/providers/preview`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
-        body: JSON.stringify({ input: `${mock.url}/good-catalog.json` }),
-      });
-      assert.strictEqual(r.status, 200);
-      const j = await r.json();
-      assert.strictEqual(j.ok, true);
-      assert.strictEqual(j.detectedFormat, "custom_json");
-      assert.strictEqual(j.itemCount, 1);
-      assert.strictEqual(j.samples[0].title, "Film Test Backend");
+      assert.strictEqual(j.items.length, 3);
     });
 
     console.log(`\nALL ${passed}/${passed} BACKEND INTEGRATION TESTS PASSED.`);

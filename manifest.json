@@ -181,7 +181,7 @@
     "sourceType": "iptv_org",
     "origin": "",
     "source": "verified_open",
-    "baseUrl": "https://iptv-org.github.io/api/streams.json",
+    "baseUrl": "https://raw.githubusercontent.com/flowzyren-wq/himeeve-providers/main/verified-live-channels.json",
     "priority": 7,
     "supportsEpisodes": false,
     "notes": "Direktori siaran TV film free-to-air global (HLS LIVE)."
@@ -198,7 +198,7 @@
     "sourceType": "iptv_org",
     "origin": "",
     "source": "verified_open",
-    "baseUrl": "https://iptv-org.github.io/api/streams.json",
+    "baseUrl": "https://raw.githubusercontent.com/flowzyren-wq/himeeve-providers/main/verified-live-channels.json",
     "priority": 7,
     "supportsEpisodes": false,
     "notes": "Direktori siaran TV animasi free-to-air global (HLS LIVE)."
@@ -215,7 +215,7 @@
     "sourceType": "iptv_org",
     "origin": "ID",
     "source": "verified_open",
-    "baseUrl": "https://iptv-org.github.io/api/streams.json",
+    "baseUrl": "https://raw.githubusercontent.com/flowzyren-wq/himeeve-providers/main/verified-live-channels.json",
     "priority": 8,
     "supportsEpisodes": false,
     "notes": "Siaran TV publik free-to-air Indonesia (HLS LIVE)."

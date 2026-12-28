@@ -1,7 +1,7 @@
 {
   "version": "3.3.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-28T22:10:55.512Z",
+  "checkedAt": "2026-12-28T22:13:54.154Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
     "activePlayable": 13,
@@ -9,18 +9,18 @@
     "failed": 0,
     "distinctVideoHosts": [
       "www.loc.gov",
-      "raw.githubusercontent.com",
       "commons.wikimedia.org",
+      "raw.githubusercontent.com",
       "images-api.nasa.gov",
       "video.blender.org"
     ],
     "distinctSourceTypes": [
       "loc_screening_room",
-      "curated_catalog",
       "wikimedia_commons",
+      "curated_catalog",
       "nasa_video",
-      "iptv_org",
-      "peertube_channel"
+      "peertube_channel",
+      "iptv_org"
     ],
     "byCategory": {
       "anime": 5,
@@ -41,7 +41,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 927,
+      "latencyMs": 998,
       "error": null
     },
     {
@@ -56,7 +56,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 749,
+      "latencyMs": 945,
       "error": null
     },
     {
@@ -86,7 +86,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 4471,
+      "latencyMs": 5354,
       "error": null
     },
     {
@@ -101,7 +101,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 7767,
+      "latencyMs": 67,
       "error": null
     },
     {
@@ -131,7 +131,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 8617,
+      "latencyMs": 7606,
       "error": null
     },
     {
@@ -142,11 +142,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "1024x576",
+      "resolution": "640x360",
       "durationSec": 0,
       "totalCount": 628,
       "sampleTitle": "00s Replay",
-      "latencyMs": 3953,
+      "latencyMs": 5651,
       "error": null
     },
     {
@@ -161,7 +161,7 @@
       "durationSec": 471,
       "totalCount": 1289,
       "sampleTitle": "Cicada",
-      "latencyMs": 153,
+      "latencyMs": 266,
       "error": null
     },
     {
@@ -176,7 +176,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 141,
+      "latencyMs": 399,
       "error": null
     },
     {
@@ -191,7 +191,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 238,
+      "latencyMs": 478,
       "error": null
     },
     {
@@ -206,7 +206,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 172,
+      "latencyMs": 304,
       "error": null
     },
     {
@@ -221,7 +221,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 141,
+      "latencyMs": 207,
       "error": null
     }
   ]

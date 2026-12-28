@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HimeEve — Pusat Kelola Provider</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --soft: #fff4ec;
+      --accent: #ff6b00;
+      --ink: #141414;
+      --muted: #667085;
+      --line: #eaecf0;
+      --ok: #067647;
+      --ok-bg: #ecfdf3;
+      --err: #b42318;
+      --err-bg: #fef3f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 18px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .stat b { font-size: 20px; display: block; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; font: inherit; font-size: 14px; background: #fff; color: var(--ink);
+    }
+    button {
+      border: 0; border-radius: 10px; padding: 10px 14px; font: inherit;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--soft); color: var(--accent); }
+    .btn-ghost { background: #f2f4f7; color: var(--ink); }
+    .btn-del { background: var(--err-bg); color: var(--err); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .list { display: grid; gap: 8px; }
+    .item {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff;
+    }
+    .item.off { opacity: 0.55; }
+    .item-main { flex: 1; min-width: 220px; }
+    .item-title { font-weight: 700; font-size: 14px; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); margin-right: 4px;
+    }
+    #msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; display: none; }
+    #msg.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+    #msg.err { display: block; background: var(--err-bg); color: var(--err); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>HimeEve · Pusat Kelola Provider</h1>
+        <div class="sub">Sekali ubah di sini, otomatis tersinkron ke semua APK user (tanpa rebuild APK).</div>
+      </div>
+      <div class="row">
+        <input id="token" type="password" placeholder="ADMIN_TOKEN (opsional lokal)" style="width:220px" />
+        <button class="btn-ghost" onclick="loadProviders()">Muat Ulang</button>
+      </div>
+    </header>
+
+    <div id="stats" class="stats"></div>
+    <div id="msg"></div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px">Tambah / Perbarui Provider</h3>
+      <div class="grid">
+        <div>
+          <label>URL API / JSON / Channel YouTube / ID (UC...)</label>
+          <input id="pInput" placeholder="https://.../catalog.json atau UC..." />
+        </div>
+        <div>
+          <label>Nama Tampilan (opsional)</label>
+          <input id="pName" placeholder="Contoh: Studio Anime Baru" />
+        </div>
+        <div>
+          <label>Kategori</label>
+          <select id="pType">
+            <option value="anime">Anime</option>
+            <option value="film">Film</option>
+            <option value="tokusatsu">Tokusatsu</option>
+          </select>
+        </div>
+        <div>
+          <label>Prioritas (angka kecil = lebih dulu)</label>
+          <input id="pPriority" type="number" value="15" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn-primary" onclick="addProvider(false)">+ Simpan Provider</button>
+        <button class="btn-soft" onclick="addProvider(true)">+ Tes & Simpan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h3 style="margin:0;font-size:16px">Daftar Provider Terdaftar</h3>
+        <select id="filterCat" style="width:160px" onchange="renderList()">
+          <option value="all">Semua Kategori</option>
+          <option value="anime">Anime</option>
+          <option value="film">Film</option>
+          <option value="tokusatsu">Tokusatsu</option>
+          <option value="global">Global / Subtitle</option>
+        </select>
+      </div>
+      <div id="list" class="list"></div>
+    </div>
+  </div>
+
+<script>
+let allProviders = [];
+const tokenEl = document.getElementById("token");
+tokenEl.value = localStorage.getItem("himeeve_admin_token") || "";
+tokenEl.addEventListener("change", () => localStorage.setItem("himeeve_admin_token", tokenEl.value.trim()));
+
+function headers() {
+  const h = { "Content-Type": "application/json" };
+  const t = tokenEl.value.trim();
+  if (t) h["Authorization"] = "Bearer " + t;
+  return h;
+}
+
+function showMsg(text, ok = true) {
+  const el = document.getElementById("msg");
+  el.textContent = text;
+  el.className = ok ? "ok" : "err";
+}
+
+async function loadProviders() {
+  const res = await fetch("/api/providers");
+  const data = await res.json();
+  allProviders = data.providers || [];
+  const s = data.summary || {};
+  document.getElementById("stats").innerHTML = [
+    ["Total", s.total || 0],
+    ["Aktif", s.active || 0],
+    ["Direct Stream", s.directPlayable || 0],
+    ["YouTube RSS", s.officialYouTubeRss || 0],
+    ["Anime", s.byCategory?.anime || 0],
+    ["Film", s.byCategory?.film || 0],
+    ["Tokusatsu", s.byCategory?.tokusatsu || 0],
+  ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  renderList();
+}
+
+function renderList() {
+  const cat = document.getElementById("filterCat").value;
+  const rows = cat === "all" ? allProviders : allProviders.filter(p => p.type === cat);
+  document.getElementById("list").innerHTML = rows.map(p => `
+    <div class="item ${p.disabled ? "off" : ""}">
+      <div class="item-main">
+        <div class="item-title">
+          <span class="badge">${(p.type || "").toUpperCase()}</span>
+          ${p.display_name}
+        </div>
+        <div class="item-meta">${p.value} · ${p.sourceType} · prio ${p.priority} · ${p.baseUrl || p.channel || ""}</div>
+      </div>
+      <div class="row">
+        <button class="btn-soft" onclick="probe('${p.value}')">Tes</button>
+        <button class="btn-ghost" onclick="toggleProvider('${p.value}', ${Boolean(p.disabled)})">${p.disabled ? "Aktifkan" : "Matikan"}</button>
+        <button class="btn-del" onclick="removeProvider('${p.value}')">Hapus</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function addProvider(verify) {
+  const payload = {
+    input: document.getElementById("pInput").value.trim(),
+    display_name: document.getElementById("pName").value.trim(),
+    type: document.getElementById("pType").value,
+    priority: Number(document.getElementById("pPriority").value || 15),
+    verify,
+  };
+  const res = await fetch("/api/providers" + (verify ? "?verify=1" : ""), {
+    method: "POST", headers: headers(), body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) return showMsg(data.error || "Gagal menyimpan provider.", false);
+  document.getElementById("pInput").value = "";
+  document.getElementById("pName").value = "";
+  showMsg(`Provider "${data.provider.display_name}" berhasil ${data.action === "created" ? "ditambahkan" : "diperbarui"}.`);
+  loadProviders();
+}
+
+async function toggleProvider(value, currentlyDisabled) {
+  const res = await fetch("/api/providers/" + encodeURIComponent(value), {
+    method: "PUT", headers: headers(), body: JSON.stringify({ disabled: !currentlyDisabled }),
+  });
+  const data = await res.json();
+  if (!res.ok) return showMsg(data.error || "Gagal mengubah status.", false);
+  showMsg(`Provider "${value}" sekarang ${currentlyDisabled ? "AKTIF" : "NONAKTIF"}.`);
+  loadProviders();
+}
+
+async function probe(value) {
+  showMsg(`Menguji ${value}...`);
+  const res = await fetch("/api/providers/" + encodeURIComponent(value) + "/probe", {
+    method: "POST", headers: headers(),
+  });
+  const data = await res.json();
+  showMsg(
+    data.ok
+      ? `OK · ${value}: ${data.itemCount || 1} item (${data.latencyMs}ms) ${data.sampleTitle ? "— " + data.sampleTitle : ""}`
+      : `GAGAL · ${value}: ${data.error || data.status}`,
+    data.ok
+  );
+}
+
+async function removeProvider(value) {
+  if (!confirm(`Hapus provider "${value}"?`)) return;
+  const res = await fetch("/api/providers/" + encodeURIComponent(value), { method: "DELETE", headers: headers() });
+  const data = await res.json();
+  if (!res.ok) return showMsg(data.error || "Gagal menghapus.", false);
+  showMsg(`Provider "${value}" dihapus.`);
+  loadProviders();
+}
+
+loadProviders();
+</script>
+</body>
+</html>

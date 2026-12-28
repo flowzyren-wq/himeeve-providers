@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "checkedAt": "2026-12-28T01:21:28.460Z",
+  "checkedAt": "2026-12-28T05:07:16.395Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
     "activePlayable": 25,
@@ -38,11 +38,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "384x240",
-      "durationSec": 434,
+      "resolution": "720x480",
+      "durationSec": 486,
       "totalCount": 656,
-      "sampleTitle": "THE BRAVE TIN SOLDIER",
-      "latencyMs": 92,
+      "sampleTitle": "Don Quixote",
+      "latencyMs": 218,
       "error": null
     },
     {
@@ -54,10 +54,10 @@
       "decodeVerified": true,
       "codec": "h264",
       "resolution": "320x240",
-      "durationSec": 393,
+      "durationSec": 389,
       "totalCount": 81,
-      "sampleTitle": "Private Eye Popeye",
-      "latencyMs": 177,
+      "sampleTitle": "Betty Boop: Be Human",
+      "latencyMs": 160,
       "error": null
     },
     {
@@ -68,11 +68,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "480x360",
-      "durationSec": 4458,
+      "resolution": "720x480",
+      "durationSec": 70,
       "totalCount": 38,
-      "sampleTitle": "Momotarô: Umi no shinpei (1945)",
-      "latencyMs": 229,
+      "sampleTitle": "Issunboushi No Shusse - 1929 [Malkav]",
+      "latencyMs": 345,
       "error": null
     },
     {
@@ -83,11 +83,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "320x240",
-      "durationSec": 908,
+      "resolution": "640x360",
+      "durationSec": 5308,
       "totalCount": 477,
-      "sampleTitle": "The Making Of The Great Dope Hunt",
-      "latencyMs": 116,
+      "sampleTitle": "60 Jahre süße Träume - mit dem Sandmann durch die Zeit",
+      "latencyMs": 225,
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 1253,
+      "latencyMs": 898,
       "error": null
     },
     {
@@ -117,7 +117,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 1264,
+      "latencyMs": 843,
       "error": null
     },
     {
@@ -132,7 +132,7 @@
       "durationSec": 888,
       "totalCount": 24,
       "sampleTitle": "Sintel",
-      "latencyMs": 0,
+      "latencyMs": 1,
       "error": null
     },
     {
@@ -147,7 +147,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 330,
+      "latencyMs": 96,
       "error": null
     },
     {
@@ -158,11 +158,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "640x480",
-      "durationSec": 4002,
+      "resolution": "720x480",
+      "durationSec": 1521,
       "totalCount": 596,
-      "sampleTitle": "The Nut Farm",
-      "latencyMs": 138,
+      "sampleTitle": "Coney Island",
+      "latencyMs": 195,
       "error": null
     },
     {
@@ -174,10 +174,10 @@
       "decodeVerified": true,
       "codec": "h264",
       "resolution": "640x480",
-      "durationSec": 1088,
+      "durationSec": 181,
       "totalCount": 86,
-      "sampleTitle": "The Battle of Midway",
-      "latencyMs": 159,
+      "sampleTitle": "\"Testing A Rotary\" (1904) cinematographer Billy Bitzer",
+      "latencyMs": 144,
       "error": null
     },
     {
@@ -188,11 +188,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "1280x720",
-      "durationSec": 5931,
+      "resolution": "640x480",
+      "durationSec": 114,
       "totalCount": 812,
-      "sampleTitle": "Mujer De Cabaret ( 1991)",
-      "latencyMs": 105,
+      "sampleTitle": "\"A Bear, a Boy and a Dog\" (1921)",
+      "latencyMs": 230,
       "error": null
     },
     {
@@ -204,10 +204,10 @@
       "decodeVerified": true,
       "codec": "h264",
       "resolution": "640x480",
-      "durationSec": 4868,
+      "durationSec": 4478,
       "totalCount": 733,
-      "sampleTitle": "Svengali",
-      "latencyMs": 183,
+      "sampleTitle": "Flight to Nowhere",
+      "latencyMs": 264,
       "error": null
     },
     {
@@ -218,11 +218,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "720x480",
-      "durationSec": 3568,
+      "resolution": "650x480",
+      "durationSec": 6618,
       "totalCount": 349,
-      "sampleTitle": "Terror by Night",
-      "latencyMs": 102,
+      "sampleTitle": "1950 - Sunset Boulevard - El crepúsculo de los dioses - El ocaso de una vida - Billy Wilder",
+      "latencyMs": 163,
       "error": null
     },
     {
@@ -233,11 +233,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "640x480",
-      "durationSec": 4246,
+      "resolution": "854x480",
+      "durationSec": 4212,
       "totalCount": 453,
-      "sampleTitle": "The Snow Creature",
-      "latencyMs": 233,
+      "sampleTitle": "Frankenstein ( 1931) Doblada Al Español FULL HD",
+      "latencyMs": 224,
       "error": null
     },
     {
@@ -249,10 +249,10 @@
       "decodeVerified": true,
       "codec": "h264",
       "resolution": "640x480",
-      "durationSec": 3310,
+      "durationSec": 3150,
       "totalCount": 350,
-      "sampleTitle": "Tangled Trails",
-      "latencyMs": 110,
+      "sampleTitle": "Hands Across the Border",
+      "latencyMs": 196,
       "error": null
     },
     {
@@ -282,7 +282,7 @@
       "durationSec": 471,
       "totalCount": 1295,
       "sampleTitle": "Cicada",
-      "latencyMs": 129,
+      "latencyMs": 112,
       "error": null
     },
     {
@@ -297,7 +297,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 504,
+      "latencyMs": 310,
       "error": null
     },
     {
@@ -312,7 +312,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 477,
+      "latencyMs": 173,
       "error": null
     },
     {
@@ -327,7 +327,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "Chandidas, 1934.webm",
-      "latencyMs": 250,
+      "latencyMs": 183,
       "error": null
     },
     {
@@ -342,7 +342,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 201,
+      "latencyMs": 102,
       "error": null
     },
     {
@@ -353,11 +353,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "640x480",
-      "durationSec": 3083,
+      "resolution": "480x272",
+      "durationSec": 1573,
       "totalCount": 106,
-      "sampleTitle": "Out of This World TV 1962 colorized s01e03 Little Lost Robot",
-      "latencyMs": 102,
+      "sampleTitle": "Flash Gordon - Struggle to the End - 1955",
+      "latencyMs": 177,
       "error": null
     },
     {
@@ -368,11 +368,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "640x480",
-      "durationSec": 4331,
+      "resolution": "480x360",
+      "durationSec": 4533,
       "totalCount": 51,
-      "sampleTitle": "Night Monster (1942)",
-      "latencyMs": 101,
+      "sampleTitle": "Caltiki, the Immortal Monster",
+      "latencyMs": 201,
       "error": null
     },
     {
@@ -383,11 +383,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "720x540",
-      "durationSec": 1695,
+      "resolution": "640x480",
+      "durationSec": 1528,
       "totalCount": 106,
-      "sampleTitle": "335 Flash Gordon Ep 35",
-      "latencyMs": 103,
+      "sampleTitle": "Flash Gordon - Akim the Terrible - 1954 - Ep 1x05",
+      "latencyMs": 212,
       "error": null
     },
     {

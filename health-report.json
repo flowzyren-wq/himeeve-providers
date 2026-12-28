@@ -1,27 +1,27 @@
 {
   "version": "2.0.0",
-  "checkedAt": "2026-12-28T01:19:20.398Z",
+  "checkedAt": "2026-12-28T01:21:28.460Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
-    "activePlayable": 26,
+    "activePlayable": 25,
     "decodeVerified": 25,
-    "failed": 1,
+    "failed": 0,
     "templates": 1,
     "distinctVideoHosts": [
       "raw.githubusercontent.com",
       "www.loc.gov",
       "commons.wikimedia.org",
-      "video.blender.org",
       "images-api.nasa.gov",
-      "archive.org"
+      "archive.org",
+      "video.blender.org"
     ],
     "distinctSourceTypes": [
       "curated_catalog",
       "loc_screening_room",
       "wikimedia_commons",
-      "peertube_channel",
       "nasa_video",
-      "archive_org"
+      "archive_org",
+      "peertube_channel"
     ],
     "byCategory": {
       "anime": 8,
@@ -42,7 +42,7 @@
       "durationSec": 434,
       "totalCount": 656,
       "sampleTitle": "THE BRAVE TIN SOLDIER",
-      "latencyMs": 272,
+      "latencyMs": 92,
       "error": null
     },
     {
@@ -57,7 +57,7 @@
       "durationSec": 393,
       "totalCount": 81,
       "sampleTitle": "Private Eye Popeye",
-      "latencyMs": 950,
+      "latencyMs": 177,
       "error": null
     },
     {
@@ -72,7 +72,7 @@
       "durationSec": 4458,
       "totalCount": 38,
       "sampleTitle": "Momotarô: Umi no shinpei (1945)",
-      "latencyMs": 910,
+      "latencyMs": 229,
       "error": null
     },
     {
@@ -87,7 +87,7 @@
       "durationSec": 908,
       "totalCount": 477,
       "sampleTitle": "The Making Of The Great Dope Hunt",
-      "latencyMs": 331,
+      "latencyMs": 116,
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 818,
+      "latencyMs": 1253,
       "error": null
     },
     {
@@ -117,7 +117,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 785,
+      "latencyMs": 1264,
       "error": null
     },
     {
@@ -147,7 +147,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 3142,
+      "latencyMs": 330,
       "error": null
     },
     {
@@ -162,7 +162,7 @@
       "durationSec": 4002,
       "totalCount": 596,
       "sampleTitle": "The Nut Farm",
-      "latencyMs": 229,
+      "latencyMs": 138,
       "error": null
     },
     {
@@ -177,7 +177,7 @@
       "durationSec": 1088,
       "totalCount": 86,
       "sampleTitle": "The Battle of Midway",
-      "latencyMs": 267,
+      "latencyMs": 159,
       "error": null
     },
     {
@@ -192,7 +192,7 @@
       "durationSec": 5931,
       "totalCount": 812,
       "sampleTitle": "Mujer De Cabaret ( 1991)",
-      "latencyMs": 347,
+      "latencyMs": 105,
       "error": null
     },
     {
@@ -207,7 +207,7 @@
       "durationSec": 4868,
       "totalCount": 733,
       "sampleTitle": "Svengali",
-      "latencyMs": 1231,
+      "latencyMs": 183,
       "error": null
     },
     {
@@ -222,7 +222,7 @@
       "durationSec": 3568,
       "totalCount": 349,
       "sampleTitle": "Terror by Night",
-      "latencyMs": 336,
+      "latencyMs": 102,
       "error": null
     },
     {
@@ -237,7 +237,7 @@
       "durationSec": 4246,
       "totalCount": 453,
       "sampleTitle": "The Snow Creature",
-      "latencyMs": 200,
+      "latencyMs": 233,
       "error": null
     },
     {
@@ -252,7 +252,7 @@
       "durationSec": 3310,
       "totalCount": 350,
       "sampleTitle": "Tangled Trails",
-      "latencyMs": 272,
+      "latencyMs": 110,
       "error": null
     },
     {
@@ -282,7 +282,7 @@
       "durationSec": 471,
       "totalCount": 1295,
       "sampleTitle": "Cicada",
-      "latencyMs": 2135,
+      "latencyMs": 129,
       "error": null
     },
     {
@@ -297,7 +297,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 293,
+      "latencyMs": 504,
       "error": null
     },
     {
@@ -312,7 +312,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 170,
+      "latencyMs": 477,
       "error": null
     },
     {
@@ -327,7 +327,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "Chandidas, 1934.webm",
-      "latencyMs": 169,
+      "latencyMs": 250,
       "error": null
     },
     {
@@ -342,7 +342,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 125,
+      "latencyMs": 201,
       "error": null
     },
     {
@@ -357,7 +357,7 @@
       "durationSec": 3083,
       "totalCount": 106,
       "sampleTitle": "Out of This World TV 1962 colorized s01e03 Little Lost Robot",
-      "latencyMs": 350,
+      "latencyMs": 102,
       "error": null
     },
     {
@@ -372,7 +372,7 @@
       "durationSec": 4331,
       "totalCount": 51,
       "sampleTitle": "Night Monster (1942)",
-      "latencyMs": 258,
+      "latencyMs": 101,
       "error": null
     },
     {
@@ -387,7 +387,7 @@
       "durationSec": 1695,
       "totalCount": 106,
       "sampleTitle": "335 Flash Gordon Ep 35",
-      "latencyMs": 391,
+      "latencyMs": 103,
       "error": null
     },
     {
@@ -402,20 +402,8 @@
       "durationSec": 4423,
       "totalCount": 18,
       "sampleTitle": "The Giant Gila Monster",
-      "latencyMs": 1,
+      "latencyMs": 0,
       "error": null
-    },
-    {
-      "value": "locSciFi",
-      "category": "tokusatsu",
-      "sourceType": "loc_screening_room",
-      "sourceHost": "www.loc.gov",
-      "status": "FAILED_OR_DEAD",
-      "decodeVerified": false,
-      "totalCount": 7,
-      "sampleTitle": "Bullet-proof!",
-      "latencyMs": 85,
-      "error": "[tls @ 0x55a01e645c00] Error in the pull function."
     }
   ]
 }

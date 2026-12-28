@@ -203,9 +203,11 @@
     }
     .alt-login summary {
       cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-secondary);
-      list-style: none;
+      list-style: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .alt-login summary::-webkit-details-marker { display: none; }
+    .alt-login summary svg { transition: transform 150ms ease; }
+    .alt-login[open] summary svg { transform: rotate(90deg); }
     .alt-login summary:hover { color: var(--ink); }
 
     /* ========== APP WORKSPACE SHELL ========== */
@@ -561,7 +563,7 @@
         </form>
 
         <details class="alt-login">
-          <summary>Masuk memakai token API</summary>
+          <summary><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span>Masuk memakai token API</span></summary>
           <div style="display:grid;gap:10px;margin-top:12px">
             <div class="field">
               <label for="directToken">Token API</label>

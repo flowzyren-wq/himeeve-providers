@@ -3,250 +3,931 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>HimeEve — Pusat Kelola Provider</title>
+  <title>HimeEve — Panel Kelola Sumber</title>
+  <link rel="icon" type="image/webp" href="data:image/webp;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --soft: #fff4ec;
-      --accent: #ff6b00;
-      --ink: #141414;
-      --muted: #667085;
-      --line: #eaecf0;
-      --ok: #067647;
-      --ok-bg: #ecfdf3;
-      --err: #b42318;
-      --err-bg: #fef3f2;
+      --bg-canvas: #f8f8f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f2f2ef;
+      --bg-accent-soft: #fff2ea;
+      --border: #e4e4df;
+      --border-strong: #cfcfc8;
+      --ink: #141413;
+      --ink-secondary: #4e4d47;
+      --ink-muted: #66655d;
+      --accent: #b84200;
+      --accent-hover: #9a3700;
+      --brand: #ff6b00;
+      --ok: #14633a;
+      --ok-bg: #e9f6ef;
+      --err: #a82016;
+      --err-bg: #fdeeee;
+      --warn: #8a5100;
+      --warn-bg: #fff5e5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 8px 28px rgba(20, 20, 19, 0.07);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg); color: var(--ink); padding: 24px 16px 64px;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 16px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    h1 { margin: 0; font-size: 22px; }
-    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 18px;
+
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
-    .login-card { max-width: 440px; margin: 48px auto; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
-    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-    .stat b { font-size: 20px; display: block; color: var(--accent); }
-    .stat span { font-size: 12px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px 12px; font: inherit; font-size: 14px; background: #fff; color: #141414;
-    }
-    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; min-height: 150px; }
-    button {
-      border: 0; border-radius: 10px; padding: 10px 14px; font: inherit;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-soft { background: var(--soft); color: var(--accent); }
-    .btn-ghost { background: #f2f4f7; color: var(--ink); }
-    .btn-del { background: var(--err-bg); color: var(--err); }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .list { display: grid; gap: 8px; }
-    .item {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff;
-    }
-    .item.off { opacity: 0.55; }
-    .item-main { flex: 1; min-width: 220px; }
-    .item-title { font-weight: 700; font-size: 14px; }
-    .item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
-    .badge {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); margin-right: 4px;
-    }
-    .msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; display: none; }
-    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok); }
-    .msg.err { display: block; background: var(--err-bg); color: var(--err); }
-    pre { margin: 0; padding: 12px; border-radius: 10px; background: #f4f5f7; font-size: 12px; overflow: auto; max-height: 210px; }
+
     .hidden { display: none !important; }
-    a.link { color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; }
-    .pill-user { font-size: 12px; font-weight: 700; color: var(--ok); background: var(--ok-bg); padding: 6px 10px; border-radius: 999px; }
+    .mono { font-family: var(--font-mono); font-size: 12.5px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 38px; padding: 0 14px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; font: inherit; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-soft { background: var(--bg-accent-soft); color: var(--accent); }
+    .btn-soft:hover:not(:disabled) { background: #ffe5d5; }
+    .btn-danger { background: var(--err-bg); color: var(--err); }
+    .btn-danger:hover:not(:disabled) { background: #fbd8d6; }
+    .btn-ghost { background: transparent; color: var(--ink-secondary); }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); color: var(--ink); }
+    .btn-sm { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
+    .btn-full { width: 100%; }
+
+    /* Forms */
+    .field { display: grid; gap: 6px; }
+    .field label {
+      font-size: 12.5px; font-weight: 600; color: var(--ink-secondary);
+    }
+    .field-hint { font-size: 12px; color: var(--ink-muted); }
+    input, select, textarea {
+      width: 100%; min-height: 40px; padding: 9px 12px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--ink);
+      font: inherit; font-size: 14px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    input:hover, select:hover, textarea:hover { border-color: #b4b4ab; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(204, 74, 0, 0.14);
+    }
+    textarea {
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55;
+      min-height: 180px; resize: vertical;
+    }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-toggle {
+      position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+      width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px;
+      background: transparent; color: var(--ink-muted); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pw-toggle:hover { background: var(--bg-subtle); color: var(--ink); }
+
+    /* Alerts */
+    .notice {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 14px; border-radius: var(--radius-sm);
+      font-size: 13px; line-height: 1.45; border: 1px solid transparent;
+    }
+    .notice.ok { background: var(--ok-bg); color: var(--ok); border-color: #c7e8d6; }
+    .notice.err { background: var(--err-bg); color: var(--err); border-color: #f4c9c6; }
+    .notice.info { background: var(--bg-accent-soft); color: #8c3300; border-color: #f7d7c2; }
+
+    /* ========== LOGIN VIEW ========== */
+    .login-shell {
+      min-height: 100vh; display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      background: var(--bg-surface);
+    }
+    .login-brand {
+      padding: 48px 56px;
+      background: linear-gradient(160deg, #fff8f3 0%, #f8f8f6 62%, #f4f3ef 100%);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .brand-lockup {
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .brand-logo {
+      width: 40px; height: 40px; object-fit: contain; display: block;
+    }
+    .brand-name {
+      font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted);
+    }
+    .login-copy { max-width: 460px; margin: 40px 0; }
+    .login-copy h1 {
+      margin: 0 0 14px; font-size: clamp(28px, 3vw, 38px);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink);
+    }
+    .login-copy p {
+      margin: 0 0 28px; font-size: 15.5px; line-height: 1.6; color: var(--ink-secondary);
+    }
+    .login-points {
+      list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;
+    }
+    .login-points li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; color: var(--ink-secondary); line-height: 1.45;
+    }
+    .point-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #ffffff; border: 1px solid var(--border);
+      color: var(--accent); display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .login-points strong { color: var(--ink); font-weight: 600; display: block; }
+    .login-foot {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--ink-muted);
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 999px; background: #1e9e5a;
+      box-shadow: 0 0 0 3px rgba(30, 158, 90, 0.16); flex-shrink: 0;
+    }
+
+    .login-form-pane {
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 32px; background: var(--bg-surface);
+    }
+    .login-form-box {
+      width: 100%; max-width: 380px; display: grid; gap: 20px;
+    }
+    .login-form-box h2 {
+      margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .login-form-box .lead { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+    .login-fields { display: grid; gap: 14px; }
+    .alt-login {
+      border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    .alt-login summary {
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-secondary);
+      list-style: none;
+    }
+    .alt-login summary::-webkit-details-marker { display: none; }
+    .alt-login summary:hover { color: var(--ink); }
+
+    /* ========== APP WORKSPACE SHELL ========== */
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex; flex-direction: column; gap: 20px;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .sidebar-brand { padding: 4px 8px; }
+    .nav-list { display: grid; gap: 4px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      border: 0; background: transparent; color: var(--ink-secondary);
+      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      text-align: left; min-height: 40px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .nav-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+    .nav-btn[aria-current="page"] {
+      background: var(--bg-accent-soft); color: var(--accent);
+    }
+    .nav-count {
+      margin-left: auto; font-size: 11.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--bg-subtle); color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-btn[aria-current="page"] .nav-count {
+      background: #ffffff; color: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: auto; border-top: 1px solid var(--border);
+      padding: 14px 8px 4px; display: grid; gap: 12px;
+    }
+    .sync-status {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--ink-muted); line-height: 1.35;
+    }
+    .account-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .account-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-width: 0;
+    }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 999px;
+      background: var(--bg-accent-soft); color: var(--accent);
+      font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .account-name {
+      font-size: 13px; font-weight: 700; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .account-role { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Main Workspace */
+    .main {
+      min-width: 0;
+      padding: 28px 32px 64px;
+      max-width: 1180px; width: 100%;
+    }
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 22px;
+    }
+    .page-head h1 {
+      margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .page-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    /* KPI Strip (Clean hairline, no noisy sparklines) */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden;
+      margin-bottom: 20px; box-shadow: var(--shadow-sm);
+    }
+    .kpi {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      display: grid; gap: 3px;
+    }
+    .kpi:last-child { border-right: 0; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+    .kpi-value {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.03em;
+      color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 12px; color: var(--ink-secondary); }
+
+    /* Panel / Table */
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .panel-pad { padding: 20px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      padding: 3px; border-radius: 9px; background: var(--bg-subtle);
+    }
+    .tab {
+      border: 0; background: transparent; color: var(--ink-secondary);
+      font: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 6px 11px; border-radius: 7px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] {
+      background: var(--bg-surface); color: var(--ink);
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.08);
+    }
+    .search-box { position: relative; min-width: 220px; flex: 0 1 280px; }
+    .search-box svg {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      width: 15px; height: 15px; color: var(--ink-muted); pointer-events: none;
+    }
+    .search-box input { min-height: 36px; padding-left: 34px; font-size: 13.5px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    thead th {
+      text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-muted);
+      padding: 11px 16px; background: #fafaf8; border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #fbfbf9; }
+    tbody tr.is-off td { opacity: 0.6; }
+
+    .src-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+    .src-sub {
+      font-size: 12px; color: var(--ink-muted); margin-top: 2px;
+      max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 999px; }
+    .pill-on { background: var(--ok-bg); color: var(--ok); }
+    .pill-on .pill-dot { background: #1e9e5a; }
+    .pill-off { background: var(--bg-subtle); color: var(--ink-secondary); }
+    .pill-off .pill-dot { background: #919088; }
+    .pill-cat { background: var(--bg-subtle); color: var(--ink-secondary); }
+    .pill-anime { background: #fff2ea; color: #b84200; }
+    .pill-film { background: #eef3fb; color: #1f4f9c; }
+    .pill-tokusatsu { background: #f3effa; color: #5b3299; }
+
+    .row-actions { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+    .empty-state {
+      padding: 44px 20px; text-align: center; display: grid; gap: 8px; justify-items: center;
+    }
+    .empty-state h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .empty-state p { margin: 0; font-size: 13px; color: var(--ink-muted); max-width: 380px; }
+
+    /* Add Source View */
+    .form-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .span-2 { grid-column: span 2; }
+    .form-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding-top: 16px; margin-top: 6px; border-top: 1px solid var(--border);
+    }
+    .preview-box {
+      margin-top: 16px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: #fafaf8; padding: 14px 16px;
+      display: grid; gap: 10px;
+    }
+    .preview-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px;
+    }
+
+    /* AI Guide View */
+    .guide-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; align-items: start; }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-secondary);
+    }
+    pre.code {
+      margin: 0; padding: 14px 16px; background: #fafaf8;
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+      color: var(--ink); overflow-x: auto; max-height: 280px;
+    }
+    .spec-list { display: grid; }
+    .spec-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .spec-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 20, 19, 0.36);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 60;
+    }
+    .modal {
+      width: 100%; max-width: 420px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow-md); display: grid; gap: 14px;
+    }
+    .modal h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .modal p { margin: 0; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+
+    /* Toast */
+    .toast-region {
+      position: fixed; right: 20px; bottom: 20px; z-index: 80;
+      display: grid; gap: 8px; max-width: min(380px, calc(100vw - 32px));
+    }
+    .toast {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 15px; border-radius: var(--radius-sm);
+      background: var(--ink); color: #ffffff;
+      font-size: 13px; line-height: 1.4; box-shadow: var(--shadow-md);
+      animation: toastIn 180ms ease-out;
+    }
+    .toast.ok { background: #145332; }
+    .toast.err { background: #8f1d14; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .guide-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi:nth-child(2) { border-right: 0; }
+      .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 840px) {
+      .login-shell { grid-template-columns: 1fr; }
+      .login-brand { padding: 28px 20px 24px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .login-copy { margin: 22px 0 12px; }
+      .login-points { display: none; }
+      .login-form-pane { padding: 28px 20px 44px; align-items: flex-start; }
+
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static; height: auto; border-right: 0;
+        border-bottom: 1px solid var(--border); padding: 14px 16px; gap: 12px;
+      }
+      .nav-list { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+      .nav-btn { width: auto; white-space: nowrap; flex-shrink: 0; min-height: 40px; }
+      .sidebar-footer { margin-top: 0; padding: 10px 4px 0; }
+      .main { padding: 20px 16px 64px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      input, select, textarea { font-size: 16px; }
+      .btn { min-height: 44px; }
+      .btn-sm { min-height: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div id="loginView" class="card login-card">
-    <h1 style="margin-bottom:4px">HimeEve Admin</h1>
-    <div class="sub" style="margin-bottom:16px">Masuk dengan Username & Password admin (atau API token) untuk mengelola semua provider APK secara terpusat.</div>
-    <div id="loginMsg" class="msg" style="margin-bottom:10px"></div>
-    <div style="display:grid;gap:10px">
-      <div>
-        <label>Username</label>
-        <input id="loginUser" placeholder="admin" autocomplete="username" />
-      </div>
-      <div>
-        <label>Password</label>
-        <input id="loginPass" type="password" placeholder="Masukkan password" autocomplete="current-password" />
-      </div>
-      <button class="btn-primary" onclick="doLogin()">Masuk ke Panel Admin</button>
-      <details style="margin-top:4px">
-        <summary class="sub" style="cursor:pointer">Atau masuk pakai ADMIN_TOKEN langsung</summary>
-        <div class="row" style="margin-top:8px">
-          <input id="directToken" type="password" placeholder="ADMIN_TOKEN" style="flex:1" />
-          <button class="btn-soft" onclick="useDirectToken()">Pakai Token</button>
+  <!-- ================= LOGIN VIEW ================= -->
+  <section id="loginView" class="login-shell" aria-label="Halaman masuk admin">
+    <aside class="login-brand">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="data:image/webp;base64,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" alt="Logo HimeEve" />
+        <div>
+          <div class="brand-name">HimeEve</div>
+          <div class="brand-sub">Pusat Sumber Streaming</div>
         </div>
-      </details>
-    </div>
-  </div>
+      </div>
 
-  <div id="appView" class="wrap hidden">
-    <header>
-      <div>
-        <h1>HimeEve · Pusat Kelola Provider</h1>
-        <div class="sub">Tambah URL API / JSON / #EXTM3U atau kirim hasil scraping langsung — semua APK sinkron otomatis tanpa rebuild.</div>
+      <div class="login-copy">
+        <h1>Satu panel untuk mengatur seluruh katalog HimeEve.</h1>
+        <p>Tambahkan sumber anime, film, atau tokusatsu dari sini. Setiap perubahan langsung tersinkron ke semua APK tanpa perlu build ulang.</p>
+        <ul class="login-points">
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            </span>
+            <div><strong>Sinkron otomatis tiap 5 menit</strong>Begitu disimpan, seluruh pengguna APK langsung menerima daftar sumber terbaru.</div>
+          </li>
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <div><strong>Kirim hasil scraping tanpa hosting luar</strong>Tempel atau unggah JSON katalog langsung dari panel atau agen AI kamu.</div>
+          </li>
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div><strong>Siap terhubung ke agen AI</strong>Cukup baca <span class="mono">/api/format</span>, login, lalu kelola sumber secara otomatis.</div>
+          </li>
+        </ul>
       </div>
-      <div class="row">
-        <span id="userPill" class="pill-user">Admin</span>
-        <button class="btn-ghost" onclick="loadProviders()">Muat Ulang</button>
-        <button class="btn-del" onclick="doLogout()">Keluar</button>
-      </div>
-    </header>
 
-    <div id="stats" class="stats"></div>
-    <div id="msg" class="msg"></div>
+      <div class="login-foot">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span>Server aktif di <span id="originLabel" class="mono">himeeve.kasha.my.id</span></span>
+      </div>
+    </aside>
 
-    <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px">1. Tambah dari URL (API Publik / JSON / Playlist #EXTM3U)</h3>
-      <div class="grid">
+    <main class="login-form-pane">
+      <div class="login-form-box">
         <div>
-          <label>URL JSON Katalog / API Publik / Playlist #EXTM3U (HTTPS)</label>
-          <input id="pInput" placeholder="https://domain-kamu.example/catalog.json" />
+          <h2>Masuk ke panel</h2>
+          <p class="lead">Gunakan username dan password admin yang sudah diatur di Cloudflare.</p>
         </div>
-        <div>
-          <label>Nama Tampilan (opsional)</label>
-          <input id="pName" placeholder="Contoh: Katalog Film Utama" />
-        </div>
-        <div>
-          <label>Kategori</label>
-          <select id="pType">
-            <option value="anime">Anime</option>
-            <option value="film">Film</option>
-            <option value="tokusatsu">Tokusatsu</option>
-          </select>
-        </div>
-        <div>
-          <label>Prioritas (angka kecil = lebih dulu)</label>
-          <input id="pPriority" type="number" value="15" />
-        </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn-soft" onclick="previewProvider()">Deteksi Otomatis</button>
-        <button class="btn-primary" onclick="addProvider(false)">+ Simpan Provider</button>
-        <button class="btn-ghost" onclick="addProvider(true)">+ Tes & Simpan</button>
-      </div>
-      <div id="previewBox" style="display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa"></div>
-    </div>
 
-    <div class="card">
-      <h3 style="margin:0 0 6px;font-size:16px">2. Kirim JSON Hasil Scraping Langsung (Untuk AI / Scraper)</h3>
-      <div class="sub" style="margin-bottom:12px">Tanpa perlu hosting file di luar! Backend otomatis menyimpan katalog ini di <code>/api/scraped/&lt;id&gt;.json</code> dan langsung memasukkannya ke <code>/manifest.json</code> APK.</div>
-      <div class="grid" style="margin-bottom:10px">
-        <div>
-          <label>ID Provider (huruf kecil, angka, _)</label>
-          <input id="sId" placeholder="mis: scraper_anime_utama" />
-        </div>
-        <div>
-          <label>Nama Tampilan</label>
-          <input id="sName" placeholder="mis: Katalog Anime Komunitas" />
-        </div>
-        <div>
-          <label>Kategori</label>
-          <select id="sType">
-            <option value="anime">Anime</option>
-            <option value="film">Film</option>
-            <option value="tokusatsu">Tokusatsu</option>
-          </select>
-        </div>
-        <div>
-          <label>Prioritas</label>
-          <input id="sPriority" type="number" value="10" />
-        </div>
-      </div>
-      <label>JSON Items (array atau <code>{ "items": [...] }</code>)</label>
-      <textarea id="sItems" placeholder='{"items":[{"title":"Contoh","year":2026,"category":"anime","image":"https://.../poster.jpg","streamUrl":"https://.../master.m3u8","streamType":"m3u8","quality":"1080p HLS"}]}'></textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="btn-primary" onclick="ingestScraped()">Kirim & Aktifkan di APK</button>
-        <button class="btn-soft" onclick="fillIngestSample()">Isi Contoh Format</button>
-      </div>
-    </div>
+        <div id="loginMsg" class="notice err hidden" role="alert"></div>
 
-    <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <h3 style="margin:0;font-size:16px">Format & Dokumentasi API untuk AI</h3>
-        <div class="row">
-          <a class="link" href="/api/format" target="_blank">Spec /api/format →</a>
-          <a class="link" href="/template-catalog.json" target="_blank">Unduh template-catalog.json →</a>
+        <form class="login-fields" onsubmit="event.preventDefault(); doLogin();">
+          <div class="field">
+            <label for="loginUser">Username</label>
+            <input id="loginUser" name="username" autocomplete="username" placeholder="Contoh: himeadmin" required />
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <div class="pw-wrap">
+              <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+              <button type="button" class="pw-toggle" aria-label="Tampilkan atau sembunyikan password" onclick="togglePassword()">
+                <svg id="eyeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-full">Masuk ke panel</button>
+        </form>
+
+        <details class="alt-login">
+          <summary>Masuk memakai token API</summary>
+          <div style="display:grid;gap:10px;margin-top:12px">
+            <div class="field">
+              <label for="directToken">Token API</label>
+              <input id="directToken" type="password" placeholder="Tempel token admin" />
+            </div>
+            <button type="button" class="btn btn-secondary btn-full" onclick="useDirectToken()">Verifikasi token</button>
+          </div>
+        </details>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= APP WORKSPACE ================= -->
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand-lockup sidebar-brand">
+        <img class="brand-logo" src="data:image/webp;base64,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" alt="Logo HimeEve" />
+        <div>
+          <div class="brand-name">HimeEve</div>
+          <div class="brand-sub">Kelola Sumber</div>
         </div>
       </div>
-      <div class="sub" style="margin-bottom:10px">Berikan link <code>/api/format</code> + username/password kepada AI lu supaya bisa otomatis login ke <code>POST /api/auth/login</code> lalu mengirim provider lewat <code>POST /api/providers</code> atau <code>POST /api/providers/ingest</code>.</div>
-      <div class="row" style="margin-bottom:10px">
-        <button class="btn-soft" onclick="useTemplate()">Pakai Contoh URL Template</button>
-        <button class="btn-ghost" onclick="copyTemplate()">Salin Template JSON</button>
+
+      <nav class="nav-list" aria-label="Menu panel">
+        <button type="button" class="nav-btn" data-view="sources" aria-current="page" onclick="switchView('sources')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Sumber aktif</span>
+          <span id="navCount" class="nav-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="add" onclick="switchView('add')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Tambah sumber</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="guide" onclick="switchView('guide')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Panduan AI & format</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-status">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>APK sinkron otomatis tiap 5 menit</span>
+        </div>
+        <div class="account-row">
+          <div class="account-chip">
+            <span id="userAvatar" class="avatar" aria-hidden="true">H</span>
+            <div style="min-width:0">
+              <div id="userPill" class="account-name">Admin</div>
+              <div class="account-role">Pengelola</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="doLogout()" title="Keluar dari panel">Keluar</button>
+        </div>
       </div>
-      <pre id="templateCode">{
+    </aside>
+
+    <main id="mainContent" class="main">
+      <!-- View 1: Sources -->
+      <section id="viewSources">
+        <div class="page-head">
+          <div>
+            <h1>Sumber konten</h1>
+            <p>Pantau, uji koneksi, matikan sementara, atau hapus sumber yang dikirim ke aplikasi HimeEve.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary" onclick="loadProviders(true)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Muat ulang</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="switchView('add')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Tambah sumber</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="kpiStrip" class="kpi-strip" aria-label="Ringkasan jumlah sumber"></div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="Filter kategori">
+              <button type="button" role="tab" class="tab" data-cat="all" aria-selected="true" onclick="setCategory('all')">Semua</button>
+              <button type="button" role="tab" class="tab" data-cat="anime" aria-selected="false" onclick="setCategory('anime')">Anime</button>
+              <button type="button" role="tab" class="tab" data-cat="film" aria-selected="false" onclick="setCategory('film')">Film</button>
+              <button type="button" role="tab" class="tab" data-cat="tokusatsu" aria-selected="false" onclick="setCategory('tokusatsu')">Tokusatsu</button>
+              <button type="button" role="tab" class="tab" data-cat="global" aria-selected="false" onclick="setCategory('global')">Subtitle</button>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label for="searchInput" class="sr-only">Cari sumber</label>
+              <input id="searchInput" type="search" placeholder="Cari nama atau alamat..." oninput="renderList()" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama sumber</th>
+                  <th>Kategori</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Prioritas</th>
+                  <th style="text-align:right">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyState" class="empty-state hidden"></div>
+        </div>
+      </section>
+
+      <!-- View 2: Add Source -->
+      <section id="viewAdd" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Tambah sumber baru</h1>
+            <p>Pilih cara menambahkan: hubungkan URL sumber yang sudah online, atau kirim langsung hasil scraping JSON.</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div class="tabs" role="tablist" aria-label="Metode penambahan sumber">
+            <button type="button" role="tab" class="tab" data-addtab="url" aria-selected="true" onclick="switchAddTab('url')">Dari URL (JSON / API / M3U8)</button>
+            <button type="button" role="tab" class="tab" data-addtab="json" aria-selected="false" onclick="switchAddTab('json')">Kirim JSON hasil scraping</button>
+          </div>
+        </div>
+
+        <!-- Tab A: URL -->
+        <div id="addTabUrl" class="panel panel-pad">
+          <form onsubmit="event.preventDefault(); addProvider(false);">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="pInput">Alamat sumber (HTTPS)</label>
+                <input id="pInput" type="url" placeholder="https://contoh-sumber.id/katalog.json" required />
+                <span class="field-hint">Mendukung file JSON katalog, tautan GitHub, endpoint API publik, dan daftar putar #EXTM3U. Tautan archive.org ditolak otomatis.</span>
+              </div>
+              <div class="field">
+                <label for="pName">Nama yang tampil di panel</label>
+                <input id="pName" placeholder="Contoh: Katalog Anime Utama" />
+              </div>
+              <div class="field">
+                <label for="pType">Kategori konten</label>
+                <select id="pType">
+                  <option value="anime">Anime</option>
+                  <option value="film">Film</option>
+                  <option value="tokusatsu">Tokusatsu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pPriority">Urutan prioritas</label>
+                <input id="pPriority" type="number" min="1" max="999" value="15" />
+                <span class="field-hint">Angka lebih kecil akan dipanggil lebih dulu oleh aplikasi.</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="saveUrlBtn" class="btn btn-primary">Simpan sumber</button>
+              <button type="button" class="btn btn-secondary" onclick="addProvider(true)">Tes dulu lalu simpan</button>
+              <button type="button" class="btn btn-soft" onclick="previewProvider()">Deteksi otomatis</button>
+              <button type="button" class="btn btn-ghost" onclick="useTemplate()">Isi contoh URL</button>
+            </div>
+          </form>
+          <div id="previewBox" class="preview-box hidden"></div>
+        </div>
+
+        <!-- Tab B: Direct JSON Ingest -->
+        <div id="addTabJson" class="panel panel-pad hidden">
+          <form onsubmit="event.preventDefault(); ingestScraped();">
+            <div class="form-grid">
+              <div class="field">
+                <label for="sId">ID sumber</label>
+                <input id="sId" placeholder="Contoh: scraper_anime_utama" />
+                <span class="field-hint">Gunakan huruf kecil, angka, atau garis bawah. Jika kosong akan dibuat otomatis.</span>
+              </div>
+              <div class="field">
+                <label for="sName">Nama yang tampil di panel</label>
+                <input id="sName" placeholder="Contoh: Katalog Anime Komunitas" />
+              </div>
+              <div class="field">
+                <label for="sType">Kategori konten</label>
+                <select id="sType">
+                  <option value="anime">Anime</option>
+                  <option value="film">Film</option>
+                  <option value="tokusatsu">Tokusatsu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sPriority">Urutan prioritas</label>
+                <input id="sPriority" type="number" min="1" max="999" value="10" />
+              </div>
+              <div class="field span-2">
+                <label for="sItems">Data JSON katalog</label>
+                <textarea id="sItems" placeholder='{ "items": [ { "title": "Judul Film", "year": 2026, "category": "anime", "image": "https://.../poster.jpg", "streamUrl": "https://.../master.m3u8", "streamType": "m3u8", "quality": "1080p HLS" } ] }'></textarea>
+                <span class="field-hint">Tidak perlu hosting file di luar. Data otomatis disimpan di Cloudflare dan langsung tersedia di <span class="mono">/manifest.json</span>.</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="ingestBtn" class="btn btn-primary">Unggah & aktifkan di APK</button>
+              <button type="button" class="btn btn-soft" onclick="fillIngestSample()">Isi contoh data</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- View 3: AI Guide & Format -->
+      <section id="viewGuide" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Panduan AI & format</h1>
+            <p>Bagikan prompt dan format di bawah ini ke agen AI kamu supaya bisa menambah sumber tanpa campur tangan manual.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-secondary" href="/api/format" target="_blank" rel="noopener">Buka /api/format</a>
+            <a class="btn btn-secondary" href="/template-catalog.json" target="_blank" rel="noopener">Unduh template JSON</a>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div style="display:grid;gap:16px">
+            <div class="panel">
+              <div class="code-head">
+                <span>Prompt siap pakai untuk agen AI</span>
+                <button type="button" class="btn btn-soft btn-sm" onclick="copyText('aiPrompt', 'Prompt AI disalin.')">Salin prompt</button>
+              </div>
+              <pre id="aiPrompt" class="code"></pre>
+            </div>
+
+            <div class="panel">
+              <div class="code-head">
+                <span>Contoh format katalog JSON</span>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('templateCode', 'Template JSON disalin.')">Salin JSON</button>
+              </div>
+              <pre id="templateCode" class="code">{
   "items": [
     {
       "title": "Judul Anime / Film / Tokusatsu",
       "year": 2026,
       "category": "anime",
-      "description": "Sinopsis singkat...",
-      "image": "https://domain-kamu.example/poster.jpg",
-      "streamUrl": "https://domain-kamu.example/video/master.m3u8",
+      "description": "Ringkasan cerita singkat.",
+      "image": "https://cdn-kamu.id/poster.jpg",
+      "cover": "https://cdn-kamu.id/backdrop.jpg",
+      "streamUrl": "https://cdn-kamu.id/video/master.m3u8",
       "streamType": "m3u8",
       "quality": "1080p HLS",
       "genres": ["Anime", "Aksi"]
     }
   ]
 }</pre>
-    </div>
+            </div>
+          </div>
 
-    <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px">
-        <h3 style="margin:0;font-size:16px">Daftar Provider Terdaftar</h3>
-        <select id="filterCat" style="width:160px" onchange="renderList()">
-          <option value="all">Semua Kategori</option>
-          <option value="anime">Anime</option>
-          <option value="film">Film</option>
-          <option value="tokusatsu">Tokusatsu</option>
-          <option value="global">Global / Subtitle</option>
-        </select>
+          <div class="panel panel-pad">
+            <h2 style="margin:0 0 6px;font-size:15.5px;font-weight:700">Alamat endpoint aktif</h2>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted)">Semua alamat di bawah memakai domain yang sedang kamu buka.</p>
+            <div id="endpointList" class="spec-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal">
+      <h2 id="deleteTitle">Hapus sumber ini?</h2>
+      <p id="deleteDesc">Sumber akan langsung dihapus dari manifest APK.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Batal</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger" onclick="confirmDelete()">Hapus sumber</button>
       </div>
-      <div id="list" class="list"></div>
     </div>
   </div>
 
+  <!-- Toast Region -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
 <script>
+const ORIGIN = location.origin;
 let allProviders = [];
+let activeCategory = "all";
+let pendingDeleteValue = null;
 let sessionToken = localStorage.getItem("himeeve_admin_token") || "";
 
-function headers() {
+document.getElementById("originLabel").textContent = location.host;
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function authHeaders() {
   const h = { "Content-Type": "application/json" };
   if (sessionToken) h["Authorization"] = "Bearer " + sessionToken;
   return h;
 }
 
-function showMsg(text, ok = true, id = "msg") {
-  const el = document.getElementById(id);
+function toast(text, type = "default") {
+  const region = document.getElementById("toastRegion");
+  const el = document.createElement("div");
+  el.className = "toast " + (type === "ok" ? "ok" : type === "err" ? "err" : "");
   el.textContent = text;
-  el.className = "msg " + (ok ? "ok" : "err");
+  region.appendChild(el);
+  setTimeout(() => el.remove(), type === "err" ? 7000 : 4500);
+}
+
+function showLoginError(text) {
+  const el = document.getElementById("loginMsg");
+  el.textContent = text;
+  el.classList.remove("hidden");
+}
+
+function togglePassword() {
+  const input = document.getElementById("loginPass");
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+function buildGuideContent() {
+  document.getElementById("aiPrompt").textContent =
+`Kelola sumber konten HimeEve lewat backend:
+- Baca panduan & skema: ${ORIGIN}/api/format
+- Login (dapat token Bearer 24 jam):
+  POST ${ORIGIN}/api/auth/login
+  Body: { "username": "<ADMIN_USER>", "password": "<ADMIN_PASS>" }
+- Unggah hasil scraping JSON langsung (tanpa hosting luar):
+  POST ${ORIGIN}/api/providers/ingest
+  Header: Authorization: Bearer <token>
+- Atau tambah URL JSON / API / #EXTM3U:
+  POST ${ORIGIN}/api/providers/preview
+  POST ${ORIGIN}/api/providers
+
+Aturan wajib: HTTPS saja, tanpa archive.org.`;
+
+  const eps = [
+    ["Manifest APK", "/manifest.json"],
+    ["Skema API", "/api/format"],
+    ["Login admin", "/api/auth/login"],
+    ["Kirim JSON scrape", "/api/providers/ingest"],
+    ["Deteksi URL", "/api/providers/preview"],
+    ["Template katalog", "/template-catalog.json"],
+  ];
+  document.getElementById("endpointList").innerHTML = eps.map(([label, path]) => `
+    <div class="spec-item">
+      <div style="min-width:0">
+        <div style="font-weight:600;color:var(--ink)">${label}</div>
+        <div class="mono" style="color:var(--ink-muted);word-break:break-all">${path}</div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${ORIGIN + path}').then(() => toast('Alamat ${label} disalin.', 'ok'))">Salin</button>
+    </div>
+  `).join("");
 }
 
 function setLoggedIn(userLabel) {
+  const name = userLabel || "Admin";
   document.getElementById("loginView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
-  document.getElementById("userPill").textContent = userLabel || "Admin";
-  loadProviders();
+  document.getElementById("userPill").textContent = name;
+  document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+  buildGuideContent();
+  loadProviders(false);
 }
 
 function setLoggedOut() {
@@ -254,234 +935,426 @@ function setLoggedOut() {
   localStorage.removeItem("himeeve_admin_token");
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
+  document.getElementById("loginMsg").classList.add("hidden");
 }
 
 async function doLogin() {
   const username = document.getElementById("loginUser").value.trim();
   const password = document.getElementById("loginPass").value;
-  if (!username || !password) return showMsg("Isi username dan password.", false, "loginMsg");
-  const res = await fetch("/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password }),
-  });
-  const data = await res.json();
-  if (!res.ok) return showMsg(data.error || "Login gagal.", false, "loginMsg");
-  sessionToken = data.token;
-  localStorage.setItem("himeeve_admin_token", sessionToken);
-  setLoggedIn(data.username || username);
+  if (!username || !password) return showLoginError("Lengkapi username dan password terlebih dahulu.");
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true;
+  btn.textContent = "Memeriksa...";
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) return showLoginError(data.error || "Username atau password tidak sesuai.");
+    sessionToken = data.token;
+    localStorage.setItem("himeeve_admin_token", sessionToken);
+    setLoggedIn(data.username || username);
+  } catch {
+    showLoginError("Tidak bisa menghubungi server. Coba lagi sebentar.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Masuk ke panel";
+  }
 }
 
 async function useDirectToken() {
   const t = document.getElementById("directToken").value.trim();
-  if (!t) return showMsg("Masukkan ADMIN_TOKEN.", false, "loginMsg");
+  if (!t) return showLoginError("Tempel token admin terlebih dahulu.");
   sessionToken = t;
-  localStorage.setItem("himeeve_admin_token", t);
-  const me = await fetch("/api/auth/me", { headers: headers() });
-  if (!me.ok) {
-    setLoggedOut();
-    return showMsg("Token tidak valid.", false, "loginMsg");
+  try {
+    const me = await fetch("/api/auth/me", { headers: authHeaders() });
+    if (!me.ok) {
+      sessionToken = "";
+      return showLoginError("Token tidak valid atau sudah kedaluwarsa.");
+    }
+    const info = await me.json();
+    localStorage.setItem("himeeve_admin_token", t);
+    setLoggedIn(info.username || "Admin");
+  } catch {
+    showLoginError("Gagal memverifikasi token.");
   }
-  const info = await me.json();
-  setLoggedIn(info.username || "Token Admin");
 }
 
 function doLogout() {
   setLoggedOut();
+  toast("Kamu sudah keluar dari panel.");
 }
 
-async function checkSession() {
-  if (!sessionToken) {
-    // Allow seamless view on localhost dev when auth is optional
-    const me = await fetch("/api/auth/me", { headers: headers() });
-    if (me.ok) {
-      const info = await me.json();
-      if (info.authenticated) return setLoggedIn(info.username || "Localhost");
-    }
-    return;
-  }
-  const me = await fetch("/api/auth/me", { headers: headers() });
-  if (me.ok) {
-    const info = await me.json();
-    if (info.authenticated) return setLoggedIn(info.username || "Admin");
-  }
-  setLoggedOut();
+function switchView(name) {
+  const map = { sources: "viewSources", add: "viewAdd", guide: "viewGuide" };
+  Object.entries(map).forEach(([key, id]) => {
+    document.getElementById(id).classList.toggle("hidden", key !== name);
+  });
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    if (b.dataset.view === name) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
 }
 
-async function loadProviders() {
-  const res = await fetch("/api/providers");
-  const data = await res.json();
-  allProviders = data.providers || [];
-  const s = data.summary || {};
-  document.getElementById("stats").innerHTML = [
-    ["Total", s.total || 0],
-    ["Aktif", s.active || 0],
-    ["Direct Stream", s.directPlayable || 0],
-    ["Anime", s.byCategory?.anime || 0],
-    ["Film", s.byCategory?.film || 0],
-    ["Tokusatsu", s.byCategory?.tokusatsu || 0],
-  ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+function switchAddTab(tab) {
+  document.getElementById("addTabUrl").classList.toggle("hidden", tab !== "url");
+  document.getElementById("addTabJson").classList.toggle("hidden", tab !== "json");
+  document.querySelectorAll("[data-addtab]").forEach((b) => {
+    b.setAttribute("aria-selected", String(b.dataset.addtab === tab));
+  });
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll("[data-cat]").forEach((b) => {
+    b.setAttribute("aria-selected", String(b.dataset.cat === cat));
+  });
   renderList();
 }
 
+function catPillClass(type) {
+  const t = String(type || "").toLowerCase();
+  if (t === "anime") return "pill-anime";
+  if (t === "film") return "pill-film";
+  if (t === "tokusatsu") return "pill-tokusatsu";
+  return "pill-cat";
+}
+
+function catLabel(type) {
+  const t = String(type || "").toLowerCase();
+  if (t === "anime") return "Anime";
+  if (t === "film") return "Film";
+  if (t === "tokusatsu") return "Tokusatsu";
+  return "Subtitle";
+}
+
+function formatSourceType(st) {
+  const m = {
+    custom_json: "JSON katalog",
+    curated_catalog: "Katalog kurasi",
+    iptv_org: "Siaran langsung HLS",
+    nasa_video: "NASA Video",
+    loc_screening_room: "Library of Congress",
+    wikimedia_commons: "Wikimedia Commons",
+    peertube_channel: "PeerTube",
+    stremio_subtitles: "Subtitle v3",
+  };
+  return m[st] || st || "Sumber web";
+}
+
+async function loadProviders(showFeedback = false) {
+  try {
+    const res = await fetch("/api/providers");
+    const data = await res.json();
+    allProviders = data.providers || [];
+    const s = data.summary || {};
+    const by = s.byCategory || {};
+    document.getElementById("navCount").textContent = s.active || 0;
+    document.getElementById("kpiStrip").innerHTML = `
+      <div class="kpi">
+        <span class="kpi-label">Sumber aktif</span>
+        <span class="kpi-value">${s.active || 0}</span>
+        <span class="kpi-sub">dari ${s.total || 0} terdaftar</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Siap putar</span>
+        <span class="kpi-value">${s.directPlayable || 0}</span>
+        <span class="kpi-sub">streaming langsung</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Anime & film</span>
+        <span class="kpi-value">${(by.anime || 0) + (by.film || 0)}</span>
+        <span class="kpi-sub">${by.anime || 0} anime · ${by.film || 0} film</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Tokusatsu</span>
+        <span class="kpi-value">${by.tokusatsu || 0}</span>
+        <span class="kpi-sub">${(by.tokusatsu || 0) > 0 ? "siap dipakai" : "belum ada sumber"}</span>
+      </div>
+    `;
+    renderList();
+    if (showFeedback) toast("Daftar sumber diperbarui.", "ok");
+  } catch {
+    toast("Gagal memuat daftar sumber.", "err");
+  }
+}
+
 function renderList() {
-  const cat = document.getElementById("filterCat").value;
-  const rows = cat === "all" ? allProviders : allProviders.filter(p => p.type === cat);
-  document.getElementById("list").innerHTML = rows.map(p => `
-    <div class="item ${p.disabled ? "off" : ""}">
-      <div class="item-main">
-        <div class="item-title">
-          <span class="badge">${(p.type || "").toUpperCase()}</span>
-          ${p.display_name}
-        </div>
-        <div class="item-meta">${p.value} · ${p.sourceType} · prio ${p.priority} · ${p.baseUrl || ""}</div>
-      </div>
-      <div class="row">
-        <button class="btn-soft" onclick="probe('${p.value}')">Tes</button>
-        <button class="btn-ghost" onclick="toggleProvider('${p.value}', ${Boolean(p.disabled)})">${p.disabled ? "Aktifkan" : "Matikan"}</button>
-        <button class="btn-del" onclick="removeProvider('${p.value}')">Hapus</button>
-      </div>
-    </div>
-  `).join("");
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const rows = allProviders.filter((p) => {
+    if (activeCategory !== "all" && String(p.type || "").toLowerCase() !== activeCategory) return false;
+    if (!q) return true;
+    return [p.display_name, p.value, p.baseUrl, p.sourceType].some((v) =>
+      String(v || "").toLowerCase().includes(q)
+    );
+  });
+
+  const tbody = document.getElementById("tableBody");
+  const empty = document.getElementById("emptyState");
+  if (rows.length === 0) {
+    tbody.innerHTML = "";
+    empty.classList.remove("hidden");
+    if (q) {
+      empty.innerHTML = `
+        <h3>Tidak ada yang cocok</h3>
+        <p>Tidak ditemukan sumber untuk pencarian "${escapeHtml(q)}".</p>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('searchInput').value='';setCategory('all');">Hapus filter</button>
+      `;
+    } else {
+      empty.innerHTML = `
+        <h3>Belum ada sumber di kategori ini</h3>
+        <p>Tambahkan URL katalog atau unggah JSON hasil scraping agar muncul di aplikasi HimeEve.</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="switchView('add')">Tambah sumber</button>
+      `;
+    }
+    return;
+  }
+
+  empty.classList.add("hidden");
+  tbody.innerHTML = rows.map((p) => {
+    const val = escapeHtml(p.value);
+    const title = escapeHtml(p.display_name || p.value);
+    const url = escapeHtml(p.baseUrl || "");
+    const kind = escapeHtml(formatSourceType(p.sourceType));
+    const isOff = Boolean(p.disabled);
+    return `
+      <tr class="${isOff ? "is-off" : ""}">
+        <td>
+          <div class="src-title">${title}</div>
+          <div class="src-sub" title="${url}">${kind} · ${url || val}</div>
+        </td>
+        <td><span class="pill ${catPillClass(p.type)}">${catLabel(p.type)}</span></td>
+        <td>
+          <span class="pill ${isOff ? "pill-off" : "pill-on"}">
+            <span class="pill-dot" aria-hidden="true"></span>${isOff ? "Nonaktif" : "Aktif"}
+          </span>
+        </td>
+        <td style="text-align:right;font-weight:600" class="tabular">${Number(p.priority || 50)}</td>
+        <td>
+          <div class="row-actions" style="width:100%">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="probe('${val}')">Tes</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleProvider('${val}', ${isOff})">${isOff ? "Aktifkan" : "Matikan"}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="askDelete('${val}', '${title.replace(/&#39;/g, "")}')">Hapus</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
 }
 
 async function previewProvider() {
   const box = document.getElementById("previewBox");
   const input = document.getElementById("pInput").value.trim();
-  if (!input) return showMsg("Masukkan URL provider terlebih dahulu.", false);
-  box.style.display = "block";
-  box.innerHTML = `<div class="sub">Mendeteksi format & metadata dari sumber...</div>`;
-  const res = await fetch("/api/providers/preview", {
-    method: "POST",
-    headers: headers(),
-    body: JSON.stringify({
-      input,
-      type: document.getElementById("pType").value,
-      display_name: document.getElementById("pName").value.trim(),
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    box.innerHTML = `<div style="color:var(--err);font-size:13px;font-weight:600">Gagal deteksi: ${data.error || "Error"}</div>`;
-    return;
+  if (!input) return toast("Masukkan alamat sumber terlebih dahulu.", "err");
+  box.classList.remove("hidden");
+  box.innerHTML = `<div style="font-size:13px;color:var(--ink-secondary)">Memeriksa format dan contoh konten...</div>`;
+  try {
+    const res = await fetch("/api/providers/preview", {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify({
+        input,
+        type: document.getElementById("pType").value,
+        display_name: document.getElementById("pName").value.trim(),
+      }),
+    });
+    const data = await res.json();
+    if (res.status === 401) return setLoggedOut();
+    if (!res.ok) {
+      box.innerHTML = `<div class="notice err">${escapeHtml(data.error || "Format belum terbaca.")}</div>`;
+      return;
+    }
+    const sp = data.suggestedProvider || {};
+    if (!document.getElementById("pName").value.trim() && sp.display_name) {
+      document.getElementById("pName").value = sp.display_name;
+    }
+    if (sp.type) document.getElementById("pType").value = sp.type;
+    const sampleRows = (data.samples || []).map((s) => `
+      <div class="preview-row">
+        <div><strong>${escapeHtml(s.title)}</strong> ${s.year ? "(" + escapeHtml(s.year) + ")" : ""}</div>
+        <span class="pill ${s.streamUrl ? "pill-on" : "pill-off"}">${s.streamUrl ? "Video ada" : "Tanpa video"}</span>
+      </div>
+    `).join("");
+    box.innerHTML = `
+      <div style="font-size:13px;font-weight:700;color:var(--ok)">
+        Terbaca: ${escapeHtml(data.detectedFormat)} · ${data.itemCount} judul (${data.latencyMs} ms)
+      </div>
+      <div>${sampleRows}</div>
+    `;
+  } catch {
+    box.innerHTML = `<div class="notice err">Tidak bisa memeriksa alamat tersebut.</div>`;
   }
-  const sp = data.suggestedProvider || {};
-  if (!document.getElementById("pName").value.trim() && sp.display_name) {
-    document.getElementById("pName").value = sp.display_name;
-  }
-  if (sp.type) document.getElementById("pType").value = sp.type;
-  const rows = (data.samples || []).map(s =>
-    `<div style="font-size:12px;padding:4px 0;border-top:1px solid var(--line)"><b>${s.title}</b> ${s.year ? "(" + s.year + ")" : ""} ${s.streamUrl ? '— <span style="color:var(--ok)">stream ada</span>' : ""}</div>`
-  ).join("");
-  box.innerHTML = `
-    <div style="font-size:13px;font-weight:700;color:var(--ok);margin-bottom:6px">
-      Terdeteksi: ${data.detectedFormat} · ${data.itemCount} item (${data.latencyMs}ms)
-    </div>
-    ${rows}
-  `;
 }
 
 async function addProvider(verify) {
-  const payload = {
-    input: document.getElementById("pInput").value.trim(),
-    display_name: document.getElementById("pName").value.trim(),
-    type: document.getElementById("pType").value,
-    priority: Number(document.getElementById("pPriority").value || 15),
-    verify,
-  };
-  const res = await fetch("/api/providers" + (verify ? "?verify=1" : ""), {
-    method: "POST", headers: headers(), body: JSON.stringify(payload),
-  });
-  const data = await res.json();
-  if (res.status === 401) return setLoggedOut();
-  if (!res.ok) return showMsg(data.error || "Gagal menyimpan provider.", false);
-  document.getElementById("pInput").value = "";
-  document.getElementById("pName").value = "";
-  showMsg(`Provider "${data.provider.display_name}" berhasil ${data.action === "created" ? "ditambahkan" : "diperbarui"}.`);
-  loadProviders();
+  const input = document.getElementById("pInput").value.trim();
+  if (!input) return toast("Masukkan alamat sumber terlebih dahulu.", "err");
+  const btn = document.getElementById("saveUrlBtn");
+  btn.disabled = true;
+  btn.textContent = verify ? "Menguji & menyimpan..." : "Menyimpan...";
+  try {
+    const res = await fetch("/api/providers" + (verify ? "?verify=1" : ""), {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify({
+        input,
+        display_name: document.getElementById("pName").value.trim(),
+        type: document.getElementById("pType").value,
+        priority: Number(document.getElementById("pPriority").value || 15),
+        verify,
+      }),
+    });
+    const data = await res.json();
+    if (res.status === 401) return setLoggedOut();
+    if (!res.ok) return toast(data.error || "Gagal menyimpan sumber.", "err");
+    document.getElementById("pInput").value = "";
+    document.getElementById("pName").value = "";
+    document.getElementById("previewBox").classList.add("hidden");
+    toast(`"${data.provider.display_name}" berhasil disimpan.`, "ok");
+    await loadProviders(false);
+    switchView("sources");
+  } catch {
+    toast("Terjadi kendala jaringan saat menyimpan.", "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Simpan sumber";
+  }
 }
 
 async function ingestScraped() {
   const raw = document.getElementById("sItems").value.trim();
-  if (!raw) return showMsg("Tempel JSON items terlebih dahulu.", false);
+  if (!raw) return toast("Tempel data JSON terlebih dahulu.", "err");
   let parsed;
-  try { parsed = JSON.parse(raw); } catch { return showMsg("Format JSON tidak valid.", false); }
+  try { parsed = JSON.parse(raw); } catch { return toast("Format JSON belum valid. Periksa tanda kutip atau koma.", "err"); }
   const items = Array.isArray(parsed) ? parsed : (parsed.items || parsed.metas || []);
-  const payload = {
-    value: document.getElementById("sId").value.trim(),
-    display_name: document.getElementById("sName").value.trim(),
-    type: document.getElementById("sType").value,
-    priority: Number(document.getElementById("sPriority").value || 10),
-    items,
-  };
-  const res = await fetch("/api/providers/ingest", {
-    method: "POST", headers: headers(), body: JSON.stringify(payload),
-  });
-  const data = await res.json();
-  if (res.status === 401) return setLoggedOut();
-  if (!res.ok) return showMsg(data.error || "Gagal mengirim JSON scraped.", false);
-  showMsg(`Tersimpan ${data.itemCount} item di ${data.catalogUrl} dan langsung aktif di /manifest.json.`);
-  loadProviders();
+  const btn = document.getElementById("ingestBtn");
+  btn.disabled = true;
+  btn.textContent = "Mengunggah...";
+  try {
+    const res = await fetch("/api/providers/ingest", {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify({
+        value: document.getElementById("sId").value.trim(),
+        display_name: document.getElementById("sName").value.trim(),
+        type: document.getElementById("sType").value,
+        priority: Number(document.getElementById("sPriority").value || 10),
+        items,
+      }),
+    });
+    const data = await res.json();
+    if (res.status === 401) return setLoggedOut();
+    if (!res.ok) return toast(data.error || "Gagal mengunggah data.", "err");
+    document.getElementById("sItems").value = "";
+    toast(`${data.itemCount} judul tersimpan dan langsung aktif di manifest APK.`, "ok");
+    await loadProviders(false);
+    switchView("sources");
+  } catch {
+    toast("Gagal mengunggah data ke server.", "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unggah & aktifkan di APK";
+  }
 }
 
 function fillIngestSample() {
-  document.getElementById("sId").value = "scraper_contoh";
-  document.getElementById("sName").value = "Contoh Katalog Scrape";
+  document.getElementById("sId").value = "katalog_komunitas_1";
+  document.getElementById("sName").value = "Katalog Komunitas";
   document.getElementById("sType").value = "anime";
   document.getElementById("sItems").value = document.getElementById("templateCode").textContent;
+  toast("Contoh JSON diisi.");
+}
+
+function useTemplate() {
+  document.getElementById("pInput").value = ORIGIN + "/template-catalog.json";
+  document.getElementById("pName").value = "Contoh Katalog JSON";
+  document.getElementById("pType").value = "film";
+  toast("Contoh URL diisi. Klik Deteksi otomatis untuk melihat isinya.");
 }
 
 async function toggleProvider(value, currentlyDisabled) {
   const res = await fetch("/api/providers/" + encodeURIComponent(value), {
-    method: "PUT", headers: headers(), body: JSON.stringify({ disabled: !currentlyDisabled }),
+    method: "PUT",
+    headers: authHeaders(),
+    body: JSON.stringify({ disabled: !currentlyDisabled }),
   });
   const data = await res.json();
   if (res.status === 401) return setLoggedOut();
-  if (!res.ok) return showMsg(data.error || "Gagal mengubah status.", false);
-  showMsg(`Provider "${value}" sekarang ${currentlyDisabled ? "AKTIF" : "NONAKTIF"}.`);
-  loadProviders();
+  if (!res.ok) return toast(data.error || "Gagal mengubah status sumber.", "err");
+  toast(`"${value}" sekarang ${currentlyDisabled ? "aktif" : "nonaktif"}.`, "ok");
+  loadProviders(false);
 }
 
 async function probe(value) {
-  showMsg(`Menguji ${value}...`);
-  const res = await fetch("/api/providers/" + encodeURIComponent(value) + "/probe", {
-    method: "POST", headers: headers(),
+  toast(`Menguji "${value}"...`);
+  try {
+    const res = await fetch("/api/providers/" + encodeURIComponent(value) + "/probe", {
+      method: "POST",
+      headers: authHeaders(),
+    });
+    const data = await res.json();
+    if (res.status === 401) return setLoggedOut();
+    if (data.ok) {
+      toast(`Terhubung: ${value} (${data.itemCount || 1} judul, ${data.latencyMs} ms)`, "ok");
+    } else {
+      toast(`Gagal terhubung ke ${value}: ${data.error || data.status}`, "err");
+    }
+  } catch {
+    toast(`Koneksi ke ${value} terputus.`, "err");
+  }
+}
+
+function askDelete(value, title) {
+  pendingDeleteValue = value;
+  document.getElementById("deleteDesc").textContent =
+    `"${title || value}" akan dihapus dari daftar sumber APK. Tindakan ini tidak bisa dibatalkan.`;
+  document.getElementById("deleteModal").classList.remove("hidden");
+  document.getElementById("confirmDeleteBtn").focus();
+}
+
+function closeDeleteModal() {
+  pendingDeleteValue = null;
+  document.getElementById("deleteModal").classList.add("hidden");
+}
+
+async function confirmDelete() {
+  if (!pendingDeleteValue) return;
+  const val = pendingDeleteValue;
+  closeDeleteModal();
+  const res = await fetch("/api/providers/" + encodeURIComponent(val), {
+    method: "DELETE",
+    headers: authHeaders(),
   });
   const data = await res.json();
-  showMsg(
-    data.ok
-      ? `OK · ${value}: ${data.itemCount || 1} item (${data.latencyMs}ms) ${data.sampleTitle ? "— " + data.sampleTitle : ""}`
-      : `GAGAL · ${value}: ${data.error || data.status}`,
-    data.ok
-  );
-}
-
-async function removeProvider(value) {
-  if (!confirm(`Hapus provider "${value}"?`)) return;
-  const res = await fetch("/api/providers/" + encodeURIComponent(value), { method: "DELETE", headers: headers() });
-  const data = await res.json();
   if (res.status === 401) return setLoggedOut();
-  if (!res.ok) return showMsg(data.error || "Gagal menghapus.", false);
-  showMsg(`Provider "${value}" dihapus.`);
-  loadProviders();
+  if (!res.ok) return toast(data.error || "Gagal menghapus sumber.", "err");
+  toast(`"${val}" sudah dihapus.`, "ok");
+  loadProviders(false);
 }
 
-function useTemplate() {
-  document.getElementById("pInput").value = location.origin + "/template-catalog.json";
-  document.getElementById("pName").value = "Contoh Katalog JSON";
-  document.getElementById("pType").value = "film";
-  showMsg("URL template lokal diisi — klik Deteksi Otomatis untuk menguji.");
+async function copyText(id, msg) {
+  const text = document.getElementById(id).textContent;
+  await navigator.clipboard.writeText(text);
+  toast(msg, "ok");
 }
 
-async function copyTemplate() {
-  const txt = document.getElementById("templateCode").textContent;
-  await navigator.clipboard.writeText(txt);
-  showMsg("Template JSON disalin ke clipboard.");
-}
-
-document.getElementById("loginPass").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") doLogin();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeDeleteModal();
 });
+
+async function checkSession() {
+  if (!sessionToken) return;
+  try {
+    const me = await fetch("/api/auth/me", { headers: authHeaders() });
+    if (me.ok) {
+      const info = await me.json();
+      if (info.authenticated) return setLoggedIn(info.username || "Admin");
+    }
+  } catch {}
+  setLoggedOut();
+}
 
 checkSession();
 </script>

@@ -115,7 +115,7 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
       const r = await fetch(`${baseUrl}/admin`);
       assert.strictEqual(r.status, 200);
       const html = await r.text();
-      assert.ok(html.includes("HimeEve · Pusat Kelola Provider"));
+      assert.ok(html.includes("HimeEve — Panel Kelola Sumber"));
       assert.ok(!/youtube/i.test(html));
     });
 

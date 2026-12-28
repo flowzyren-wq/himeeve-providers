@@ -1,14 +1,16 @@
 /**
  * HimeEve Centralized Provider Backend — Cloudflare Worker (Zero-Dependency ES Module)
  *
- * Manage ALL providers from one web dashboard (/admin) or JSON API (for your AI agent)
- * backed by Cloudflare KV (`PROVIDERS_KV`). Every HimeEve APK automatically syncs
- * GET /manifest.json every ~5 minutes without rebuilding or updating the APK.
+ * Auth:
+ *   - Username + Password via POST /api/auth/login (env.ADMIN_USER + env.ADMIN_PASS) -> 24h HMAC Bearer token
+ *   - Or direct static Bearer token (env.ADMIN_TOKEN)
  *
  * Public Endpoints:
- *   GET  / or /admin                   -> Pure Light web admin dashboard
+ *   GET  / or /admin                   -> Pure Light web admin dashboard (with Login screen)
  *   GET  /health                       -> Service status & provider summary
+ *   GET  /api/format                   -> Machine-readable API & provider schema spec for AI agents
  *   GET  /manifest.json                -> Live active manifest (no-store, sorted by priority)
+ *   GET  /api/scraped/:id.json         -> Hosted JSON catalog uploaded via POST /api/providers/ingest
  *   GET  /health-report.json           -> Automated ffprobe health report snapshot
  *   GET  /curated-catalog.json         -> Bundled curated VOD catalog
  *   GET  /verified-live-channels.json  -> Verified HLS live TV list
@@ -16,12 +18,17 @@
  *   GET  /api/providers                -> All providers + summary counts
  *   GET  /api/catalog?category=...     -> Unified aggregator with fault isolation
  *
- * Admin Endpoints (Authorization: Bearer <ADMIN_TOKEN> required):
+ * Auth Endpoints:
+ *   POST /api/auth/login               -> { username, password } -> { token, username, expiresAt }
+ *   GET  /api/auth/me                  -> Verify current Bearer token
+ *
+ * Admin Endpoints (Authorization: Bearer <session_token | ADMIN_TOKEN> required):
  *   POST   /api/providers              -> Add/update one provider (?verify=1 optional)
+ *   POST   /api/providers/ingest       -> Upload scraped items JSON directly (auto-hosted + registered)
  *   POST   /api/providers/preview      -> Auto-detect custom_json, public_api_json, #EXTM3U
  *   POST   /api/providers/bulk-import  -> Import array or remote manifest.json URL
  *   PUT    /api/providers/:value       -> Update/toggle/re-prioritize one provider
- *   DELETE /api/providers/:value       -> Remove one provider
+ *   DELETE /api/providers/:value       -> Remove one provider (+ its scraped KV catalog if any)
  *   POST   /api/providers/:value/probe -> Live health probe for one provider
  */
 
@@ -35,7 +42,9 @@ import {
 } from "./bundle.js";
 
 const KV_KEY = "manifest";
-const UA = "HimeEveProviderBackend-CF/1.0 (https://github.com/flowzyren-wq/himeeve-providers)";
+const SCRAPED_PREFIX = "scraped:";
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+const UA = "HimeEveProviderBackend-CF/1.2 (https://github.com/flowzyren-wq/himeeve-providers)";
 const ALLOWED_TYPES = new Set(["anime", "film", "tokusatsu", "global"]);
 const GH_BLOB_RE = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i;
 
@@ -44,6 +53,71 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
+
+function buildFormatSpec(origin) {
+  return {
+    service: "HimeEve Provider Backend",
+    version: "1.2.0",
+    origin,
+    syncIntervalApk: "5 menit (otomatis di semua APK HimeEve tanpa rebuild)",
+    policy: {
+      httpsOnly: true,
+      archiveOrgForbidden: true,
+      youtubeRssIncluded: false,
+    },
+    auth: {
+      loginEndpoint: `${origin}/api/auth/login`,
+      method: "POST",
+      body: { username: "<ADMIN_USER>", password: "<ADMIN_PASS>" },
+      response: { token: "<bearer_token>", username: "<user>", expiresAt: "<iso>" },
+      usage: "Header -> Authorization: Bearer <token>",
+      alternative: "Gunakan env.ADMIN_TOKEN langsung sebagai Bearer token.",
+    },
+    endpoints: {
+      listProviders: `GET ${origin}/api/providers`,
+      liveManifest: `GET ${origin}/manifest.json`,
+      previewUrl: `POST ${origin}/api/providers/preview`,
+      addProviderFromUrl: `POST ${origin}/api/providers`,
+      ingestScrapedJson: `POST ${origin}/api/providers/ingest`,
+      bulkImport: `POST ${origin}/api/providers/bulk-import`,
+      updateProvider: `PUT ${origin}/api/providers/:value`,
+      deleteProvider: `DELETE ${origin}/api/providers/:value`,
+      probeProvider: `POST ${origin}/api/providers/:value/probe`,
+      templateCatalog: `GET ${origin}/template-catalog.json`,
+    },
+    supportedFormats: [
+      {
+        format: "custom_json",
+        description: "File JSON di URL HTTPS atau dikirim langsung via POST /api/providers/ingest",
+        schema: {
+          items: [
+            {
+              title: "string (wajib)",
+              year: "number (opsional)",
+              category: "anime | film | tokusatsu (wajib)",
+              description: "string (opsional)",
+              image: "https://... portrait poster (opsional)",
+              cover: "https://... backdrop (opsional)",
+              streamUrl: "https://... .m3u8 atau .mp4 (wajib, non-archive.org)",
+              streamType: "m3u8 | mp4 (opsional, auto-detect)",
+              quality: "string, mis: 1080p HLS (opsional)",
+              genres: ["Anime", "Aksi"],
+            },
+          ],
+        },
+      },
+      {
+        format: "m3u_playlist",
+        description: "Playlist HLS #EXTM3U (akan dideteksi otomatis oleh /api/providers/preview)",
+        example: "#EXTM3U\n#EXTINF:-1 tvg-logo=\"https://.../logo.png\",Nama Channel\nhttps://.../stream.m3u8",
+      },
+      {
+        format: "public_api_json",
+        description: "Endpoint API publik yang mengembalikan array / {items} / {metas} / {data} / {results}",
+      },
+    ],
+  };
+}
 
 function normalizeGitHubRaw(rawUrl) {
   const s = String(rawUrl || "").trim();
@@ -66,6 +140,15 @@ function isAllowedUrl(url, env) {
 function hasArchiveOrg(obj) {
   const raw = JSON.stringify(obj || {}).toLowerCase();
   return raw.includes("archive.org") || raw.includes('"archive_org"');
+}
+
+function sanitizeId(raw) {
+  return String(raw || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 64);
 }
 
 function sortManifest(list) {
@@ -91,12 +174,76 @@ function timingSafeEqualStr(a, b) {
   return diff === 0;
 }
 
-function isAuthorized(request, env) {
-  const token = String(env?.ADMIN_TOKEN || "").trim();
-  if (!token) return false;
+function toBase64Url(bytes) {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function fromBase64Url(str) {
+  const padded = String(str || "").replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(str || "").length + 3) % 4);
+  const bin = atob(padded);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function signingSecret(env) {
+  return String(env?.ADMIN_TOKEN || env?.ADMIN_PASS || "").trim();
+}
+
+async function signSessionToken(username, env) {
+  const secret = signingSecret(env);
+  const exp = Date.now() + SESSION_TTL_MS;
+  const payload = toBase64Url(new TextEncoder().encode(JSON.stringify({ u: username, exp })));
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload)));
+  return { token: `hs.${payload}.${toBase64Url(sig)}`, expiresAt: new Date(exp).toISOString() };
+}
+
+async function verifyAuth(request, env) {
   const auth = String(request.headers.get("Authorization") || "");
-  if (!auth.startsWith("Bearer ")) return false;
-  return timingSafeEqualStr(auth.slice(7).trim(), token);
+  if (!auth.startsWith("Bearer ")) return { ok: false };
+  const token = auth.slice(7).trim();
+  if (!token) return { ok: false };
+
+  const staticToken = String(env?.ADMIN_TOKEN || "").trim();
+  if (staticToken && timingSafeEqualStr(token, staticToken)) {
+    return { ok: true, username: String(env?.ADMIN_USER || "token-admin"), method: "token" };
+  }
+
+  if (token.startsWith("hs.")) {
+    const secret = signingSecret(env);
+    if (!secret) return { ok: false };
+    const parts = token.split(".");
+    if (parts.length !== 3) return { ok: false };
+    const [, payloadB64, sigB64] = parts;
+    try {
+      const key = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const expected = toBase64Url(
+        new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64)))
+      );
+      if (!timingSafeEqualStr(sigB64, expected)) return { ok: false };
+      const parsed = JSON.parse(new TextDecoder().decode(fromBase64Url(payloadB64)));
+      if (!parsed?.exp || Date.now() > Number(parsed.exp)) return { ok: false };
+      return { ok: true, username: String(parsed.u || "admin"), method: "session" };
+    } catch {
+      return { ok: false };
+    }
+  }
+  return { ok: false };
 }
 
 function summarize(manifest) {
@@ -237,6 +384,34 @@ async function normalizeProviderInput(input, fallbackCategory = "film", env) {
   return { entry };
 }
 
+function normalizeScrapedItem(raw, fallbackType, providerValue, idx) {
+  if (!raw || typeof raw !== "object") return null;
+  const title = String(raw.title || raw.name || "").trim();
+  const streamUrl = String(raw.streamUrl || raw.url || "").trim();
+  if (!title || !streamUrl) return null;
+  if (/archive\.org/i.test(streamUrl)) return null;
+  if (!streamUrl.startsWith("https://")) return null;
+  const category = ALLOWED_TYPES.has(String(raw.category || "").toLowerCase())
+    ? String(raw.category).toLowerCase()
+    : fallbackType;
+  return {
+    id: String(raw.id || `${providerValue}_${idx + 1}`),
+    title,
+    year: Number(raw.year || 0),
+    category,
+    type: String(raw.type || "movie"),
+    imdb: Number(raw.imdb || 0),
+    duration: String(raw.duration || ""),
+    description: String(raw.description || raw.synopsis || ""),
+    image: String(raw.image || raw.poster || ""),
+    cover: String(raw.cover || raw.background || raw.image || raw.poster || ""),
+    streamUrl,
+    streamType: String(raw.streamType || (streamUrl.includes(".m3u8") ? "m3u8" : "mp4")),
+    quality: String(raw.quality || "HD"),
+    genres: Array.isArray(raw.genres) ? raw.genres.map(String) : [category === "anime" ? "Anime" : category === "tokusatsu" ? "Tokusatsu" : "Film"],
+  };
+}
+
 async function parseM3uItems(text, provider, env) {
   const lines = String(text || "").split(/\r?\n/);
   const items = [];
@@ -300,6 +475,14 @@ async function fetchProviderItems(provider, limit = 12, env) {
   }
 
   if (provider.sourceType === "custom_json") {
+    if (provider.source === "scraped_ingest" && env?.PROVIDERS_KV) {
+      const saved = await env.PROVIDERS_KV.get(`${SCRAPED_PREFIX}${provider.value}`, "json");
+      return (saved?.items || []).slice(0, limit).map((x) => ({
+        ...x,
+        provider: provider.value,
+        providerName: provider.display_name,
+      }));
+    }
     if (!isAllowedUrl(provider.baseUrl, env)) throw new Error("Invalid custom_json URL");
     const res = await fetch(provider.baseUrl, {
       headers: { "User-Agent": UA, Accept: "application/json, text/plain" },
@@ -339,10 +522,7 @@ async function fetchProviderItems(provider, limit = 12, env) {
   }
 
   if (provider.sourceType === "nasa_video") {
-    const res = await fetch(provider.baseUrl, {
-      headers: { "User-Agent": UA },
-      signal: AbortSignal.timeout(timeoutMs),
-    });
+    const res = await fetch(provider.baseUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`NASA HTTP ${res.status}`);
     const json = await res.json();
     return (json?.collection?.items || []).slice(0, limit).map((it) => ({
@@ -358,10 +538,7 @@ async function fetchProviderItems(provider, limit = 12, env) {
   }
 
   if (provider.sourceType === "loc_screening_room") {
-    const res = await fetch(provider.baseUrl, {
-      headers: { "User-Agent": UA },
-      signal: AbortSignal.timeout(timeoutMs),
-    });
+    const res = await fetch(provider.baseUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`LOC HTTP ${res.status}`);
     const json = await res.json();
     const out = [];
@@ -391,12 +568,7 @@ async function probeProvider(provider, env) {
         headers: { "User-Agent": UA },
         signal: AbortSignal.timeout(timeoutMs),
       });
-      return {
-        ok: res.ok,
-        value: provider.value,
-        status: res.ok ? "ACTIVE" : `HTTP_${res.status}`,
-        latencyMs: Date.now() - t0,
-      };
+      return { ok: res.ok, value: provider.value, status: res.ok ? "ACTIVE" : `HTTP_${res.status}`, latencyMs: Date.now() - t0 };
     }
     const items = await fetchProviderItems(provider, 5, env);
     return {
@@ -408,19 +580,13 @@ async function probeProvider(provider, env) {
       latencyMs: Date.now() - t0,
     };
   } catch (err) {
-    return {
-      ok: false,
-      value: provider.value,
-      status: "FAILED",
-      error: err.message || String(err),
-      latencyMs: Date.now() - t0,
-    };
+    return { ok: false, value: provider.value, status: "FAILED", error: err.message || String(err), latencyMs: Date.now() - t0 };
   }
 }
 
 async function readBodyJson(request) {
   const raw = await request.text();
-  if (raw.length > 2 * 1024 * 1024) throw new Error("Payload melebihi batas 2MB.");
+  if (raw.length > 5 * 1024 * 1024) throw new Error("Payload melebihi batas 5MB.");
   if (!raw.trim()) return {};
   try {
     return JSON.parse(raw);
@@ -436,6 +602,7 @@ export default {
     }
 
     const url = new URL(request.url);
+    const origin = url.origin;
     const pathname = url.pathname;
     const timeoutMs = Number(env?.REQUEST_TIMEOUT_MS || 10000);
 
@@ -445,6 +612,41 @@ export default {
           status: 200,
           headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
         });
+      }
+
+      if (request.method === "GET" && pathname === "/api/format") {
+        return jsonResponse(200, buildFormatSpec(origin));
+      }
+
+      if (request.method === "POST" && pathname === "/api/auth/login") {
+        const body = await readBodyJson(request);
+        const cfgUser = String(env?.ADMIN_USER || "").trim();
+        const cfgPass = String(env?.ADMIN_PASS || "");
+        if (!cfgUser || !cfgPass) {
+          return jsonResponse(503, { error: "ADMIN_USER dan ADMIN_PASS belum diset di Cloudflare Secrets." });
+        }
+        const okUser = timingSafeEqualStr(String(body.username || "").trim(), cfgUser);
+        const okPass = timingSafeEqualStr(String(body.password || ""), cfgPass);
+        if (!okUser || !okPass) {
+          return jsonResponse(401, { error: "Username atau password salah." });
+        }
+        const session = await signSessionToken(cfgUser, env);
+        return jsonResponse(200, { ok: true, username: cfgUser, ...session });
+      }
+
+      if (request.method === "GET" && pathname === "/api/auth/me") {
+        const auth = await verifyAuth(request, env);
+        if (!auth.ok) return jsonResponse(401, { authenticated: false });
+        return jsonResponse(200, { authenticated: true, username: auth.username, method: auth.method });
+      }
+
+      const scrapedMatch = pathname.match(/^\/api\/scraped\/([^/]+)\.json$/);
+      if (request.method === "GET" && scrapedMatch) {
+        const id = sanitizeId(decodeURIComponent(scrapedMatch[1]));
+        if (!env?.PROVIDERS_KV) return jsonResponse(404, { error: "Katalog tidak ditemukan." });
+        const saved = await env.PROVIDERS_KV.get(`${SCRAPED_PREFIX}${id}`, "json");
+        if (!saved) return jsonResponse(404, { error: `Katalog scraped '${id}' tidak ditemukan.` });
+        return jsonResponse(200, saved);
       }
 
       if (request.method === "GET" && pathname === "/manifest.json") {
@@ -468,9 +670,10 @@ export default {
           ok: true,
           service: "himeeve-provider-backend",
           runtime: "cloudflare-worker",
-          version: "1.1.0",
+          version: "1.2.0",
           kvBound: Boolean(env?.PROVIDERS_KV),
-          authConfigured: Boolean(String(env?.ADMIN_TOKEN || "").trim()),
+          loginConfigured: Boolean(String(env?.ADMIN_USER || "").trim() && String(env?.ADMIN_PASS || "")),
+          tokenConfigured: Boolean(String(env?.ADMIN_TOKEN || "").trim()),
           archiveOrgExcluded: true,
           summary: summarize(manifest),
         });
@@ -528,13 +731,83 @@ export default {
         });
       }
 
-      // --- Admin endpoints (always require Bearer ADMIN_TOKEN on Cloudflare) ---
+      // --- Admin endpoints ---
       if (["POST", "PUT", "DELETE"].includes(request.method) && pathname.startsWith("/api/providers")) {
-        if (!isAuthorized(request, env)) {
+        const auth = await verifyAuth(request, env);
+        if (!auth.ok) {
           return jsonResponse(401, {
-            error: String(env?.ADMIN_TOKEN || "").trim()
-              ? "Unauthorized: sertakan header Authorization: Bearer <ADMIN_TOKEN>."
-              : "ADMIN_TOKEN secret belum diset di Cloudflare Worker.",
+            error: "Unauthorized: login lewat POST /api/auth/login atau sertakan Authorization: Bearer <token>.",
+          });
+        }
+
+        // Direct scraped JSON ingest (AI sends scraped items -> auto-hosted at /api/scraped/:id.json + registered)
+        if (request.method === "POST" && pathname === "/api/providers/ingest") {
+          if (!env?.PROVIDERS_KV) {
+            return jsonResponse(503, { error: "PROVIDERS_KV belum di-bind di Cloudflare Worker." });
+          }
+          const body = await readBodyJson(request);
+          const rawItems = Array.isArray(body)
+            ? body
+            : Array.isArray(body.items)
+              ? body.items
+              : Array.isArray(body.metas)
+                ? body.metas
+                : [];
+          if (rawItems.length === 0) {
+            return jsonResponse(400, { error: "Kirim array `items` berisi minimal 1 judul dengan `title` & `streamUrl` HTTPS." });
+          }
+          const type = ALLOWED_TYPES.has(String(body.type || "").toLowerCase())
+            ? String(body.type).toLowerCase()
+            : "film";
+          const value = sanitizeId(body.value || body.id || "") || `scraped_${await shortHash(`${type}:${Date.now()}:${rawItems[0]?.title || ""}`)}`;
+          const validItems = rawItems
+            .map((it, i) => normalizeScrapedItem(it, type, value, i))
+            .filter(Boolean);
+          if (validItems.length === 0) {
+            return jsonResponse(400, { error: "Tidak ada item valid (wajib `title` dan `streamUrl` HTTPS non-archive.org)." });
+          }
+
+          const catalogPayload = {
+            id: value,
+            updatedAt: new Date().toISOString(),
+            itemCount: validItems.length,
+            items: validItems,
+          };
+          await env.PROVIDERS_KV.put(`${SCRAPED_PREFIX}${value}`, JSON.stringify(catalogPayload));
+
+          const catalogUrl = `${origin}/api/scraped/${value}.json`;
+          const entry = {
+            display_name: String(body.display_name || body.displayName || "").trim() || `Scraped · ${value}`,
+            value,
+            version: String(body.version || "1.0.0"),
+            icon: String(body.icon || ""),
+            type,
+            role: "playable_stream",
+            sourceType: "custom_json",
+            source: "scraped_ingest",
+            baseUrl: catalogUrl,
+            priority: Number.isFinite(Number(body.priority)) ? Number(body.priority) : 10,
+            disabled: false,
+            supportsSearch: true,
+            supportsEpisodes: true,
+            supportsStream: true,
+            notes: `Diunggah via /api/providers/ingest (${validItems.length} item).`,
+          };
+
+          const manifest = await loadManifest(env);
+          const idx = manifest.findIndex((p) => p.value === value);
+          if (idx >= 0) manifest[idx] = entry;
+          else manifest.push(entry);
+          const saved = await saveManifest(env, manifest);
+
+          return jsonResponse(idx >= 0 ? 200 : 201, {
+            ok: true,
+            value,
+            itemCount: validItems.length,
+            skippedCount: rawItems.length - validItems.length,
+            catalogUrl,
+            provider: entry,
+            summary: summarize(saved),
           });
         }
 
@@ -615,10 +888,7 @@ export default {
             if (!isAllowedUrl(target, env)) {
               return jsonResponse(400, { error: "manifestUrl wajib HTTPS dan non-archive.org." });
             }
-            const r = await fetch(target, {
-              headers: { "User-Agent": UA },
-              signal: AbortSignal.timeout(timeoutMs),
-            });
+            const r = await fetch(target, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
             if (!r.ok) return jsonResponse(502, { error: `Gagal memuat manifestUrl (HTTP ${r.status}).` });
             rawList = await r.json();
           } else {
@@ -707,6 +977,9 @@ export default {
           const next = manifest.filter((p) => p.value !== val);
           if (next.length === manifest.length) {
             return jsonResponse(404, { error: `Provider '${val}' tidak ditemukan.` });
+          }
+          if (env?.PROVIDERS_KV) {
+            try { await env.PROVIDERS_KV.delete(`${SCRAPED_PREFIX}${val}`); } catch {}
           }
           const saved = await saveManifest(env, next);
           return jsonResponse(200, { ok: true, removed: val, summary: summarize(saved) });

@@ -23,7 +23,7 @@
       margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg); color: var(--ink); padding: 24px 16px 64px;
     }
-    .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; }
+    .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 16px; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     h1 { margin: 0; font-size: 22px; }
     .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
@@ -31,6 +31,7 @@
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 16px; padding: 18px;
     }
+    .login-card { max-width: 440px; margin: 48px auto; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
     .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
     .stat b { font-size: 20px; display: block; color: var(--accent); }
@@ -40,8 +41,9 @@
     label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px 12px; font: inherit; font-size: 14px; background: #fff; color: var(--ink);
+      padding: 10px 12px; font: inherit; font-size: 14px; background: #fff; color: #141414;
     }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; min-height: 150px; }
     button {
       border: 0; border-radius: 10px; padding: 10px 14px; font: inherit;
       font-size: 13px; font-weight: 700; cursor: pointer;
@@ -64,30 +66,58 @@
       display: inline-block; font-size: 11px; font-weight: 700;
       padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); margin-right: 4px;
     }
-    #msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; display: none; }
-    #msg.ok { display: block; background: var(--ok-bg); color: var(--ok); }
-    #msg.err { display: block; background: var(--err-bg); color: var(--err); }
-    pre { margin: 0; padding: 12px; border-radius: 10px; background: #f4f5f7; font-size: 12px; overflow: auto; max-height: 190px; }
+    .msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; display: none; }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err); }
+    pre { margin: 0; padding: 12px; border-radius: 10px; background: #f4f5f7; font-size: 12px; overflow: auto; max-height: 210px; }
+    .hidden { display: none !important; }
+    a.link { color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .pill-user { font-size: 12px; font-weight: 700; color: var(--ok); background: var(--ok-bg); padding: 6px 10px; border-radius: 999px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div id="loginView" class="card login-card">
+    <h1 style="margin-bottom:4px">HimeEve Admin</h1>
+    <div class="sub" style="margin-bottom:16px">Masuk dengan Username & Password admin (atau API token) untuk mengelola semua provider APK secara terpusat.</div>
+    <div id="loginMsg" class="msg" style="margin-bottom:10px"></div>
+    <div style="display:grid;gap:10px">
+      <div>
+        <label>Username</label>
+        <input id="loginUser" placeholder="admin" autocomplete="username" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="Masukkan password" autocomplete="current-password" />
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Masuk ke Panel Admin</button>
+      <details style="margin-top:4px">
+        <summary class="sub" style="cursor:pointer">Atau masuk pakai ADMIN_TOKEN langsung</summary>
+        <div class="row" style="margin-top:8px">
+          <input id="directToken" type="password" placeholder="ADMIN_TOKEN" style="flex:1" />
+          <button class="btn-soft" onclick="useDirectToken()">Pakai Token</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div id="appView" class="wrap hidden">
     <header>
       <div>
         <h1>HimeEve · Pusat Kelola Provider</h1>
-        <div class="sub">Tambah provider JSON / API publik / playlist HLS dari satu website — semua APK otomatis mengikuti tanpa rebuild.</div>
+        <div class="sub">Tambah URL API / JSON / #EXTM3U atau kirim hasil scraping langsung — semua APK sinkron otomatis tanpa rebuild.</div>
       </div>
       <div class="row">
-        <input id="token" type="password" placeholder="ADMIN_TOKEN" style="width:200px" />
+        <span id="userPill" class="pill-user">Admin</span>
         <button class="btn-ghost" onclick="loadProviders()">Muat Ulang</button>
+        <button class="btn-del" onclick="doLogout()">Keluar</button>
       </div>
     </header>
 
     <div id="stats" class="stats"></div>
-    <div id="msg"></div>
+    <div id="msg" class="msg"></div>
 
     <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px">Tambah / Perbarui Provider</h3>
+      <h3 style="margin:0 0 12px;font-size:16px">1. Tambah dari URL (API Publik / JSON / Playlist #EXTM3U)</h3>
       <div class="grid">
         <div>
           <label>URL JSON Katalog / API Publik / Playlist #EXTM3U (HTTPS)</label>
@@ -119,13 +149,49 @@
     </div>
 
     <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <h3 style="margin:0;font-size:16px">Format & Template Siap Pakai</h3>
-        <a href="/template-catalog.json" target="_blank" style="color:var(--accent);font-size:13px;font-weight:700;text-decoration:none">Unduh template-catalog.json →</a>
+      <h3 style="margin:0 0 6px;font-size:16px">2. Kirim JSON Hasil Scraping Langsung (Untuk AI / Scraper)</h3>
+      <div class="sub" style="margin-bottom:12px">Tanpa perlu hosting file di luar! Backend otomatis menyimpan katalog ini di <code>/api/scraped/&lt;id&gt;.json</code> dan langsung memasukkannya ke <code>/manifest.json</code> APK.</div>
+      <div class="grid" style="margin-bottom:10px">
+        <div>
+          <label>ID Provider (huruf kecil, angka, _)</label>
+          <input id="sId" placeholder="mis: scraper_anime_utama" />
+        </div>
+        <div>
+          <label>Nama Tampilan</label>
+          <input id="sName" placeholder="mis: Katalog Anime Komunitas" />
+        </div>
+        <div>
+          <label>Kategori</label>
+          <select id="sType">
+            <option value="anime">Anime</option>
+            <option value="film">Film</option>
+            <option value="tokusatsu">Tokusatsu</option>
+          </select>
+        </div>
+        <div>
+          <label>Prioritas</label>
+          <input id="sPriority" type="number" value="10" />
+        </div>
       </div>
-      <div class="sub" style="margin-bottom:10px">Output scraper / API kamu cukup mengembalikan format JSON ini (atau playlist <code>#EXTM3U</code>) agar otomatis terbaca oleh backend & APK.</div>
+      <label>JSON Items (array atau <code>{ "items": [...] }</code>)</label>
+      <textarea id="sItems" placeholder='{"items":[{"title":"Contoh","year":2026,"category":"anime","image":"https://.../poster.jpg","streamUrl":"https://.../master.m3u8","streamType":"m3u8","quality":"1080p HLS"}]}'></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-primary" onclick="ingestScraped()">Kirim & Aktifkan di APK</button>
+        <button class="btn-soft" onclick="fillIngestSample()">Isi Contoh Format</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h3 style="margin:0;font-size:16px">Format & Dokumentasi API untuk AI</h3>
+        <div class="row">
+          <a class="link" href="/api/format" target="_blank">Spec /api/format →</a>
+          <a class="link" href="/template-catalog.json" target="_blank">Unduh template-catalog.json →</a>
+        </div>
+      </div>
+      <div class="sub" style="margin-bottom:10px">Berikan link <code>/api/format</code> + username/password kepada AI lu supaya bisa otomatis login ke <code>POST /api/auth/login</code> lalu mengirim provider lewat <code>POST /api/providers</code> atau <code>POST /api/providers/ingest</code>.</div>
       <div class="row" style="margin-bottom:10px">
-        <button class="btn-soft" onclick="useTemplate()">Pakai Contoh Template</button>
+        <button class="btn-soft" onclick="useTemplate()">Pakai Contoh URL Template</button>
         <button class="btn-ghost" onclick="copyTemplate()">Salin Template JSON</button>
       </div>
       <pre id="templateCode">{
@@ -162,21 +228,84 @@
 
 <script>
 let allProviders = [];
-const tokenEl = document.getElementById("token");
-tokenEl.value = localStorage.getItem("himeeve_admin_token") || "";
-tokenEl.addEventListener("change", () => localStorage.setItem("himeeve_admin_token", tokenEl.value.trim()));
+let sessionToken = localStorage.getItem("himeeve_admin_token") || "";
 
 function headers() {
   const h = { "Content-Type": "application/json" };
-  const t = tokenEl.value.trim();
-  if (t) h["Authorization"] = "Bearer " + t;
+  if (sessionToken) h["Authorization"] = "Bearer " + sessionToken;
   return h;
 }
 
-function showMsg(text, ok = true) {
-  const el = document.getElementById("msg");
+function showMsg(text, ok = true, id = "msg") {
+  const el = document.getElementById(id);
   el.textContent = text;
-  el.className = ok ? "ok" : "err";
+  el.className = "msg " + (ok ? "ok" : "err");
+}
+
+function setLoggedIn(userLabel) {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  document.getElementById("userPill").textContent = userLabel || "Admin";
+  loadProviders();
+}
+
+function setLoggedOut() {
+  sessionToken = "";
+  localStorage.removeItem("himeeve_admin_token");
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+}
+
+async function doLogin() {
+  const username = document.getElementById("loginUser").value.trim();
+  const password = document.getElementById("loginPass").value;
+  if (!username || !password) return showMsg("Isi username dan password.", false, "loginMsg");
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  const data = await res.json();
+  if (!res.ok) return showMsg(data.error || "Login gagal.", false, "loginMsg");
+  sessionToken = data.token;
+  localStorage.setItem("himeeve_admin_token", sessionToken);
+  setLoggedIn(data.username || username);
+}
+
+async function useDirectToken() {
+  const t = document.getElementById("directToken").value.trim();
+  if (!t) return showMsg("Masukkan ADMIN_TOKEN.", false, "loginMsg");
+  sessionToken = t;
+  localStorage.setItem("himeeve_admin_token", t);
+  const me = await fetch("/api/auth/me", { headers: headers() });
+  if (!me.ok) {
+    setLoggedOut();
+    return showMsg("Token tidak valid.", false, "loginMsg");
+  }
+  const info = await me.json();
+  setLoggedIn(info.username || "Token Admin");
+}
+
+function doLogout() {
+  setLoggedOut();
+}
+
+async function checkSession() {
+  if (!sessionToken) {
+    // Allow seamless view on localhost dev when auth is optional
+    const me = await fetch("/api/auth/me", { headers: headers() });
+    if (me.ok) {
+      const info = await me.json();
+      if (info.authenticated) return setLoggedIn(info.username || "Localhost");
+    }
+    return;
+  }
+  const me = await fetch("/api/auth/me", { headers: headers() });
+  if (me.ok) {
+    const info = await me.json();
+    if (info.authenticated) return setLoggedIn(info.username || "Admin");
+  }
+  setLoggedOut();
 }
 
 async function loadProviders() {
@@ -264,6 +393,7 @@ async function addProvider(verify) {
     method: "POST", headers: headers(), body: JSON.stringify(payload),
   });
   const data = await res.json();
+  if (res.status === 401) return setLoggedOut();
   if (!res.ok) return showMsg(data.error || "Gagal menyimpan provider.", false);
   document.getElementById("pInput").value = "";
   document.getElementById("pName").value = "";
@@ -271,11 +401,42 @@ async function addProvider(verify) {
   loadProviders();
 }
 
+async function ingestScraped() {
+  const raw = document.getElementById("sItems").value.trim();
+  if (!raw) return showMsg("Tempel JSON items terlebih dahulu.", false);
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { return showMsg("Format JSON tidak valid.", false); }
+  const items = Array.isArray(parsed) ? parsed : (parsed.items || parsed.metas || []);
+  const payload = {
+    value: document.getElementById("sId").value.trim(),
+    display_name: document.getElementById("sName").value.trim(),
+    type: document.getElementById("sType").value,
+    priority: Number(document.getElementById("sPriority").value || 10),
+    items,
+  };
+  const res = await fetch("/api/providers/ingest", {
+    method: "POST", headers: headers(), body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (res.status === 401) return setLoggedOut();
+  if (!res.ok) return showMsg(data.error || "Gagal mengirim JSON scraped.", false);
+  showMsg(`Tersimpan ${data.itemCount} item di ${data.catalogUrl} dan langsung aktif di /manifest.json.`);
+  loadProviders();
+}
+
+function fillIngestSample() {
+  document.getElementById("sId").value = "scraper_contoh";
+  document.getElementById("sName").value = "Contoh Katalog Scrape";
+  document.getElementById("sType").value = "anime";
+  document.getElementById("sItems").value = document.getElementById("templateCode").textContent;
+}
+
 async function toggleProvider(value, currentlyDisabled) {
   const res = await fetch("/api/providers/" + encodeURIComponent(value), {
     method: "PUT", headers: headers(), body: JSON.stringify({ disabled: !currentlyDisabled }),
   });
   const data = await res.json();
+  if (res.status === 401) return setLoggedOut();
   if (!res.ok) return showMsg(data.error || "Gagal mengubah status.", false);
   showMsg(`Provider "${value}" sekarang ${currentlyDisabled ? "AKTIF" : "NONAKTIF"}.`);
   loadProviders();
@@ -299,6 +460,7 @@ async function removeProvider(value) {
   if (!confirm(`Hapus provider "${value}"?`)) return;
   const res = await fetch("/api/providers/" + encodeURIComponent(value), { method: "DELETE", headers: headers() });
   const data = await res.json();
+  if (res.status === 401) return setLoggedOut();
   if (!res.ok) return showMsg(data.error || "Gagal menghapus.", false);
   showMsg(`Provider "${value}" dihapus.`);
   loadProviders();
@@ -317,7 +479,11 @@ async function copyTemplate() {
   showMsg("Template JSON disalin ke clipboard.");
 }
 
-loadProviders();
+document.getElementById("loginPass").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") doLogin();
+});
+
+checkSession();
 </script>
 </body>
 </html>

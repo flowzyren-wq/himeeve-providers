@@ -9,9 +9,14 @@ compatibility_date = "2026-01-01"
 binding = "PROVIDERS_KV"
 id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
 
-# Set your secret admin token (used by /admin web dashboard and your AI agent):
+# Set your secrets in Cloudflare Dashboard -> Settings -> Variables and Secrets (Secret):
+#   ADMIN_USER   = username pilihan lu untuk login /admin & POST /api/auth/login
+#   ADMIN_PASS   = password kuat pilihan lu untuk login /admin & POST /api/auth/login
+#   ADMIN_TOKEN  = (opsional) token acak panjang untuk Bearer API & signing session
+# Or via CLI:
+#   npx wrangler secret put ADMIN_USER
+#   npx wrangler secret put ADMIN_PASS
 #   npx wrangler secret put ADMIN_TOKEN
-# Or add it in Cloudflare Dashboard -> Settings -> Variables and Secrets -> Secret: ADMIN_TOKEN
 [vars]
 APP_NAME = "himeeve-provider-backend"
 REQUEST_TIMEOUT_MS = "10000"

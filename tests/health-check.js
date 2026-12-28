@@ -2,11 +2,13 @@ const fs = require("fs");
 const path = require("path");
 const { execFile } = require("child_process");
 
-const MANIFEST_PATH = path.join(__dirname, "..", "manifest.json");
-const REPORT_PATH = path.join(__dirname, "..", "health-report.json");
-const UA = "HimeEveHealthCheck/1.2 (https://github.com/flowzyren-wq/himeeve-providers)";
-const TIMEOUT_MS = 12000;
-const CONCURRENCY = Number(process.env.HEALTH_CONCURRENCY || 6);
+const ROOT = path.join(__dirname, "..");
+const MANIFEST_PATH = path.join(ROOT, "manifest.json");
+const CURATED_PATH = path.join(ROOT, "curated-catalog.json");
+const REPORT_PATH = path.join(ROOT, "health-report.json");
+const UA = "HimeEveHealthCheck/2.0 (https://github.com/flowzyren-wq/himeeve-providers)";
+const TIMEOUT_MS = 14000;
+const CONCURRENCY = Number(process.env.HEALTH_CONCURRENCY || 5);
 
 async function fetchJson(url) {
   const t0 = Date.now();
@@ -35,6 +37,7 @@ async function verifyVideoDecode(url) {
       "ffprobe",
       [
         "-v", "error",
+        "-user_agent", UA,
         "-select_streams", "v:0",
         "-show_entries", "stream=codec_name,width,height",
         "-show_entries", "format=duration",
@@ -50,7 +53,7 @@ async function verifyVideoDecode(url) {
     if (!stream || !stream.codec_name) return { ok: false, error: "No video stream" };
     await execFileAsync(
       "ffmpeg",
-      ["-v", "error", "-rw_timeout", "18000000", "-i", url, "-frames:v", "1", "-f", "null", "-"],
+      ["-v", "error", "-user_agent", UA, "-rw_timeout", "18000000", "-i", url, "-frames:v", "1", "-f", "null", "-"],
       28000
     );
     return {
@@ -65,7 +68,81 @@ async function verifyVideoDecode(url) {
   }
 }
 
+function findMp4InObject(node, out = []) {
+  if (out.length >= 3 || !node) return out;
+  if (Array.isArray(node)) {
+    for (const v of node) findMp4InObject(v, out);
+  } else if (typeof node === "object") {
+    if (typeof node.url === "string" && node.url.startsWith("https://") && node.url.toLowerCase().endsWith(".mp4")) {
+      out.push(node.url);
+    }
+    for (const k of Object.keys(node)) findMp4InObject(node[k], out);
+  }
+  return out;
+}
+
 async function resolveSample(entry) {
+  if (entry.sourceType === "curated_catalog") {
+    const t0 = Date.now();
+    if (!fs.existsSync(CURATED_PATH)) {
+      return { metaOk: false, totalCount: 0, ms: 0, error: "Missing curated-catalog.json" };
+    }
+    const cat = JSON.parse(fs.readFileSync(CURATED_PATH, "utf8"));
+    const items = (cat.items || []).filter((i) => i.category === entry.type);
+    if (!items.length) return { metaOk: false, totalCount: 0, ms: Date.now() - t0, error: "Empty curated category" };
+    const sample = items[0];
+    return {
+      metaOk: true,
+      totalCount: items.length,
+      ms: Date.now() - t0,
+      sampleTitle: sample.title,
+      videoUrl: sample.streamUrl,
+      hasOfficialPoster: Boolean(sample.image && sample.image.startsWith("https://")),
+    };
+  }
+
+  if (entry.sourceType === "loc_screening_room") {
+    const res = await fetchJson(entry.baseUrl);
+    const results = res.json?.results || [];
+    if (!res.ok || !results.length) {
+      return { metaOk: false, totalCount: 0, ms: res.ms, error: res.ok ? "Empty LOC results" : `HTTP ${res.status}` };
+    }
+    for (const r of results.slice(0, 4)) {
+      if (!r.url || !r.url.includes("/item/")) continue;
+      const itemJsonUrl = r.url.includes("?") ? `${r.url}&fo=json` : `${r.url.replace(/\/$/, "")}/?fo=json`;
+      const det = await fetchJson(itemJsonUrl);
+      const mp4s = findMp4InObject(det.json || {});
+      if (mp4s.length) {
+        return {
+          metaOk: true,
+          totalCount: res.json.pagination?.of || results.length,
+          ms: res.ms,
+          sampleTitle: r.title || "LOC Film",
+          videoUrl: mp4s[0],
+        };
+      }
+    }
+    return { metaOk: true, totalCount: res.json.pagination?.of || results.length, ms: res.ms, error: "No MP4 found in LOC sample items" };
+  }
+
+  if (entry.sourceType === "wikimedia_commons") {
+    const res = await fetchJson(entry.baseUrl);
+    const pages = Object.values(res.json?.query?.pages || {});
+    const videos = pages.filter((p) => p.imageinfo?.[0]?.mime?.startsWith("video/"));
+    if (!res.ok || !videos.length) {
+      return { metaOk: false, totalCount: 0, ms: res.ms, error: res.ok ? "Empty Wikimedia videos" : `HTTP ${res.status}` };
+    }
+    const sample = videos[0];
+    const cleanUrl = String(sample.imageinfo[0].url || "").split("?")[0];
+    return {
+      metaOk: true,
+      totalCount: videos.length,
+      ms: res.ms,
+      sampleTitle: String(sample.title || "").replace(/^File:/, ""),
+      videoUrl: cleanUrl,
+    };
+  }
+
   if (entry.sourceType === "archive_org" && entry.query) {
     const searchUrl = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(entry.query)}&fl[]=identifier&fl[]=title&rows=6&page=1&output=json`;
     const res = await fetchJson(searchUrl);
@@ -141,13 +218,14 @@ async function testOne(entry) {
       const sample = await resolveSample(entry);
       if (!sample.videoUrl) {
         if (attempt === 1) continue;
-        return { value: entry.value, category: entry.type, sourceHost: new URL(entry.baseUrl).hostname, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: sample.totalCount || 0, latencyMs: sample.ms || 0, error: sample.error || "No video URL" };
+        return { value: entry.value, category: entry.type, sourceType: entry.sourceType, sourceHost: new URL(entry.baseUrl).hostname, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: sample.totalCount || 0, latencyMs: sample.ms || 0, error: sample.error || "No video URL" };
       }
       const probe = await verifyVideoDecode(sample.videoUrl);
       if (probe.ok) {
         return {
           value: entry.value,
           category: entry.type,
+          sourceType: entry.sourceType,
           sourceHost: new URL(entry.baseUrl).hostname,
           status: "ACTIVE_PLAYBACK_VERIFIED",
           decodeVerified: true,
@@ -164,6 +242,7 @@ async function testOne(entry) {
         return {
           value: entry.value,
           category: entry.type,
+          sourceType: entry.sourceType,
           sourceHost: new URL(entry.baseUrl).hostname,
           status: "FAILED_OR_DEAD",
           decodeVerified: false,
@@ -175,25 +254,20 @@ async function testOne(entry) {
       }
     } catch (e) {
       if (attempt === 2) {
-        return { value: entry.value, category: entry.type, sourceHost: new URL(entry.baseUrl).hostname, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: 0, latencyMs: 0, error: e.message };
+        return { value: entry.value, category: entry.type, sourceType: entry.sourceType, sourceHost: entry.baseUrl, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: 0, latencyMs: 0, error: e.message };
       }
     }
   }
 }
 
 (async () => {
-  try {
-    await execFileAsync("ffprobe", ["-version"], 5000);
-    await execFileAsync("ffmpeg", ["-version"], 5000);
-  } catch {
-    console.error("ERROR: ffmpeg/ffprobe not installed");
-    process.exit(2);
-  }
+  await execFileAsync("ffprobe", ["-version"], 5000);
+  await execFileAsync("ffmpeg", ["-version"], 5000);
 
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
   const active = manifest.filter((e) => !e.disabled && e.role === "playable_stream");
-  const hiddenCount = manifest.length - active.length;
-  console.log(`Testing ${active.length} active playable providers (${hiddenCount} metadata/legacy hidden), concurrency=${CONCURRENCY}...`);
+  const templates = manifest.length - active.length;
+  console.log(`Testing ${active.length} active modular providers (${templates} pluggable templates), concurrency=${CONCURRENCY}...`);
 
   const results = [];
   let idx = 0;
@@ -201,31 +275,35 @@ async function testOne(entry) {
     while (idx < active.length) {
       const i = idx++;
       const r = await testOne(active[i]);
-      results[i] = r;
-      console.log(`${r.status === "ACTIVE_PLAYBACK_VERIFIED" ? "PASS" : "FAIL"} [${r.category}] ${r.value} (${r.totalCount}) | ${r.codec ? `${r.codec} ${r.resolution} ${r.durationSec}s` : r.error}`);
+      results.push(r);
+      console.log(`[${results.length}/${active.length}] ${r.status} | ${r.sourceType} | ${r.value} | ${r.codec || "-"} ${r.resolution || ""} ${r.error || ""}`);
     }
   }
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, active.length) }, worker));
 
-  const verified = results.filter((r) => r.status === "ACTIVE_PLAYBACK_VERIFIED");
-  const hosts = [...new Set(verified.map((r) => r.sourceHost))];
+  const passed = results.filter((r) => r.decodeVerified);
+  const failed = results.filter((r) => !r.decodeVerified);
   const report = {
+    version: "2.0.0",
     checkedAt: new Date().toISOString(),
-    verificationMethod: "ffprobe + ffmpeg 1-frame video decode (2 attempts)",
+    verificationMethod: "ffprobe metadata + ffmpeg 1-frame decode",
     totals: {
       activePlayable: active.length,
-      decodeVerified: verified.length,
-      failed: results.length - verified.length,
-      hiddenOrDisabled: hiddenCount,
-      distinctVideoHosts: hosts,
+      decodeVerified: passed.length,
+      failed: failed.length,
+      templates: templates,
+      distinctVideoHosts: [...new Set(passed.map((r) => r.sourceHost))],
+      distinctSourceTypes: [...new Set(passed.map((r) => r.sourceType))],
       byCategory: {
-        anime: verified.filter((r) => r.category === "anime").length,
-        film: verified.filter((r) => r.category === "film").length,
-        tokusatsu: verified.filter((r) => r.category === "tokusatsu").length,
+        anime: passed.filter((r) => r.category === "anime").length,
+        film: passed.filter((r) => r.category === "film").length,
+        tokusatsu: passed.filter((r) => r.category === "tokusatsu").length,
       },
     },
-    providers: results,
+    providers: results.sort((a, b) => a.category.localeCompare(b.category) || a.value.localeCompare(b.value)),
   };
-  fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\n");
-  console.log("\n=== SUMMARY ===", JSON.stringify(report.totals));
+  fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
+  console.log("\n=== SUMMARY ===");
+  console.log(JSON.stringify(report.totals, null, 2));
+  if (failed.length > 0) process.exitCode = 1;
 })();

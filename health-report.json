@@ -1,7 +1,7 @@
 {
   "version": "3.1.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-28T14:25:04.081Z",
+  "checkedAt": "2026-12-28T14:26:37.747Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode (direct) + Atom XML entry check (official_youtube)",
   "totals": {
     "activePlayable": 13,
@@ -11,17 +11,17 @@
     "officialYouTubeRssActive": 29,
     "officialYouTubeRssFailed": 0,
     "distinctVideoHosts": [
-      "raw.githubusercontent.com",
+      "www.loc.gov",
       "commons.wikimedia.org",
       "images-api.nasa.gov",
-      "www.loc.gov",
+      "raw.githubusercontent.com",
       "video.blender.org"
     ],
     "distinctSourceTypes": [
-      "curated_catalog",
+      "loc_screening_room",
       "wikimedia_commons",
       "nasa_video",
-      "loc_screening_room",
+      "curated_catalog",
       "iptv_org",
       "peertube_channel",
       "youtube_rss"
@@ -50,7 +50,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 803,
+      "latencyMs": 983,
       "error": null
     },
     {
@@ -65,7 +65,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 772,
+      "latencyMs": 1097,
       "error": null
     },
     {
@@ -95,7 +95,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 3355,
+      "latencyMs": 6971,
       "error": null
     },
     {
@@ -110,7 +110,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 98,
+      "latencyMs": 116,
       "error": null
     },
     {
@@ -140,7 +140,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 8570,
+      "latencyMs": 9484,
       "error": null
     },
     {
@@ -155,7 +155,7 @@
       "durationSec": 0,
       "totalCount": 628,
       "sampleTitle": "00s Replay",
-      "latencyMs": 5539,
+      "latencyMs": 4930,
       "error": null
     },
     {
@@ -170,7 +170,7 @@
       "durationSec": 471,
       "totalCount": 1289,
       "sampleTitle": "Cicada",
-      "latencyMs": 943,
+      "latencyMs": 185,
       "error": null
     },
     {
@@ -185,7 +185,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 293,
+      "latencyMs": 288,
       "error": null
     },
     {
@@ -200,7 +200,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 179,
+      "latencyMs": 279,
       "error": null
     },
     {
@@ -215,7 +215,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 87,
+      "latencyMs": 235,
       "error": null
     },
     {
@@ -230,7 +230,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 25,
+      "latencyMs": 208,
       "error": null
     },
     {
@@ -242,7 +242,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "主人公がイケメンになるアニメ！？【エレモンチャンネル】",
-      "latencyMs": 222,
+      "latencyMs": 250,
       "error": null
     },
     {
@@ -254,7 +254,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "2027年1月新番《肌肉魔法使-MASHLE- 三魔對爭神覺者最終試驗篇》預告【Ani-One Asia】",
-      "latencyMs": 385,
+      "latencyMs": 238,
       "error": null
     },
     {
@@ -266,7 +266,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Full Episode | You are Ms. Servant. - Sub Indo 【 Ani-One Indonesia 】",
-      "latencyMs": 241,
+      "latencyMs": 301,
       "error": null
     },
     {
@@ -278,7 +278,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Battle Spirits [Re] ZEKKAI NO KU | Episode #12 (EN Sub / JP Dub) 【Ani-One Philip",
-      "latencyMs": 258,
+      "latencyMs": 228,
       "error": null
     },
     {
@@ -290,7 +290,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "[พากย์ไทย] เมจิกไนต์ เรย์เอิร์ธ ตอนที่ 7【Ani-One Thailand】",
-      "latencyMs": 307,
+      "latencyMs": 195,
       "error": null
     },
     {
@@ -302,7 +302,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "「人気ショート動画まとめ㉘」 | 特別映像 | あたしンち",
-      "latencyMs": 63,
+      "latencyMs": 236,
       "error": null
     },
     {
@@ -314,7 +314,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "【EN Dub】Mobile Suit Gundam SEED DESTINY - Episode46",
-      "latencyMs": 205,
+      "latencyMs": 67,
       "error": null
     },
     {
@@ -326,7 +326,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Torikai's story hits hard... That's why Todoroki means so much to him! 💔✨",
-      "latencyMs": 63,
+      "latencyMs": 217,
       "error": null
     },
     {
@@ -338,7 +338,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "A Certain Scientific Railgun S - Episode 16 (S2E16) [English Sub]",
-      "latencyMs": 281,
+      "latencyMs": 68,
       "error": null
     },
     {
@@ -350,7 +350,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Mushoku Tensei: Jobless Reincarnation Season 3 - Episode 13 [Bahasa Indonesia]",
-      "latencyMs": 275,
+      "latencyMs": 71,
       "error": null
     },
     {
@@ -362,7 +362,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "《Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!》 PV [Malay Su",
-      "latencyMs": 361,
+      "latencyMs": 217,
       "error": null
     },
     {
@@ -374,7 +374,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "A Third Lover《The World's Finest Assassin Gets Reincarnated in Another World》Hig",
-      "latencyMs": 267,
+      "latencyMs": 229,
       "error": null
     },
     {
@@ -386,7 +386,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Pokémon Horizons: Season 3 | Episode 43 | Pokémon Asia ENG",
-      "latencyMs": 233,
+      "latencyMs": 228,
       "error": null
     },
     {
@@ -410,7 +410,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "【期間限定公開】『ヴィジランテ -僕のヒーローアカデミア ILLEGALS-』相澤学生編アナザービジュアル公開記念｜第2期「相澤学生編」第19話「雨と雲」｜各種",
-      "latencyMs": 328,
+      "latencyMs": 64,
       "error": null
     },
     {
@@ -422,7 +422,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "A MURDER TRAIL BACK TO 1946 BURMA! 🔍 The Hand (1960) | Crime Mystery",
-      "latencyMs": 240,
+      "latencyMs": 273,
       "error": null
     },
     {
@@ -434,7 +434,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Why does this feel so close to our reality? 📦📹⁠ Watch &quot;Packages&quot; on ",
-      "latencyMs": 229,
+      "latencyMs": 263,
       "error": null
     },
     {
@@ -446,7 +446,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "여고졸업반 (1975) / Graduating School Girls (Yeogojol-eobban)",
-      "latencyMs": 68,
+      "latencyMs": 261,
       "error": null
     },
     {
@@ -458,7 +458,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Hoodie Girls Gang | Full Movie | A $10,000 Bail Rescue Turns Into a Dangerous He",
-      "latencyMs": 67,
+      "latencyMs": 224,
       "error": null
     },
     {
@@ -470,7 +470,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Der Zarenmörder | DRAMA | mit deutschen Untertiteln",
-      "latencyMs": 228,
+      "latencyMs": 284,
       "error": null
     },
     {
@@ -482,7 +482,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "SET MENU | Omeleto",
-      "latencyMs": 265,
+      "latencyMs": 61,
       "error": null
     },
     {
@@ -494,7 +494,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "A Birder's Guide To Everything | FULL MOVIE | Comedy | Kodi Smit-McPhee, Alex Wo",
-      "latencyMs": 245,
+      "latencyMs": 273,
       "error": null
     },
     {
@@ -506,7 +506,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Shiver Me Timbers | FULL MOVIE | Popeye Slasher Horror Comedy WTF",
-      "latencyMs": 237,
+      "latencyMs": 62,
       "error": null
     },
     {
@@ -518,7 +518,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "Wu Tang Collection - Fist of Golden Monkey + Dragon Force Operation",
-      "latencyMs": 57,
+      "latencyMs": 60,
       "error": null
     },
     {
@@ -530,7 +530,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "A Season To Remember | Zeo | Power Rangers Christmas Special!🎄| Full Episode",
-      "latencyMs": 232,
+      "latencyMs": 62,
       "error": null
     },
     {
@@ -542,7 +542,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "KAMEN RIDER MY-TH | #16",
-      "latencyMs": 235,
+      "latencyMs": 224,
       "error": null
     },
     {
@@ -554,7 +554,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "🏎️ Speed Racer 24/7 Livestream: Join the Adventure with Mach 5! 🌐",
-      "latencyMs": 216,
+      "latencyMs": 263,
       "error": null
     },
     {
@@ -566,7 +566,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "ULTRAMAN TEO RTV | Kemunculan Vialoga | EPISODE 23 PART 1",
-      "latencyMs": 59,
+      "latencyMs": 231,
       "error": null
     },
     {
@@ -578,7 +578,7 @@
       "decodeVerified": false,
       "entriesCount": 15,
       "sampleTitle": "グリッドマンシリーズ完全新作アニメーション「NEXT GRIDMAN PROJECT」制作決定PV",
-      "latencyMs": 262,
+      "latencyMs": 223,
       "error": null
     }
   ]

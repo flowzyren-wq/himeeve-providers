@@ -110,9 +110,39 @@
         </div>
       </div>
       <div class="row" style="margin-top:12px">
+        <button class="btn-soft" onclick="previewProvider()">Deteksi Otomatis</button>
         <button class="btn-primary" onclick="addProvider(false)">+ Simpan Provider</button>
-        <button class="btn-soft" onclick="addProvider(true)">+ Tes & Simpan</button>
+        <button class="btn-ghost" onclick="addProvider(true)">+ Tes & Simpan</button>
       </div>
+      <div id="previewBox" style="display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h3 style="margin:0;font-size:16px">Format & Template Siap Pakai</h3>
+        <a href="/template-catalog.json" target="_blank" style="color:var(--accent);font-size:13px;font-weight:700;text-decoration:none">Unduh template-catalog.json →</a>
+      </div>
+      <div class="sub" style="margin-bottom:10px">Ikuti format JSON standar agar backend otomatis mengenali judul, poster, sinopsis, kategori, dan URL stream (MP4/M3U8/WebM).</div>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn-soft" onclick="useTemplate('custom_json')">Contoh Katalog JSON</button>
+        <button class="btn-soft" onclick="useTemplate('youtube_rss')">Contoh YouTube RSS</button>
+        <button class="btn-ghost" onclick="copyTemplate()">Salin Template JSON</button>
+      </div>
+      <pre id="templateCode" style="margin:0;padding:12px;border-radius:10px;background:#f4f5f7;font-size:12px;overflow:auto;max-height:170px">{
+  "items": [
+    {
+      "title": "Judul Anime / Film / Tokusatsu",
+      "year": 2026,
+      "category": "anime",
+      "description": "Sinopsis singkat...",
+      "image": "https://domain-kamu.example/poster.jpg",
+      "streamUrl": "https://domain-kamu.example/video/master.m3u8",
+      "streamType": "m3u8",
+      "quality": "1080p HLS",
+      "genres": ["Anime", "Aksi"]
+    }
+  ]
+}</pre>
     </div>
 
     <div class="card">
@@ -237,6 +267,62 @@ async function removeProvider(value) {
   if (!res.ok) return showMsg(data.error || "Gagal menghapus.", false);
   showMsg(`Provider "${value}" dihapus.`);
   loadProviders();
+}
+
+async function previewProvider() {
+  const box = document.getElementById("previewBox");
+  const input = document.getElementById("pInput").value.trim();
+  if (!input) return showMsg("Masukkan URL atau ID channel terlebih dahulu.", false);
+  box.style.display = "block";
+  box.innerHTML = `<div class="sub">Mendeteksi format & metadata dari sumber...</div>`;
+  const res = await fetch("/api/providers/preview", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({
+      input,
+      type: document.getElementById("pType").value,
+      display_name: document.getElementById("pName").value.trim(),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    box.innerHTML = `<div style="color:var(--err);font-size:13px;font-weight:600">Gagal deteksi: ${data.error || "Error"}</div>`;
+    return;
+  }
+  const sp = data.suggestedProvider || {};
+  if (!document.getElementById("pName").value.trim() && sp.display_name) {
+    document.getElementById("pName").value = sp.display_name;
+  }
+  if (sp.type) document.getElementById("pType").value = sp.type;
+  const rows = (data.samples || []).map(s =>
+    `<div style="font-size:12px;padding:4px 0;border-top:1px solid var(--line)"><b>${s.title}</b> ${s.year ? "(" + s.year + ")" : ""} ${s.streamUrl ? '— <span style="color:var(--ok)">stream ada</span>' : ""}</div>`
+  ).join("");
+  box.innerHTML = `
+    <div style="font-size:13px;font-weight:700;color:var(--ok);margin-bottom:6px">
+      Terdeteksi: ${data.detectedFormat} · ${data.itemCount} item (${data.latencyMs}ms)
+    </div>
+    ${rows}
+  `;
+}
+
+function useTemplate(kind) {
+  if (kind === "youtube_rss") {
+    document.getElementById("pInput").value = "UCxxnxya_32jcKj4yN1_kD7A";
+    document.getElementById("pName").value = "Contoh Channel YouTube Resmi";
+    document.getElementById("pType").value = "anime";
+    showMsg("Contoh ID YouTube diisi — klik Deteksi Otomatis untuk melihat isinya.");
+  } else {
+    document.getElementById("pInput").value = location.origin + "/template-catalog.json";
+    document.getElementById("pName").value = "Contoh Katalog JSON";
+    document.getElementById("pType").value = "film";
+    showMsg("URL template lokal diisi — klik Deteksi Otomatis untuk menguji.");
+  }
+}
+
+async function copyTemplate() {
+  const txt = document.getElementById("templateCode").textContent;
+  await navigator.clipboard.writeText(txt);
+  showMsg("Template JSON disalin ke clipboard.");
 }
 
 loadProviders();

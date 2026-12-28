@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "title": "Contoh Judul Anime",
+      "year": 2026,
+      "category": "anime",
+      "type": "movie",
+      "imdb": 8.1,
+      "duration": "24 menit",
+      "description": "Sinopsis singkat judul anime dari server/API kamu.",
+      "image": "https://domain-kamu.example/posters/anime-poster-portrait.jpg",
+      "cover": "https://domain-kamu.example/backdrops/anime-cover.jpg",
+      "streamUrl": "https://domain-kamu.example/streams/anime-ep1/master.m3u8",
+      "streamType": "m3u8",
+      "quality": "1080p HLS",
+      "genres": ["Anime", "Aksi", "Fantasi"]
+    },
+    {
+      "title": "Contoh Judul Film",
+      "year": 2025,
+      "category": "film",
+      "type": "movie",
+      "imdb": 7.6,
+      "duration": "105 menit",
+      "description": "Sinopsis singkat judul film dari server/API kamu.",
+      "image": "https://domain-kamu.example/posters/film-poster-portrait.jpg",
+      "cover": "https://domain-kamu.example/backdrops/film-cover.jpg",
+      "streamUrl": "https://domain-kamu.example/streams/film-1080p.mp4",
+      "streamType": "mp4",
+      "quality": "1080p MP4",
+      "genres": ["Film", "Sci-Fi"]
+    },
+    {
+      "title": "Contoh Judul Tokusatsu",
+      "year": 2024,
+      "category": "tokusatsu",
+      "type": "movie",
+      "imdb": 7.9,
+      "duration": "25 menit",
+      "description": "Sinopsis singkat episode tokusatsu dari server/API kamu.",
+      "image": "https://domain-kamu.example/posters/toku-poster-portrait.jpg",
+      "cover": "https://domain-kamu.example/backdrops/toku-cover.jpg",
+      "streamUrl": "https://domain-kamu.example/streams/toku-ep1/master.m3u8",
+      "streamType": "m3u8",
+      "quality": "1080p HLS",
+      "genres": ["Tokusatsu", "Aksi"]
+    }
+  ]
+}

@@ -222,6 +222,29 @@ function waitForHealth(baseUrl, timeoutMs = 8000) {
       assert.ok(!disk.some((p) => p.value === deadId));
     });
 
+    await check("GET /template-catalog.json returns valid Anime/Film/Tokusatsu template", async () => {
+      const r = await fetch(`${baseUrl}/template-catalog.json`);
+      assert.strictEqual(r.status, 200);
+      const j = await r.json();
+      assert.ok(Array.isArray(j.items) && j.items.length === 3);
+      const cats = new Set(j.items.map((x) => x.category));
+      assert.ok(cats.has("anime") && cats.has("film") && cats.has("tokusatsu"));
+    });
+
+    await check("POST /api/providers/preview auto-detects custom_json format & sample metadata", async () => {
+      const r = await fetch(`${baseUrl}/api/providers/preview`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
+        body: JSON.stringify({ input: `${mock.url}/good-catalog.json` }),
+      });
+      assert.strictEqual(r.status, 200);
+      const j = await r.json();
+      assert.strictEqual(j.ok, true);
+      assert.strictEqual(j.detectedFormat, "custom_json");
+      assert.strictEqual(j.itemCount, 1);
+      assert.strictEqual(j.samples[0].title, "Film Test Backend");
+    });
+
     console.log(`\nALL ${passed}/${passed} BACKEND INTEGRATION TESTS PASSED.`);
   } finally {
     child.kill("SIGTERM");

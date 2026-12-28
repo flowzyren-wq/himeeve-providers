@@ -569,6 +569,11 @@ function createServer() {
         return sendJson(res, 200, payload);
       }
 
+      // Public template catalog compatible with CustomJsonProviderAdapter
+      if (req.method === "GET" && pathname === "/template-catalog.json") {
+        return sendJson(res, 200, readJsonFile(path.join(__dirname, "template-catalog.json"), { items: [] }));
+      }
+
       // --- Admin endpoints ---
       if (["POST", "PUT", "DELETE"].includes(req.method) && pathname.startsWith("/api/providers")) {
         if (!isAuthorized(req)) {
@@ -577,6 +582,79 @@ function createServer() {
               ? "Unauthorized: sertakan header Authorization: Bearer <ADMIN_TOKEN>."
               : "ADMIN_TOKEN wajib diatur untuk akses non-localhost.",
           });
+        }
+
+        // POST /api/providers/preview -> auto-detect format, metadata & sample items
+        if (req.method === "POST" && pathname === "/api/providers/preview") {
+          const body = await readBodyJson(req);
+          const norm = normalizeProviderInput(body.input || body, body.type || "film");
+          if (norm.error) return sendJson(res, 400, { error: norm.error });
+
+          const t0 = Date.now();
+          const entry = norm.entry;
+          const fetchUrl = entry.baseUrl;
+          try {
+            const r = await fetch(fetchUrl, {
+              headers: { "User-Agent": UA, Accept: "application/json, application/atom+xml, application/xml, text/plain" },
+              signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+            });
+            if (!r.ok) {
+              return sendJson(res, 502, { ok: false, error: `Server sumber mengembalikan HTTP ${r.status}.` });
+            }
+            const rawText = await r.text();
+            const trimmed = rawText.trimStart();
+
+            // 1. Auto-detect YouTube Atom/RSS XML
+            if (trimmed.startsWith("<") && rawText.includes("<entry>") && rawText.includes("yt:videoId")) {
+              const items = parseYouTubeRssItems(rawText, entry);
+              const channelTitle = decodeXml((rawText.match(/<feed[\s\S]*?<title>([\s\S]*?)<\/title>/) || [])[1] || "").trim();
+              if (channelTitle && !body.display_name) entry.display_name = `${channelTitle} (YouTube Resmi)`;
+              return sendJson(res, 200, {
+                ok: true,
+                detectedFormat: "youtube_rss",
+                itemCount: items.length,
+                latencyMs: Date.now() - t0,
+                samples: items.slice(0, 3).map((x) => ({ title: x.title, year: x.year, image: x.image, streamUrl: x.streamUrl })),
+                suggestedProvider: entry,
+              });
+            }
+
+            // 2. Auto-detect JSON catalog (custom_json / PeerTube / public API)
+            let parsedJson = null;
+            try { parsedJson = JSON.parse(rawText); } catch {}
+            if (parsedJson !== null) {
+              const arr = Array.isArray(parsedJson)
+                ? parsedJson
+                : (parsedJson.items || parsedJson.metas || parsedJson.data || parsedJson.results || []);
+              if (Array.isArray(arr) && arr.length > 0) {
+                const isCustom = arr.some((x) => x && (x.streamUrl || x.url));
+                const firstCat = String(arr.find((x) => x && x.category)?.category || "").toLowerCase();
+                if (ALLOWED_TYPES.has(firstCat) && !body.type) entry.type = firstCat;
+                const samples = arr.slice(0, 3).map((x) => ({
+                  title: x?.title || x?.name || "Tanpa judul",
+                  year: Number(x?.year || 0),
+                  category: x?.category || entry.type,
+                  image: x?.image || x?.poster || x?.thumbnailPath || "",
+                  streamUrl: x?.streamUrl || x?.url || "",
+                }));
+                return sendJson(res, 200, {
+                  ok: true,
+                  detectedFormat: isCustom ? "custom_json" : "public_api_json",
+                  itemCount: arr.length,
+                  latencyMs: Date.now() - t0,
+                  samples,
+                  suggestedProvider: entry,
+                });
+              }
+            }
+
+            return sendJson(res, 422, {
+              ok: false,
+              error: "Format belum dikenali otomatis. Pastikan URL mengembalikan JSON array/{items} atau XML Atom/RSS YouTube.",
+            });
+          } catch (err) {
+            return sendJson(res, 502, { ok: false, error: `Gagal membaca URL: ${err.message || err}` });
+          }
         }
 
         // POST /api/providers/bulk-import

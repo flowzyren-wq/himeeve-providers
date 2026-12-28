@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-28T10:28:30.121Z",
+  "checkedAt": "2026-12-28T10:35:45.125Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
     "activePlayable": 13,
@@ -12,7 +12,6 @@
       "commons.wikimedia.org",
       "raw.githubusercontent.com",
       "images-api.nasa.gov",
-      "iptv-org.github.io",
       "video.blender.org"
     ],
     "distinctSourceTypes": [
@@ -42,7 +41,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 769,
+      "latencyMs": 795,
       "error": null
     },
     {
@@ -57,7 +56,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 825,
+      "latencyMs": 753,
       "error": null
     },
     {
@@ -79,7 +78,7 @@
       "value": "iptvAnimationLive",
       "category": "anime",
       "sourceType": "iptv_org",
-      "sourceHost": "iptv-org.github.io",
+      "sourceHost": "raw.githubusercontent.com",
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
@@ -87,7 +86,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 5139,
+      "latencyMs": 2653,
       "error": null
     },
     {
@@ -102,7 +101,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 21,
+      "latencyMs": 20,
       "error": null
     },
     {
@@ -124,7 +123,7 @@
       "value": "iptvIndonesiaLive",
       "category": "film",
       "sourceType": "iptv_org",
-      "sourceHost": "iptv-org.github.io",
+      "sourceHost": "raw.githubusercontent.com",
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
@@ -132,22 +131,22 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 9458,
+      "latencyMs": 9208,
       "error": null
     },
     {
       "value": "iptvMoviesLive",
       "category": "film",
       "sourceType": "iptv_org",
-      "sourceHost": "iptv-org.github.io",
+      "sourceHost": "raw.githubusercontent.com",
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "1024x576",
+      "resolution": "640x360",
       "durationSec": 0,
       "totalCount": 628,
       "sampleTitle": "00s Replay",
-      "latencyMs": 4249,
+      "latencyMs": 5505,
       "error": null
     },
     {
@@ -162,7 +161,7 @@
       "durationSec": 471,
       "totalCount": 1295,
       "sampleTitle": "Cicada",
-      "latencyMs": 153,
+      "latencyMs": 160,
       "error": null
     },
     {
@@ -177,7 +176,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 637,
+      "latencyMs": 296,
       "error": null
     },
     {
@@ -192,7 +191,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 152,
+      "latencyMs": 132,
       "error": null
     },
     {
@@ -207,7 +206,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 139,
+      "latencyMs": 142,
       "error": null
     },
     {
@@ -222,7 +221,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 91,
+      "latencyMs": 117,
       "error": null
     }
   ]

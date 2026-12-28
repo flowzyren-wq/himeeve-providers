@@ -1,31 +1,40 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-28T10:35:45.125Z",
-  "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
+  "checkedAt": "2026-12-28T14:14:49.500Z",
+  "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode (direct) + Atom XML entry check (official_youtube)",
   "totals": {
     "activePlayable": 13,
     "decodeVerified": 13,
     "failed": 0,
+    "officialYouTubeRss": 11,
+    "officialYouTubeRssActive": 11,
+    "officialYouTubeRssFailed": 0,
     "distinctVideoHosts": [
-      "www.loc.gov",
-      "commons.wikimedia.org",
       "raw.githubusercontent.com",
+      "commons.wikimedia.org",
+      "www.loc.gov",
       "images-api.nasa.gov",
       "video.blender.org"
     ],
     "distinctSourceTypes": [
-      "loc_screening_room",
-      "wikimedia_commons",
       "curated_catalog",
+      "wikimedia_commons",
+      "loc_screening_room",
       "nasa_video",
+      "peertube_channel",
       "iptv_org",
-      "peertube_channel"
+      "youtube_rss"
     ],
     "byCategory": {
       "anime": 5,
       "film": 8,
       "tokusatsu": 0
+    },
+    "officialYouTubeByCategory": {
+      "anime": 6,
+      "film": 2,
+      "tokusatsu": 3
     }
   },
   "providers": [
@@ -41,7 +50,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 795,
+      "latencyMs": 791,
       "error": null
     },
     {
@@ -56,7 +65,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 753,
+      "latencyMs": 743,
       "error": null
     },
     {
@@ -86,7 +95,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 2653,
+      "latencyMs": 3593,
       "error": null
     },
     {
@@ -101,7 +110,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 20,
+      "latencyMs": 1623,
       "error": null
     },
     {
@@ -131,7 +140,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 9208,
+      "latencyMs": 9458,
       "error": null
     },
     {
@@ -142,11 +151,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "640x360",
+      "resolution": "1024x576",
       "durationSec": 0,
       "totalCount": 628,
       "sampleTitle": "00s Replay",
-      "latencyMs": 5505,
+      "latencyMs": 5563,
       "error": null
     },
     {
@@ -159,9 +168,9 @@
       "codec": "h264",
       "resolution": "1440x1080",
       "durationSec": 471,
-      "totalCount": 1295,
+      "totalCount": 1289,
       "sampleTitle": "Cicada",
-      "latencyMs": 160,
+      "latencyMs": 1177,
       "error": null
     },
     {
@@ -176,7 +185,7 @@
       "durationSec": 201,
       "totalCount": 996,
       "sampleTitle": "Earth Views from the International Space Station",
-      "latencyMs": 296,
+      "latencyMs": 317,
       "error": null
     },
     {
@@ -191,7 +200,7 @@
       "durationSec": 570,
       "totalCount": 65,
       "sampleTitle": "NASA Provides First Front-Row Seat to Perseverance Rover’s Landing on Mars",
-      "latencyMs": 132,
+      "latencyMs": 164,
       "error": null
     },
     {
@@ -206,7 +215,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 142,
+      "latencyMs": 189,
       "error": null
     },
     {
@@ -221,7 +230,139 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 117,
+      "latencyMs": 114,
+      "error": null
+    },
+    {
+      "value": "ytAnimeLog",
+      "category": "anime",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "主人公がイケメンになるアニメ！？【エレモンチャンネル】",
+      "latencyMs": 175,
+      "error": null
+    },
+    {
+      "value": "ytAniOneAsia",
+      "category": "anime",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "2027年1月新番《肌肉魔法使-MASHLE- 三魔對爭神覺者最終試驗篇》預告【Ani-One Asia】",
+      "latencyMs": 193,
+      "error": null
+    },
+    {
+      "value": "ytAniOneIndonesia",
+      "category": "anime",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "Full Episode | You are Ms. Servant. - Sub Indo 【 Ani-One Indonesia 】",
+      "latencyMs": 214,
+      "error": null
+    },
+    {
+      "value": "ytGundamInfo",
+      "category": "anime",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "【EN Dub】Mobile Suit Gundam SEED DESTINY - Episode46",
+      "latencyMs": 29,
+      "error": null
+    },
+    {
+      "value": "ytMuseAsia",
+      "category": "anime",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "A Certain Scientific Railgun S - Episode 16 (S2E16) [English Sub]",
+      "latencyMs": 182,
+      "error": null
+    },
+    {
+      "value": "ytMuseIndonesia",
+      "category": "anime",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "Mushoku Tensei: Jobless Reincarnation Season 3 - Episode 13 [Bahasa Indonesia]",
+      "latencyMs": 236,
+      "error": null
+    },
+    {
+      "value": "ytKoreanClassicFilm",
+      "category": "film",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "여고졸업반 (1975) / Graduating School Girls (Yeogojol-eobban)",
+      "latencyMs": 216,
+      "error": null
+    },
+    {
+      "value": "ytMaverickMovies",
+      "category": "film",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "Hoodie Girls Gang | Full Movie | A $10,000 Bail Rescue Turns Into a Dangerous He",
+      "latencyMs": 188,
+      "error": null
+    },
+    {
+      "value": "ytToeiTokusatsu",
+      "category": "tokusatsu",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "KAMEN RIDER MY-TH | #16",
+      "latencyMs": 190,
+      "error": null
+    },
+    {
+      "value": "ytTokuShoutsu",
+      "category": "tokusatsu",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "🏎️ Speed Racer 24/7 Livestream: Join the Adventure with Mach 5! 🌐",
+      "latencyMs": 201,
+      "error": null
+    },
+    {
+      "value": "ytUltramanOfficial",
+      "category": "tokusatsu",
+      "sourceType": "youtube_rss",
+      "sourceHost": "www.youtube.com",
+      "status": "OFFICIAL_RSS_ACTIVE",
+      "decodeVerified": false,
+      "entriesCount": 15,
+      "sampleTitle": "グリッドマンシリーズ完全新作アニメーション「NEXT GRIDMAN PROJECT」制作決定PV",
+      "latencyMs": 29,
       "error": null
     }
   ]

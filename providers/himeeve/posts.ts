@@ -39,11 +39,11 @@ export const getPosts = async ({
   const { axios, cheerio } = providerContext;
   const baseUrl = await getBaseUrl(providerValue || "himeeve");
 
-  console.log("nimeWaveGetPosts baseUrl:", providerValue, baseUrl);
+  console.log("himeEveGetPosts baseUrl:", providerValue, baseUrl);
   const url = filter
     ? `${baseUrl}/${filter}/page/${page}/`
     : `${baseUrl}/page/${page}/`;
-  console.log("nimeWaveGetPosts url:", url);
+  console.log("himeEveGetPosts url:", url);
   return posts(baseUrl, url, signal, headers, axios, cheerio);
 };
 
@@ -63,9 +63,9 @@ export const getSearchPosts = async ({
   const { axios, cheerio } = providerContext;
   const baseUrl = await getBaseUrl(providerValue || "himeeve");
 
-  console.log("nimeWaveGetPosts baseUrl:", providerValue, baseUrl);
+  console.log("himeEveGetPosts baseUrl:", providerValue, baseUrl);
   const url = `${baseUrl}/search.php?q=${searchQuery}&page=${page}`;
-  console.log("nimeWaveGetPosts url:", url);
+  console.log("himeEveGetPosts url:", url);
 
   try {
     const response = await axios.get(url, {
@@ -153,7 +153,7 @@ async function posts(
         if (post.image.startsWith("//")) {
           post.image = "https:" + post.image;
         }
-        console.log("nimeWaveGetPosts post:", post);
+        console.log("himeEveGetPosts post:", post);
         posts.push(post);
       });
 

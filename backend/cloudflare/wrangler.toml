@@ -1,0 +1,17 @@
+name = "himeeve-provider-backend"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+
+# Create a KV namespace in Cloudflare Dashboard (Storage & Databases -> KV)
+# or via CLI: npx wrangler kv namespace create PROVIDERS_KV
+# Then replace the placeholder id below with your actual KV namespace ID.
+[[kv_namespaces]]
+binding = "PROVIDERS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Set your secret admin token (used by /admin web dashboard and your AI agent):
+#   npx wrangler secret put ADMIN_TOKEN
+# Or add it in Cloudflare Dashboard -> Settings -> Variables and Secrets -> Secret: ADMIN_TOKEN
+[vars]
+APP_NAME = "himeeve-provider-backend"
+REQUEST_TIMEOUT_MS = "10000"

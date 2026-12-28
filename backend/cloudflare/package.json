@@ -1,0 +1,11 @@
+{
+  "name": "himeeve-provider-backend-cloudflare",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.cjs",
+    "test": "node ../../tests/cloudflare-worker.test.js",
+    "deploy": "wrangler deploy"
+  }
+}

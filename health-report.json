@@ -1,40 +1,42 @@
 {
   "version": "3.3.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-29T17:02:57.932Z",
+  "checkedAt": "2026-12-29T19:00:39.917Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
-    "activePlayable": 24,
-    "decodeVerified": 24,
+    "activePlayable": 27,
+    "decodeVerified": 27,
     "failed": 0,
     "distinctVideoHosts": [
       "raw.githubusercontent.com",
-      "www.loc.gov",
       "commons.wikimedia.org",
       "video.blender.org",
+      "www.loc.gov",
+      "www.animegg.org",
       "www.sankavollerei.web.id",
       "boot.pluto.tv",
       "api.dailymotion.com",
-      "sepiasearch.org",
-      "www.animegg.org"
+      "donghive.vip",
+      "sepiasearch.org"
     ],
     "distinctSourceTypes": [
       "curated_catalog",
-      "loc_screening_room",
       "wikimedia_commons",
       "peertube_channel",
       "iptv_org",
-      "anoboy",
+      "loc_screening_room",
+      "aniraku",
       "nimegami_winbu",
       "samehadaku",
+      "anoboy",
       "pluto_vod",
       "dailymotion",
+      "donghub_kompi",
       "peertube_federated",
-      "donghua",
-      "aniraku"
+      "donghua"
     ],
     "byCategory": {
-      "anime": 11,
+      "anime": 14,
       "film": 10,
       "tokusatsu": 3
     }
@@ -63,11 +65,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "636x360",
-      "durationSec": 1426,
+      "resolution": "640x360",
+      "durationSec": 1440,
       "totalCount": 15,
-      "sampleTitle": "Battle Spirits [Re]: Zekkai no Kuu Episode 12",
-      "latencyMs": 266,
+      "sampleTitle": "Spirit Circle Episode 7",
+      "latencyMs": 541,
       "error": null
     },
     {
@@ -82,7 +84,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 1052,
+      "latencyMs": 830,
       "error": null
     },
     {
@@ -97,7 +99,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 1040,
+      "latencyMs": 943,
       "error": null
     },
     {
@@ -116,6 +118,21 @@
       "error": null
     },
     {
+      "value": "dailymotionAnime",
+      "category": "anime",
+      "sourceType": "dailymotion",
+      "sourceHost": "api.dailymotion.com",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "512x288",
+      "durationSec": 803,
+      "totalCount": 1000,
+      "sampleTitle": "anime wars episode 02 sub indo #Bangkit",
+      "latencyMs": 533,
+      "error": null
+    },
+    {
       "value": "donghua",
       "category": "anime",
       "sourceType": "donghua",
@@ -127,7 +144,22 @@
       "durationSec": 1154,
       "totalCount": 20,
       "sampleTitle": "Yi Nian Yong Heng Season 4 Episode 26 Subtitle Indonesia",
-      "latencyMs": 303,
+      "latencyMs": 639,
+      "error": null
+    },
+    {
+      "value": "donghubKompi",
+      "category": "anime",
+      "sourceType": "donghub_kompi",
+      "sourceHost": "donghive.vip",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "512x216",
+      "durationSec": 1110,
+      "totalCount": 6,
+      "sampleTitle": "renegade-immortal-episode-173-subtitle-indonesia",
+      "latencyMs": 400,
       "error": null
     },
     {
@@ -138,11 +170,11 @@
       "status": "ACTIVE_PLAYBACK_VERIFIED",
       "decodeVerified": true,
       "codec": "h264",
-      "resolution": "0x0",
+      "resolution": "1280x720",
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 6446,
+      "latencyMs": 7039,
       "error": null
     },
     {
@@ -157,7 +189,7 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 58,
+      "latencyMs": 74,
       "error": null
     },
     {
@@ -172,7 +204,22 @@
       "durationSec": 5740,
       "totalCount": 25,
       "sampleTitle": "keroro-gunsou-movie-3-tenkuu-daikessen-de-arimasu-sub-indo",
-      "latencyMs": 265,
+      "latencyMs": 660,
+      "error": null
+    },
+    {
+      "value": "peertubeAnime",
+      "category": "anime",
+      "sourceType": "peertube_federated",
+      "sourceHost": "sepiasearch.org",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 975,
+      "totalCount": 2559,
+      "sampleTitle": "【Touhou anime VF】Le kaléidoscope onirique : les souvenirs d'une illusion - épisode 1",
+      "latencyMs": 398,
       "error": null
     },
     {
@@ -187,7 +234,7 @@
       "durationSec": 5700,
       "totalCount": 10,
       "sampleTitle": "Naruto Shippuden: The Movie (English Dubbed)",
-      "latencyMs": 680,
+      "latencyMs": 280,
       "error": null
     },
     {
@@ -202,7 +249,7 @@
       "durationSec": 1416,
       "totalCount": 30,
       "sampleTitle": "One Piece",
-      "latencyMs": 569,
+      "latencyMs": 604,
       "error": null
     },
     {
@@ -232,7 +279,7 @@
       "durationSec": 4982,
       "totalCount": 1000,
       "sampleTitle": "HUTAN KERAMAT FULL FILM - FILM HORROR INDONESIA FULL MOVIE",
-      "latencyMs": 768,
+      "latencyMs": 960,
       "error": null
     },
     {
@@ -247,7 +294,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 7441,
+      "latencyMs": 7672,
       "error": null
     },
     {
@@ -262,7 +309,7 @@
       "durationSec": 0,
       "totalCount": 631,
       "sampleTitle": "00s Replay",
-      "latencyMs": 4934,
+      "latencyMs": 5131,
       "error": null
     },
     {
@@ -277,7 +324,7 @@
       "durationSec": 471,
       "totalCount": 1295,
       "sampleTitle": "Cicada",
-      "latencyMs": 111,
+      "latencyMs": 1946,
       "error": null
     },
     {
@@ -292,7 +339,7 @@
       "durationSec": 7320,
       "totalCount": 2360,
       "sampleTitle": "The Secret Life of Pets 2 [2019]Movie FULL#Free'HD1080p",
-      "latencyMs": 247,
+      "latencyMs": 683,
       "error": null
     },
     {
@@ -307,7 +354,7 @@
       "durationSec": 9766,
       "totalCount": 10,
       "sampleTitle": "Troy",
-      "latencyMs": 327,
+      "latencyMs": 192,
       "error": null
     },
     {
@@ -322,7 +369,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 268,
+      "latencyMs": 145,
       "error": null
     },
     {
@@ -337,7 +384,7 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 261,
+      "latencyMs": 184,
       "error": null
     },
     {
@@ -352,7 +399,7 @@
       "durationSec": 5740,
       "totalCount": 25,
       "sampleTitle": "keroro-gunsou-movie-3-tenkuu-daikessen-de-arimasu-sub-indo",
-      "latencyMs": 362,
+      "latencyMs": 261,
       "error": null
     },
     {
@@ -367,7 +414,7 @@
       "durationSec": 896,
       "totalCount": 1000,
       "sampleTitle": "Kamen Rider  Kamen Rider   Power Rangers",
-      "latencyMs": 918,
+      "latencyMs": 861,
       "error": null
     },
     {
@@ -382,7 +429,7 @@
       "durationSec": 1370,
       "totalCount": 227,
       "sampleTitle": "Kamen Rider Drive [Tập 48-48 - VIETSUB] - Tokuvn.Com",
-      "latencyMs": 920,
+      "latencyMs": 787,
       "error": null
     },
     {
@@ -397,7 +444,7 @@
       "durationSec": 1515,
       "totalCount": 10,
       "sampleTitle": "Ultraman Omega",
-      "latencyMs": 130,
+      "latencyMs": 217,
       "error": null
     }
   ]

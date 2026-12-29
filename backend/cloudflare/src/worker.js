@@ -598,6 +598,132 @@ async function fetchProviderItems(provider, limit = 12, env, query = "") {
     return resolved.filter(Boolean);
   }
 
+  if (provider.sourceType === "dailymotion") {
+    const searchQ = q || provider.query || (provider.type === "tokusatsu" ? "kamen rider episode" : provider.type === "anime" ? "anime sub indo" : "film indonesia full movie");
+    const minMin = provider.type === "film" ? 40 : 12;
+    const apiUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(searchQ)}&longer_than=${minMin}&flags=no_live&fields=id,title,duration,thumbnail_720_url&limit=${Math.min(limit, 8)}`;
+    const res = await fetch(apiUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok) throw new Error(`DM HTTP ${res.status}`);
+    const list = (await res.json())?.list || [];
+    const resolved = await Promise.all(
+      list.slice(0, Math.min(limit, 5)).map(async (v) => {
+        try {
+          const mr = await fetch(`https://www.dailymotion.com/player/metadata/video/${v.id}`, {
+            headers: { "User-Agent": UA },
+            signal: AbortSignal.timeout(6000),
+          });
+          if (!mr.ok) return null;
+          const mj = await mr.json();
+          if (mj.protected_delivery || mj.error) return null;
+          const m3u = mj?.qualities?.auto?.[0]?.url;
+          if (!isAllowedUrl(m3u, env)) return null;
+          return {
+            id: `dm:${v.id}`,
+            title: String(v.title || mj.title || "Video").trim(),
+            category: provider.type,
+            duration: v.duration ? `${Math.round(v.duration / 60)} min` : "",
+            image: v.thumbnail_720_url || mj?.posters?.["720"] || "",
+            cover: v.thumbnail_720_url || mj?.posters?.["720"] || "",
+            description: String(mj.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+            streamUrl: m3u,
+            streamType: "m3u8",
+            quality: "HD HLS",
+            provider: provider.value,
+            providerName: provider.display_name,
+          };
+        } catch {
+          return null;
+        }
+      })
+    );
+    return resolved.filter(Boolean);
+  }
+
+  if (provider.sourceType === "peertube_federated") {
+    const searchQ = q || provider.query || (provider.type === "tokusatsu" ? "kamen rider" : "full movie");
+    const durMin = provider.type === "film" ? 1800 : 600;
+    const res = await fetch(
+      `https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(searchQ)}&durationMin=${durMin}&count=${Math.min(limit, 8)}`,
+      { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) }
+    );
+    if (!res.ok) throw new Error(`Sepia HTTP ${res.status}`);
+    const data = (await res.json())?.data || [];
+    const resolved = await Promise.all(
+      data.slice(0, Math.min(limit, 5)).map(async (v) => {
+        try {
+          const host = v?.account?.host || new URL(v.url).host;
+          if (!host || !v?.uuid) return null;
+          const vr = await fetch(`https://${host}/api/v1/videos/${v.uuid}`, {
+            headers: { "User-Agent": UA },
+            signal: AbortSignal.timeout(6000),
+          });
+          if (!vr.ok) return null;
+          const vj = await vr.json();
+          const hls = vj?.streamingPlaylists?.[0]?.playlistUrl;
+          const mp4 = vj?.files?.[0]?.fileUrl || vj?.streamingPlaylists?.[0]?.files?.[0]?.fileUrl;
+          const streamUrl = isAllowedUrl(hls, env) ? hls : isAllowedUrl(mp4, env) ? mp4 : "";
+          if (!streamUrl) return null;
+          const tp = vj.thumbnailPath || vj.previewPath || "";
+          const img = tp ? `https://${host}${tp}` : "";
+          return {
+            id: `pt:${v.uuid}`,
+            title: String(vj.name || v.name || "PeerTube Video").trim(),
+            category: provider.type,
+            duration: v.duration ? `${Math.round(v.duration / 60)} min` : "",
+            image: img,
+            cover: img,
+            description: String(vj.description || v.description || "").trim(),
+            streamUrl,
+            streamType: streamUrl.includes(".m3u8") ? "m3u8" : "mp4",
+            quality: streamUrl.includes(".m3u8") ? "HD HLS" : "HD MP4",
+            provider: provider.value,
+            providerName: provider.display_name,
+          };
+        } catch {
+          return null;
+        }
+      })
+    );
+    return resolved.filter(Boolean);
+  }
+
+  if (provider.sourceType === "pluto_vod") {
+    const bootUrl = `https://boot.pluto.tv/v4/start?appName=web&appVersion=8.0.0&deviceVersion=124.0&deviceModel=web&deviceMake=chrome&deviceType=web&clientID=${crypto.randomUUID()}&clientModelNumber=1.0.0`;
+    const br = await fetch(bootUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!br.ok) throw new Error(`Pluto boot ${br.status}`);
+    const bj = await br.json();
+    const tok = bj?.sessionToken;
+    const vodEp = bj?.servers?.vod;
+    const stitcher = bj?.servers?.stitcher;
+    if (!tok || !vodEp || !stitcher) return [];
+    const catId = provider.channel || (provider.type === "anime" ? "60d6289d1cd46e0007152945" : provider.type === "tokusatsu" ? "5e7a5f672075160007d89633" : "5963dbe4491f7ff12f5a718c");
+    const cr = await fetch(`${vodEp}/v4/vod/categories/${catId}/items?offset=${Math.min(limit, 10)}&page=1`, {
+      headers: { "User-Agent": UA, Authorization: `Bearer ${tok}` },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!cr.ok) return [];
+    const items = (await cr.json())?.items || [];
+    return items
+      .filter((it) => it?.stitched?.path && matchesCatalogQuery({ title: it.name, description: it.summary }, q))
+      .slice(0, limit)
+      .map((it) => {
+        const poster = (it.covers || []).find((c) => c.aspectRatio === "347:500" || String(c.url).includes("poster"))?.url || it.covers?.[0]?.url || "";
+        return {
+          id: `pluto:${it._id}`,
+          title: String(it.name || "Pluto VOD").trim(),
+          category: provider.type,
+          description: String(it.summary || it.description || "").trim(),
+          image: poster,
+          cover: poster,
+          streamUrl: `${stitcher}/v2${it.stitched.path}?jwt=${tok}&masterJWTPassthrough=true`,
+          streamType: "m3u8",
+          quality: "HD HLS",
+          provider: provider.value,
+          providerName: provider.display_name,
+        };
+      });
+  }
+
   return [];
 }
 

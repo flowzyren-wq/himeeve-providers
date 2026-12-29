@@ -143,7 +143,7 @@ async function resolveSample(entry) {
   if (entry.sourceType === "samehadaku") {
     const listRes = await fetchJson("https://www.sankavollerei.web.id/anime/samehadaku/popular?page=1");
     const items = listRes.json?.data?.animeList || [];
-    for (const it of items.slice(0, 6)) {
+    for (const it of items.slice(0, 8)) {
       const det = await fetchJson(`https://www.sankavollerei.web.id/anime/samehadaku/anime/${it.animeId}`);
       const epId = det.json?.data?.episodeList?.[0]?.episodeId;
       if (!epId) continue;
@@ -151,20 +151,32 @@ async function resolveSample(entry) {
       const srvs = ep.json?.data?.server?.qualities || [];
       for (const q of srvs) {
         for (const s of q.serverList || []) {
-          if (/wibufile|pixeldrain/i.test(s.title || "") && s.serverId) {
+          if (/wibufile|pixeldrain|blogspot/i.test(s.title || "") && s.serverId) {
             const sr = await fetchJson(`https://www.sankavollerei.web.id/anime/samehadaku/server/${s.serverId}`);
-            const u = sr.json?.data?.url;
-            if (u && /\.(mp4|m3u8)/i.test(u)) return { metaOk: true, totalCount: items.length, ms: listRes.ms, sampleTitle: it.title, videoUrl: u };
+            let u = sr.json?.data?.url;
+            if (u && u.includes("blogger.com/video.g")) {
+              const bh = await fetchText(u, "https://www.blogger.com/");
+              const decoded = bh.text.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\\u0026/g, "&").replace(/\\u003d/g, "=").replace(/\\\//g, "/");
+              u = (decoded.match(/https:\/\/[^"'\s\\]*googlevideo\.com\/videoplayback[^"'\s\\]*/) || [])[0];
+            }
+            if (u && u.startsWith("https://")) {
+              const probe = await verifyVideoDecode(u);
+              if (probe.ok) return { metaOk: true, totalCount: items.length, ms: listRes.ms, sampleTitle: it.title, videoUrl: u, preVerified: probe };
+            }
           }
         }
       }
       for (const f of ep.json?.data?.downloadUrl?.formats || []) {
         for (const q of f.qualities || []) {
           for (const u of q.urls || []) {
-            if (/pixeldrain/i.test(u.title || "") || /pixeldrain\.com/i.test(u.url || "")) {
+            if (/pixeldrain|nakama/i.test(u.title || "") || /pixeldrain\.com/i.test(u.url || "")) {
               const r = await fetchText(u.url);
               const m = r.finalUrl.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9]+)/i);
-              if (m) return { metaOk: true, totalCount: items.length, ms: listRes.ms, sampleTitle: it.title, videoUrl: `https://pixeldrain.com/api/file/${m[1]}` };
+              if (m) {
+                const cand = `https://pixeldrain.com/api/file/${m[1]}`;
+                const probe = await verifyVideoDecode(cand);
+                if (probe.ok) return { metaOk: true, totalCount: items.length, ms: listRes.ms, sampleTitle: it.title, videoUrl: cand, preVerified: probe };
+              }
             }
           }
         }
@@ -174,22 +186,49 @@ async function resolveSample(entry) {
   }
 
   if (entry.sourceType === "aniraku") {
-    const gg = await fetchText("https://www.animegg.org/search/?q=shingeki", "https://www.animegg.org/");
-    const ser = (gg.text.match(/href="(\/series\/[^"]+)"/i) || [])[1];
-    if (ser) {
-      const sh = await fetchText(`https://www.animegg.org${ser}`, "https://www.animegg.org/");
-      const epPath = (sh.text.match(/href="(\/[a-z0-9-]+-episode-\d+[^"#]*)"/i) || [])[1];
-      if (epPath) {
-        const eh = await fetchText(`https://www.animegg.org${epPath}`, `https://www.animegg.org${ser}`);
-        const emb = (eh.text.match(/\/embed\/(\d+)/) || [])[1];
-        if (emb) {
-          const bh = await fetchText(`https://www.animegg.org/embed/${emb}`, `https://www.animegg.org${epPath}`);
-          const play = (bh.text.match(/\/play\/\d+\/video\.mp4[^"'\s<>]*/) || [])[0];
-          if (play) return { metaOk: true, totalCount: 1, ms: 500, sampleTitle: "AnimeGG Sample", videoUrl: `https://www.animegg.org${play}`, referer: "https://www.animegg.org/" };
+    try {
+      const gg = await fetchText("https://www.animegg.org/search/?q=shingeki", "https://www.animegg.org/");
+      const ser = (gg.text.match(/href="(\/series\/[^"]+)"/i) || [])[1];
+      if (ser) {
+        const sh = await fetchText(`https://www.animegg.org${ser}`, "https://www.animegg.org/");
+        const epPath = (sh.text.match(/href="(\/[a-z0-9-]+-episode-\d+[^"#]*)"/i) || [])[1];
+        if (epPath) {
+          const eh = await fetchText(`https://www.animegg.org${epPath}`, `https://www.animegg.org${ser}`);
+          const emb = (eh.text.match(/\/embed\/(\d+)/) || [])[1];
+          if (emb) {
+            const bh = await fetchText(`https://www.animegg.org/embed/${emb}`, `https://www.animegg.org${epPath}`);
+            const play = (bh.text.match(/\/play\/\d+\/video\.mp4[^"'\s<>]*/) || [])[0];
+            if (play) {
+              const probe = await verifyVideoDecode(`https://www.animegg.org${play}`, "https://www.animegg.org/");
+              if (probe.ok) return { metaOk: true, totalCount: 1, ms: 500, sampleTitle: "AnimeGG Sample", videoUrl: `https://www.animegg.org${play}`, referer: "https://www.animegg.org/", preVerified: probe };
+            }
+          }
+        }
+      }
+    } catch {}
+    // Fallback: Otakudesu Sub Indo -> Desustream redirect -> Pixeldrain MP4
+    const ongoing = await fetchJson("https://www.sankavollerei.web.id/anime/ongoing-anime?page=1");
+    const items = ongoing.json?.data?.animeList || [];
+    for (const a of items.slice(0, 8)) {
+      const det = await fetchJson(`https://www.sankavollerei.web.id/anime/anime/${a.animeId}`);
+      const epId = det.json?.data?.episodeList?.[0]?.episodeId;
+      if (!epId) continue;
+      const ep = await fetchJson(`https://www.sankavollerei.web.id/anime/episode/${epId}`);
+      for (const q of ep.json?.data?.downloadUrl?.qualities || []) {
+        for (const u of q.urls || []) {
+          if (/pdrain|pixeldrain/i.test(u.title || "") || /pixeldrain/i.test(u.url || "")) {
+            const r = await fetchText(u.url);
+            const m = r.finalUrl.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9]+)/i);
+            if (m) {
+              const cand = `https://pixeldrain.com/api/file/${m[1]}`;
+              const probe = await verifyVideoDecode(cand);
+              if (probe.ok) return { metaOk: true, totalCount: items.length, ms: ongoing.ms, sampleTitle: a.title, videoUrl: cand, preVerified: probe };
+            }
+          }
         }
       }
     }
-    return { metaOk: false, totalCount: 0, ms: 500, error: "Aniraku/AnimeGG sample failed" };
+    return { metaOk: false, totalCount: items.length, ms: 500, error: "Aniraku Otakudesu/AnimeGG sample failed" };
   }
 
   if (entry.sourceType === "anoboy" || entry.sourceType === "anoboy_api") {

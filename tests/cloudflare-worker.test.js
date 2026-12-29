@@ -302,6 +302,33 @@ function startFixtureServer() {
       assert.strictEqual(delRes.status, 200);
     });
 
+    await check("GET /api/catalog filters search query before limit slice and requires streamUrl", async () => {
+      const ingestRes = await worker.fetch(
+        new Request("https://api.test/api/providers/ingest", {
+          method: "POST",
+          headers: tokenHeaders,
+          body: JSON.stringify({
+            value: "search_order_test",
+            display_name: "Search Order Test",
+            type: "tokusatsu",
+            priority: 1,
+            items: [
+              { title: "First Item Alpha", streamUrl: "https://cdn.example.com/1.m3u8" },
+              { title: "Second Target Garo", streamUrl: "https://cdn.example.com/2.m3u8" },
+            ],
+          }),
+        }),
+        env
+      );
+      assert.strictEqual(ingestRes.status, 201);
+      const res = await worker.fetch(new Request("https://api.test/api/catalog?category=tokusatsu&q=garo&limit=1"), env);
+      assert.strictEqual(res.status, 200);
+      const data = await res.json();
+      assert.ok(data.items.some((x) => x.title === "Second Target Garo"), "Expected Garo item beyond limit=1 slice");
+      assert.ok(data.items.every((x) => x.streamUrl && x.streamUrl.startsWith("https://")), "Every catalog item must have HTTPS streamUrl");
+      await worker.fetch(new Request("https://api.test/api/providers/search_order_test", { method: "DELETE", headers: tokenHeaders }), env);
+    });
+
     console.log(`\nALL ${passed}/${passed} CLOUDFLARE WORKER TESTS PASSED`);
   } finally {
     server.close();

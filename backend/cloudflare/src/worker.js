@@ -442,12 +442,36 @@ async function parseM3uItems(text, provider, env) {
   return items;
 }
 
-async function fetchProviderItems(provider, limit = 12, env) {
+function matchesCatalogQuery(item, q) {
+  if (!q) return true;
+  const hay = `${item.title || ""} ${item.description || ""} ${(item.genres || []).join(" ")}`.toLowerCase();
+  return hay.includes(q);
+}
+
+function collectLocMp4Urls(node, out) {
+  if (!node || out.length >= 2) return;
+  if (Array.isArray(node)) {
+    for (const child of node) collectLocMp4Urls(child, out);
+    return;
+  }
+  if (typeof node === "object") {
+    const u = String(node.url || "").trim();
+    if (u.startsWith("https://") && /\.mp4(\?.*)?$/i.test(u)) {
+      out.push(u);
+    }
+    for (const val of Object.values(node)) collectLocMp4Urls(val, out);
+  }
+}
+
+async function fetchProviderItems(provider, limit = 12, env, query = "") {
   const timeoutMs = Number(env?.REQUEST_TIMEOUT_MS || 10000);
+  const q = String(query || "").trim().toLowerCase();
 
   if (provider.sourceType === "curated_catalog") {
     return (curatedCatalog.items || [])
       .filter((i) => !provider.type || provider.type === "global" || i.category === provider.type)
+      .filter((i) => isAllowedUrl(i.streamUrl, env))
+      .filter((i) => matchesCatalogQuery(i, q))
       .slice(0, limit)
       .map((i) => ({ ...i, provider: provider.value, providerName: provider.display_name }));
   }
@@ -460,6 +484,8 @@ async function fetchProviderItems(provider, limit = 12, env) {
           ? String(c.country || "").toUpperCase() === String(provider.origin).toUpperCase()
           : c.category === wantCat
       )
+      .filter((c) => isAllowedUrl(c.url, env))
+      .filter((c) => matchesCatalogQuery({ title: c.name, description: c.group || "" }, q))
       .slice(0, limit)
       .map((c) => ({
         id: `iptv:${c.id}`,
@@ -477,11 +503,15 @@ async function fetchProviderItems(provider, limit = 12, env) {
   if (provider.sourceType === "custom_json") {
     if (provider.source === "scraped_ingest" && env?.PROVIDERS_KV) {
       const saved = await env.PROVIDERS_KV.get(`${SCRAPED_PREFIX}${provider.value}`, "json");
-      return (saved?.items || []).slice(0, limit).map((x) => ({
-        ...x,
-        provider: provider.value,
-        providerName: provider.display_name,
-      }));
+      return (saved?.items || [])
+        .filter((x) => x && isAllowedUrl(x.streamUrl, env))
+        .filter((x) => matchesCatalogQuery(x, q))
+        .slice(0, limit)
+        .map((x) => ({
+          ...x,
+          provider: provider.value,
+          providerName: provider.display_name,
+        }));
     }
     if (!isAllowedUrl(provider.baseUrl, env)) throw new Error("Invalid custom_json URL");
     const res = await fetch(provider.baseUrl, {
@@ -491,7 +521,10 @@ async function fetchProviderItems(provider, limit = 12, env) {
     if (!res.ok) throw new Error(`JSON HTTP ${res.status}`);
     const text = await res.text();
     if (text.trimStart().startsWith("#EXTM3U")) {
-      return (await parseM3uItems(text, provider, env)).slice(0, limit);
+      return (await parseM3uItems(text, provider, env))
+        .filter((x) => isAllowedUrl(x.streamUrl, env))
+        .filter((x) => matchesCatalogQuery(x, q))
+        .slice(0, limit);
     }
     const json = JSON.parse(text);
     const rawItems = Array.isArray(json)
@@ -499,6 +532,7 @@ async function fetchProviderItems(provider, limit = 12, env) {
       : json.items || json.metas || json.data || json.results || [];
     const filtered = rawItems
       .filter((x) => x && (x.title || x.name) && (x.streamUrl || x.url) && isAllowedUrl(x.streamUrl || x.url, env))
+      .filter((x) => matchesCatalogQuery({ title: x.title || x.name, description: x.description || "", genres: x.genres }, q))
       .slice(0, limit);
     const out = [];
     for (const x of filtered) {
@@ -525,19 +559,43 @@ async function fetchProviderItems(provider, limit = 12, env) {
     const res = await fetch(provider.baseUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`LOC HTTP ${res.status}`);
     const json = await res.json();
-    const out = [];
-    for (const r of (json?.results || []).slice(0, limit)) {
-      out.push({
-        id: `loc:${await shortHash(r.url || r.title)}`,
-        title: r.title || "LOC Film",
-        category: provider.type,
-        image: (r.image_url || [])[0] || "",
-        streamType: "mp4",
-        provider: provider.value,
-        providerName: provider.display_name,
-      });
-    }
-    return out;
+    const candidates = (json?.results || [])
+      .filter((r) => matchesCatalogQuery({ title: r?.title, description: (r?.description || []).join(" ") }, q))
+      .slice(0, Math.min(limit, 8));
+    const resolved = await Promise.all(
+      candidates.map(async (r) => {
+        const itemUrl = String(r?.url || "").trim();
+        if (!itemUrl.startsWith("https://www.loc.gov/item/")) return null;
+        try {
+          const itemJsonUrl = itemUrl.includes("?") ? `${itemUrl}&fo=json` : `${itemUrl.replace(/\/$/, "")}/?fo=json`;
+          const ir = await fetch(itemJsonUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
+          if (!ir.ok) return null;
+          const ij = await ir.json();
+          const mp4s = [];
+          collectLocMp4Urls(ij, mp4s);
+          const streamUrl = mp4s.find((u) => isAllowedUrl(u, env));
+          if (!streamUrl) return null;
+          const rawImg = (r.image_url || [])[0] || "";
+          const usableImg = rawImg.startsWith("https://") && !/\.gif$/i.test(rawImg) ? rawImg : "";
+          return {
+            id: `loc:${await shortHash(itemUrl)}`,
+            title: r.title || "LOC Film",
+            category: provider.type,
+            image: usableImg,
+            cover: usableImg,
+            description: Array.isArray(r.description) ? String(r.description[0] || "") : "",
+            streamUrl,
+            streamType: "mp4",
+            quality: "LOC HD MP4",
+            provider: provider.value,
+            providerName: provider.display_name,
+          };
+        } catch {
+          return null;
+        }
+      })
+    );
+    return resolved.filter(Boolean);
   }
 
   return [];
@@ -688,14 +746,8 @@ export default {
         const settled = await Promise.all(
           active.map(async (p) => {
             try {
-              const list = await fetchProviderItems(p, limitPerProvider, env);
-              return query
-                ? list.filter(
-                    (it) =>
-                      String(it.title || "").toLowerCase().includes(query) ||
-                      String(it.description || "").toLowerCase().includes(query)
-                  )
-                : list;
+              const list = await fetchProviderItems(p, limitPerProvider, env, query);
+              return list.filter((it) => it && isAllowedUrl(it.streamUrl, env));
             } catch (err) {
               errors.push({ provider: p.value, error: err.message || String(err) });
               return [];

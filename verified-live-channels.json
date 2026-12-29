@@ -1,7 +1,7 @@
 {
   "version": "3.0.1",
   "checkedAt": "2026-12-28T10:34:29.452713Z",
-  "totalVerified": 40,
+  "totalVerified": 38,
   "channels": [
     {
       "id": "ABNBibleMoviesChannel.us",
@@ -13,17 +13,6 @@
       "url": "https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8",
       "codec": "h264",
       "resolution": "560x420"
-    },
-    {
-      "id": "24HourFreeMovies.us",
-      "name": "24 Hour Free Movies",
-      "country": "US",
-      "category": "film",
-      "group": "movies",
-      "logo": "",
-      "url": "https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8",
-      "codec": "h264",
-      "resolution": "1280x720"
     },
     {
       "id": "90sThrowback.us",
@@ -200,17 +189,6 @@
       "url": "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8",
       "codec": "h264",
       "resolution": "0x0"
-    },
-    {
-      "id": "ADNTVPlus.fr",
-      "name": "ADN TV+",
-      "country": "FR",
-      "category": "anime",
-      "group": "animation",
-      "logo": "",
-      "url": "https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8",
-      "codec": "h264",
-      "resolution": "1280x720"
     },
     {
       "id": "AdultSwimPrimal.us",

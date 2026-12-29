@@ -325,14 +325,43 @@ async function resolveSample(entry) {
     return { metaOk: false, totalCount: 0, ms: br.ms, error: "No Pluto VOD stream found" };
   }
 
+  if (entry.sourceType === "donghub_kompi") {
+    const page = await fetchText("https://donghive.vip/");
+    const eps = [...new Set([...page.text.matchAll(/href="(https:\/\/donghive\.vip\/[^"]*episode[^"]*)"/gi)].map((m) => m[1]))].slice(0, 6);
+    for (const epUrl of eps) {
+      const eh = await fetchText(epUrl, "https://donghive.vip/");
+      const dmId = (eh.text.match(/dailymotion\.com\/(?:embed\/video\/|player\/[^"'\s]+\?video=)([a-z0-9]+)/i) || [])[1];
+      if (dmId) {
+        const m = await fetchJson(`https://www.dailymotion.com/player/metadata/video/${dmId}`);
+        const m3u = m.json?.qualities?.auto?.[0]?.url;
+        if (m3u && !m.json?.protected_delivery) {
+          const probe = await verifyVideoDecode(m3u);
+          if (probe.ok) return { metaOk: true, totalCount: eps.length, ms: 400, sampleTitle: epUrl.split("/").filter(Boolean).pop(), videoUrl: m3u, preVerified: probe };
+        }
+      }
+      const okId = (eh.text.match(/ok\.ru\/videoembed\/(\d+)/i) || [])[1];
+      if (okId) {
+        const html = (await fetchText(`https://ok.ru/videoembed/${okId}`, "https://donghive.vip/")).text.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\\\//g, "/").replace(/\\u0026/g, "&");
+        const hls = (html.match(/"hlsManifestUrl"\s*:\s*"(https:\/\/[^"]+vkuser\.net[^"]+)"/) || [])[1];
+        if (hls) {
+          const probe = await verifyVideoDecode(hls, "https://ok.ru/");
+          if (probe.ok) return { metaOk: true, totalCount: eps.length, ms: 400, sampleTitle: epUrl.split("/").filter(Boolean).pop(), videoUrl: hls, referer: "https://ok.ru/", preVerified: probe };
+        }
+      }
+    }
+    return { metaOk: false, totalCount: eps.length, ms: 400, error: "No Donghub direct sample" };
+  }
+
   if (entry.sourceType === "dailymotion") {
     const minMin = entry.type === "film" ? 40 : 12;
-    const res = await fetchJson(`https://api.dailymotion.com/videos?search=${encodeURIComponent(entry.query || "kamen rider episode")}&longer_than=${minMin}&flags=no_live&fields=id,title&limit=5`);
+    const res = await fetchJson(`https://api.dailymotion.com/videos?search=${encodeURIComponent(entry.query || "kamen rider episode")}&longer_than=${minMin}&flags=no_live&fields=id,title&limit=8`);
     for (const v of res.json?.list || []) {
+      if (/unboxing|toy review|reaction|trailer|teaser|roblox|minecraft|gameplay|relaxing vibe/i.test(v.title || "")) continue;
       const m = await fetchJson(`https://www.dailymotion.com/player/metadata/video/${v.id}`);
       const m3u = m.json?.qualities?.auto?.[0]?.url;
       if (m3u && !m.json?.protected_delivery) {
-        return { metaOk: true, totalCount: res.json.total || 5, ms: res.ms, sampleTitle: v.title, videoUrl: m3u };
+        const probe = await verifyVideoDecode(m3u);
+        if (probe.ok) return { metaOk: true, totalCount: res.json.total || 5, ms: res.ms, sampleTitle: v.title, videoUrl: m3u, preVerified: probe };
       }
     }
     return { metaOk: false, totalCount: 0, ms: res.ms, error: "No Dailymotion m3u8 sample" };

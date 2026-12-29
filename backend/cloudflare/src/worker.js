@@ -605,8 +605,9 @@ async function fetchProviderItems(provider, limit = 12, env, query = "") {
     const res = await fetch(apiUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`DM HTTP ${res.status}`);
     const list = (await res.json())?.list || [];
+    const filtered = list.filter((v) => !/unboxing|toy review|reaction|trailer|teaser|roblox|minecraft|gameplay|relaxing vibe/i.test(String(v?.title || "")));
     const resolved = await Promise.all(
-      list.slice(0, Math.min(limit, 5)).map(async (v) => {
+      filtered.slice(0, Math.min(limit, 5)).map(async (v) => {
         try {
           const mr = await fetch(`https://www.dailymotion.com/player/metadata/video/${v.id}`, {
             headers: { "User-Agent": UA },
@@ -626,6 +627,114 @@ async function fetchProviderItems(provider, limit = 12, env, query = "") {
             cover: v.thumbnail_720_url || mj?.posters?.["720"] || "",
             description: String(mj.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
             streamUrl: m3u,
+            streamType: "m3u8",
+            quality: "HD HLS",
+            provider: provider.value,
+            providerName: provider.display_name,
+          };
+        } catch {
+          return null;
+        }
+      })
+    );
+    return resolved.filter(Boolean);
+  }
+
+  if (provider.sourceType === "aniraku") {
+    const slugHints = [];
+    const ql = q.toLowerCase();
+    if (ql.includes("kimi no") || ql.includes("your name")) slugHints.push("/series/kimi-no-na-wa");
+    if (ql.includes("daikirai") || ql.includes("girl i hate")) {
+      slugHints.push("/series/class-no-daikirai-na-joshi-to-kekkon-suru-koto-ni-natta");
+    }
+    if (ql) {
+      const auto = ql.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (auto.length >= 4) slugHints.push(`/series/${auto}`);
+    }
+    const targetListUrl = q
+      ? `https://www.animegg.org/search/?q=${encodeURIComponent(ql.replace(/kimi no nawa/g, "kimi no na wa"))}`
+      : "https://www.animegg.org/popular-series";
+    let seriesPaths = [...new Set(slugHints)];
+    try {
+      const sr = await fetch(targetListUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(7000) });
+      if (sr.ok) {
+        const html = await sr.text();
+        for (const m of html.matchAll(/href="(\/series\/[^"]+)"/gi)) {
+          if (!seriesPaths.includes(m[1])) seriesPaths.push(m[1]);
+        }
+      }
+    } catch {}
+    const resolved = await Promise.all(
+      seriesPaths.slice(0, Math.min(limit, 5)).map(async (path) => {
+        try {
+          const sh = await fetch(`https://www.animegg.org${path}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6500) });
+          if (!sh.ok) return null;
+          const html = await sh.text();
+          const epPath = (html.match(/href="(\/[a-z0-9-]+-episode-\d+[^"#]*)"/i) || [])[1];
+          if (!epPath) return null;
+          const eh = await fetch(`https://www.animegg.org${epPath}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6500) });
+          if (!eh.ok) return null;
+          const emb = ((await eh.text()).match(/\/embed\/(\d+)/) || [])[1];
+          if (!emb) return null;
+          const bh = await fetch(`https://www.animegg.org/embed/${emb}`, {
+            headers: { "User-Agent": UA, Referer: `https://www.animegg.org${epPath}` },
+            signal: AbortSignal.timeout(6500),
+          });
+          if (!bh.ok) return null;
+          const play = ((await bh.text()).match(/\/play\/\d+\/video\.mp4[^"'\s<>]*/) || [])[0];
+          if (!play) return null;
+          const titleRaw = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || html.match(/<title>\s*(?:Watch\s+)?([^<]+?)(?:\s+Episodes)?\s*<\/title>/i)?.[1] || path.replace("/series/", "")).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+          const imgRaw = html.match(/property="og:image"\s+content="([^"]+)"/i)?.[1] || html.match(/<img[^>]+src="([^"]+(?:jpg|jpeg|png|webp)[^"]*)"/i)?.[1] || "";
+          const img = imgRaw.startsWith("/") ? `https://www.animegg.org${imgRaw}` : imgRaw;
+          return {
+            id: `aniraku:${await shortHash(path)}`,
+            title: titleRaw,
+            category: "anime",
+            image: img,
+            cover: img,
+            description: "Aniraku Multi-Engine HD MP4.",
+            streamUrl: `https://www.animegg.org${play}`,
+            streamType: "mp4",
+            quality: "HD MP4",
+            provider: provider.value,
+            providerName: provider.display_name,
+          };
+        } catch {
+          return null;
+        }
+      })
+    );
+    return resolved.filter(Boolean);
+  }
+
+  if (provider.sourceType === "donghub_kompi") {
+    const targetUrl = q ? `https://donghive.vip/?s=${encodeURIComponent(q)}` : "https://donghive.vip/";
+    const res = await fetch(targetUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const eps = [...new Set([...html.matchAll(/href="(https:\/\/donghive\.vip\/[^"?#]+episode[^"?#]*\/)"/gi)].map((m) => m[1]))].slice(0, Math.min(limit, 5));
+    const resolved = await Promise.all(
+      eps.map(async (epUrl) => {
+        try {
+          const eh = await (await fetch(epUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6500) })).text();
+          let streamUrl = "";
+          const dmId = (eh.match(/dailymotion\.com\/(?:embed\/video\/|player\/[^"'\s]+\?video=)([a-z0-9]+)/i) || [])[1];
+          if (dmId) {
+            const mj = await (await fetch(`https://www.dailymotion.com/player/metadata/video/${dmId}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5500) })).json();
+            const m3u = mj?.qualities?.auto?.[0]?.url;
+            if (isAllowedUrl(m3u, env)) streamUrl = m3u;
+          }
+          if (!streamUrl) return null;
+          const img = eh.match(/property="og:image"\s+content="([^"]+)"/i)?.[1] || "";
+          const t = (eh.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || epUrl.split("/").filter(Boolean).pop() || "Donghub").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+          return {
+            id: `dh:${await shortHash(epUrl)}`,
+            title: t,
+            category: "anime",
+            image: img,
+            cover: img,
+            description: "Donghub Sub Indo HLS.",
+            streamUrl,
             streamType: "m3u8",
             quality: "HD HLS",
             provider: provider.value,

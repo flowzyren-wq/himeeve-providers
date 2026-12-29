@@ -31,11 +31,12 @@ function execFileAsync(bin, args, timeout) {
   });
 }
 
-async function verifyVideoDecode(url) {
+async function verifyVideoDecode(url, referer = "") {
   if (/archive\.org/i.test(url)) return { ok: false, error: "FORBIDDEN: archive.org URL detected" };
+  const extraHdr = referer ? ["-headers", `Referer: ${referer}\r\n`] : [];
   try {
     const { stdout } = await execFileAsync("ffprobe", [
-      "-v", "error", "-user_agent", UA, "-select_streams", "v:0",
+      "-v", "error", "-user_agent", UA, ...extraHdr, "-select_streams", "v:0",
       "-show_entries", "stream=codec_name,width,height", "-show_entries", "format=duration",
       "-of", "json", "-rw_timeout", "18000000", url,
     ], 28000);
@@ -44,7 +45,7 @@ async function verifyVideoDecode(url) {
     const duration = Math.round(Number((meta.format && meta.format.duration) || 0));
     if (!stream || !stream.codec_name) return { ok: false, error: "No video stream" };
     await execFileAsync("ffmpeg", [
-      "-v", "error", "-user_agent", UA, "-rw_timeout", "18000000",
+      "-v", "error", "-user_agent", UA, ...extraHdr, "-rw_timeout", "18000000",
       "-i", url, "-frames:v", "1", "-f", "null", "-",
     ], 28000);
     return { ok: true, codec: stream.codec_name, resolution: `${stream.width || 0}x${stream.height || 0}`, durationSec: duration, error: null };
@@ -74,6 +75,13 @@ async function getIptvData() {
   return iptvCache;
 }
 
+async function fetchText(url, referer = "") {
+  const headers = { "User-Agent": UA, Accept: "text/html,application/json,*/*" };
+  if (referer) headers.Referer = referer;
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
+  return { ok: res.ok, status: res.status, finalUrl: res.url, text: await res.text() };
+}
+
 async function resolveSample(entry) {
   if (entry.sourceType === "curated_catalog") {
     const cat = JSON.parse(fs.readFileSync(CURATED_PATH, "utf8"));
@@ -85,14 +93,17 @@ async function resolveSample(entry) {
   if (entry.sourceType === "loc_screening_room") {
     const res = await fetchJson(entry.baseUrl);
     const results = res.json?.results || [];
-    for (const r of results.slice(0, 4)) {
+    for (const r of results.slice(0, 6)) {
       if (!r.url || !r.url.includes("/item/")) continue;
       const itemJsonUrl = r.url.includes("?") ? `${r.url}&fo=json` : `${r.url.replace(/\/$/, "")}/?fo=json`;
       const det = await fetchJson(itemJsonUrl);
       const mp4s = findMp4InObject(det.json || {});
-      if (mp4s.length) return { metaOk: true, totalCount: res.json.pagination?.of || results.length, ms: res.ms, sampleTitle: r.title, videoUrl: mp4s[0] };
+      for (const u of mp4s) {
+        const probe = await verifyVideoDecode(u);
+        if (probe.ok) return { metaOk: true, totalCount: res.json.pagination?.of || results.length, ms: res.ms, sampleTitle: r.title, videoUrl: u, preVerified: probe };
+      }
     }
-    return { metaOk: false, totalCount: 0, ms: res.ms, error: "No MP4 found in LOC sample" };
+    return { metaOk: false, totalCount: 0, ms: res.ms, error: "No playable MP4 decoded in LOC sample" };
   }
 
   if (entry.sourceType === "wikimedia_commons") {
@@ -112,16 +123,6 @@ async function resolveSample(entry) {
     return { metaOk: true, totalCount: res.json.total || list.length, ms: res.ms, sampleTitle: cand.name, videoUrl };
   }
 
-  if (entry.sourceType === "nasa_video") {
-    const res = await fetchJson(entry.baseUrl);
-    const items = res.json?.collection?.items || [];
-    if (!items.length) return { metaOk: false, totalCount: 0, ms: res.ms, error: "Empty NASA items" };
-    const assetRes = await fetchJson(items[0].href);
-    const arr = Array.isArray(assetRes.json) ? assetRes.json : [];
-    const mp4 = (arr.find((u) => /~medium\.mp4$/i.test(u)) || arr.find((u) => /\.mp4$/i.test(u)) || "").replace(/^http:/i, "https:");
-    return { metaOk: true, totalCount: res.json.collection?.metadata?.total_hits || items.length, ms: res.ms, sampleTitle: items[0].data?.[0]?.title, videoUrl: mp4 };
-  }
-
   if (entry.sourceType === "iptv_org") {
     const t0 = Date.now();
     const { channels, streams } = await getIptvData();
@@ -130,7 +131,6 @@ async function resolveSample(entry) {
     const chMap = new Map(channels.filter((c) => wantCountry ? c.country === wantCountry : (c.categories || []).includes(wantCat)).map((c) => [c.id, c]));
     const matching = streams.filter((s) => chMap.has(s.channel) && String(s.url || "").startsWith("https://") && s.url.includes(".m3u8"));
     if (!matching.length) return { metaOk: false, totalCount: 0, ms: Date.now() - t0, error: "No matching HLS streams" };
-    // Try up to 4 streams because individual live TV broadcasts can transiently go offline
     for (const s of matching.slice(0, 6)) {
       const probe = await verifyVideoDecode(s.url);
       if (probe.ok) {
@@ -138,6 +138,167 @@ async function resolveSample(entry) {
       }
     }
     return { metaOk: true, totalCount: matching.length, ms: Date.now() - t0, error: "No sample live stream decoded" };
+  }
+
+  if (entry.sourceType === "samehadaku") {
+    const listRes = await fetchJson("https://www.sankavollerei.web.id/anime/samehadaku/popular?page=1");
+    const items = listRes.json?.data?.animeList || [];
+    for (const it of items.slice(0, 6)) {
+      const det = await fetchJson(`https://www.sankavollerei.web.id/anime/samehadaku/anime/${it.animeId}`);
+      const epId = det.json?.data?.episodeList?.[0]?.episodeId;
+      if (!epId) continue;
+      const ep = await fetchJson(`https://www.sankavollerei.web.id/anime/samehadaku/episode/${epId}`);
+      const srvs = ep.json?.data?.server?.qualities || [];
+      for (const q of srvs) {
+        for (const s of q.serverList || []) {
+          if (/wibufile|pixeldrain/i.test(s.title || "") && s.serverId) {
+            const sr = await fetchJson(`https://www.sankavollerei.web.id/anime/samehadaku/server/${s.serverId}`);
+            const u = sr.json?.data?.url;
+            if (u && /\.(mp4|m3u8)/i.test(u)) return { metaOk: true, totalCount: items.length, ms: listRes.ms, sampleTitle: it.title, videoUrl: u };
+          }
+        }
+      }
+      for (const f of ep.json?.data?.downloadUrl?.formats || []) {
+        for (const q of f.qualities || []) {
+          for (const u of q.urls || []) {
+            if (/pixeldrain/i.test(u.title || "") || /pixeldrain\.com/i.test(u.url || "")) {
+              const r = await fetchText(u.url);
+              const m = r.finalUrl.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9]+)/i);
+              if (m) return { metaOk: true, totalCount: items.length, ms: listRes.ms, sampleTitle: it.title, videoUrl: `https://pixeldrain.com/api/file/${m[1]}` };
+            }
+          }
+        }
+      }
+    }
+    return { metaOk: false, totalCount: items.length, ms: listRes.ms, error: "No decoded Samehadaku sample found" };
+  }
+
+  if (entry.sourceType === "aniraku") {
+    const gg = await fetchText("https://www.animegg.org/search/?q=shingeki", "https://www.animegg.org/");
+    const ser = (gg.text.match(/href="(\/series\/[^"]+)"/i) || [])[1];
+    if (ser) {
+      const sh = await fetchText(`https://www.animegg.org${ser}`, "https://www.animegg.org/");
+      const epPath = (sh.text.match(/href="(\/[a-z0-9-]+-episode-\d+[^"#]*)"/i) || [])[1];
+      if (epPath) {
+        const eh = await fetchText(`https://www.animegg.org${epPath}`, `https://www.animegg.org${ser}`);
+        const emb = (eh.text.match(/\/embed\/(\d+)/) || [])[1];
+        if (emb) {
+          const bh = await fetchText(`https://www.animegg.org/embed/${emb}`, `https://www.animegg.org${epPath}`);
+          const play = (bh.text.match(/\/play\/\d+\/video\.mp4[^"'\s<>]*/) || [])[0];
+          if (play) return { metaOk: true, totalCount: 1, ms: 500, sampleTitle: "AnimeGG Sample", videoUrl: `https://www.animegg.org${play}`, referer: "https://www.animegg.org/" };
+        }
+      }
+    }
+    return { metaOk: false, totalCount: 0, ms: 500, error: "Aniraku/AnimeGG sample failed" };
+  }
+
+  if (entry.sourceType === "anoboy" || entry.sourceType === "anoboy_api") {
+    const res = await fetchJson("https://www.sankavollerei.web.id/anime/anoboy/home");
+    const items = res.json?.anime_list || [];
+    for (const it of items.slice(0, 6)) {
+      const ep = await fetchJson(`https://www.sankavollerei.web.id/anime/anoboy/episode/${it.slug}`);
+      for (const s of [...(ep.json?.streams || []), ...(ep.json?.data?.streams || [])]) {
+        const u = String(s.url || "");
+        if (u.includes("blogger.com/video.g")) {
+          const bh = await fetchText(u, "https://www.blogger.com/");
+          const decoded = bh.text.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\\u0026/g, "&").replace(/\\u003d/g, "=").replace(/\\\//g, "/");
+          const gv = (decoded.match(/https:\/\/[^"'\s\\]*googlevideo\.com\/videoplayback[^"'\s\\]*/) || [])[0];
+          if (gv) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: gv };
+        }
+      }
+      for (const d of [...(ep.json?.downloads || []), ...(ep.json?.data?.downloads || [])]) {
+        const u = String(d.url || "");
+        const m = u.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9]+)/i);
+        if (m) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: `https://pixeldrain.com/api/file/${m[1]}` };
+      }
+    }
+    return { metaOk: false, totalCount: items.length, ms: res.ms, error: "No direct Anoboy stream sample" };
+  }
+
+  if (entry.sourceType === "donghua") {
+    const res = await fetchJson("https://www.sankavollerei.web.id/anime/donghua/home");
+    const items = res.json?.latest_release || [];
+    for (const it of items.slice(0, 6)) {
+      const ep = await fetchJson(`https://www.sankavollerei.web.id/anime/donghua/episode/${it.slug}`);
+      const okUrl = ep.json?.streaming?.main_url?.url || (ep.json?.streaming?.servers || []).find((s) => String(s.url || "").includes("ok.ru"))?.url;
+      if (!okUrl) continue;
+      const html = (await fetchText(okUrl, "https://anichin.moe/")).text.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\\\//g, "/").replace(/\\u0026/g, "&");
+      const hls = (html.match(/"hlsManifestUrl"\s*:\s*"(https:\/\/[^"]+vkuser\.net[^"]+)"/) || [])[1];
+      if (hls) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: hls, referer: "https://ok.ru/" };
+    }
+    return { metaOk: false, totalCount: items.length, ms: res.ms, error: "No Donghua ok.ru sample" };
+  }
+
+  if (entry.sourceType === "nimegami_winbu") {
+    const res = await fetchJson("https://www.sankavollerei.web.id/anime/nimegami/home");
+    const items = res.json?.anime_list || [];
+    for (const it of items.slice(0, 8)) {
+      const det = await fetchJson(`https://www.sankavollerei.web.id/anime/nimegami/detail/${it.slug}`);
+      const sbe = det.json?.streams_by_episode || {};
+      for (const epArr of Object.values(sbe)) {
+        for (const s of epArr) {
+          if (/berkasdrive/i.test(s.name || "") && s.url) {
+            const pg = await fetchText(s.url, "https://nimegami.id/");
+            const mp4 = (pg.text.match(/https?:\/\/direct-stor\.berkasdrive\.com[^\s"'<>\\]+\.mp4[^\s"'<>\\]*/i) || [])[0];
+            if (mp4) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.slug, videoUrl: mp4, referer: "https://nimegami.id/" };
+          }
+        }
+      }
+    }
+    return { metaOk: false, totalCount: items.length, ms: res.ms, error: "No Nimegami Berkasdrive sample" };
+  }
+
+  if (entry.sourceType === "pluto_vod") {
+    const bootUrl = `https://boot.pluto.tv/v4/start?appName=web&appVersion=8.0.0&deviceVersion=124.0&deviceModel=web&deviceMake=chrome&deviceType=web&clientID=00000000-0000-4000-8000-000000000001&clientModelNumber=1.0.0`;
+    const br = await fetchJson(bootUrl);
+    const tok = br.json?.sessionToken;
+    const vodEp = br.json?.servers?.vod;
+    const stitcher = br.json?.servers?.stitcher;
+    const cr = await fetch(
+      `${vodEp}/v4/vod/categories/${entry.channel}/items?offset=10&page=1`,
+      { headers: { "User-Agent": UA, Authorization: `Bearer ${tok}` }, signal: AbortSignal.timeout(TIMEOUT_MS) }
+    );
+    const cj = await cr.json();
+    for (const it of cj?.items || []) {
+      if (it?.stitched?.path) {
+        return { metaOk: true, totalCount: cj.items.length, ms: br.ms, sampleTitle: it.name, videoUrl: `${stitcher}/v2${it.stitched.path}?jwt=${tok}&masterJWTPassthrough=true` };
+      }
+      if (it?.type === "series") {
+        const sr = await fetch(`${vodEp}/v4/vod/series/${it._id}/seasons?offset=10&page=1`, { headers: { "User-Agent": UA, Authorization: `Bearer ${tok}` }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+        const sj = await sr.json();
+        const epPath = sj?.seasons?.[0]?.episodes?.[0]?.stitched?.path;
+        if (epPath) {
+          return { metaOk: true, totalCount: cj.items.length, ms: br.ms, sampleTitle: it.name, videoUrl: `${stitcher}/v2${epPath}?jwt=${tok}&masterJWTPassthrough=true` };
+        }
+      }
+    }
+    return { metaOk: false, totalCount: 0, ms: br.ms, error: "No Pluto VOD stream found" };
+  }
+
+  if (entry.sourceType === "dailymotion") {
+    const minMin = entry.type === "film" ? 40 : 12;
+    const res = await fetchJson(`https://api.dailymotion.com/videos?search=${encodeURIComponent(entry.query || "kamen rider episode")}&longer_than=${minMin}&flags=no_live&fields=id,title&limit=5`);
+    for (const v of res.json?.list || []) {
+      const m = await fetchJson(`https://www.dailymotion.com/player/metadata/video/${v.id}`);
+      const m3u = m.json?.qualities?.auto?.[0]?.url;
+      if (m3u && !m.json?.protected_delivery) {
+        return { metaOk: true, totalCount: res.json.total || 5, ms: res.ms, sampleTitle: v.title, videoUrl: m3u };
+      }
+    }
+    return { metaOk: false, totalCount: 0, ms: res.ms, error: "No Dailymotion m3u8 sample" };
+  }
+
+  if (entry.sourceType === "peertube_federated") {
+    const minDur = entry.type === "film" ? 1800 : 600;
+    const res = await fetchJson(`https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(entry.query || "full movie")}&durationMin=${minDur}&count=8`);
+    for (const v of res.json?.data || []) {
+      const host = v?.account?.host || (v?.url ? new URL(v.url).host : "");
+      if (!host || !v?.uuid) continue;
+      const vr = await fetchJson(`https://${host}/api/v1/videos/${v.uuid}`);
+      const u = vr.json?.streamingPlaylists?.[0]?.playlistUrl || vr.json?.files?.[0]?.fileUrl;
+      if (u) return { metaOk: true, totalCount: res.json.total || 8, ms: res.ms, sampleTitle: v.name, videoUrl: u };
+    }
+    return { metaOk: false, totalCount: 0, ms: res.ms, error: "No PeerTube origin stream" };
   }
 
   return { metaOk: false, totalCount: 0, ms: 0, error: `Unsupported sourceType: ${entry.sourceType}` };
@@ -154,7 +315,7 @@ async function testOne(entry) {
         if (attempt === 1) continue;
         return { value: entry.value, category: entry.type, sourceType: entry.sourceType, sourceHost: new URL(entry.baseUrl).hostname, status: "FAILED_OR_DEAD", decodeVerified: false, totalCount: sample.totalCount || 0, latencyMs: sample.ms || 0, error: sample.error || "No video URL" };
       }
-      const probe = sample.preVerified || await verifyVideoDecode(sample.videoUrl);
+      const probe = sample.preVerified || await verifyVideoDecode(sample.videoUrl, sample.referer || "");
       if (probe.ok) {
         return { value: entry.value, category: entry.type, sourceType: entry.sourceType, sourceHost: new URL(entry.baseUrl).hostname, status: "ACTIVE_PLAYBACK_VERIFIED", decodeVerified: true, codec: probe.codec, resolution: probe.resolution, durationSec: probe.durationSec, totalCount: sample.totalCount || 0, sampleTitle: sample.sampleTitle || "", latencyMs: sample.ms || 0, error: null };
       }

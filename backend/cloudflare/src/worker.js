@@ -521,22 +521,6 @@ async function fetchProviderItems(provider, limit = 12, env) {
     return out;
   }
 
-  if (provider.sourceType === "nasa_video") {
-    const res = await fetch(provider.baseUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
-    if (!res.ok) throw new Error(`NASA HTTP ${res.status}`);
-    const json = await res.json();
-    return (json?.collection?.items || []).slice(0, limit).map((it) => ({
-      id: `nasa:${it.data?.[0]?.nasa_id || ""}`,
-      title: it.data?.[0]?.title || "NASA Video",
-      category: "film",
-      image: it.links?.[0]?.href || "",
-      description: it.data?.[0]?.description || "",
-      streamType: "mp4",
-      provider: provider.value,
-      providerName: provider.display_name,
-    }));
-  }
-
   if (provider.sourceType === "loc_screening_room") {
     const res = await fetch(provider.baseUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`LOC HTTP ${res.status}`);

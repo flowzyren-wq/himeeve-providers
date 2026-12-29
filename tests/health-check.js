@@ -234,21 +234,32 @@ async function resolveSample(entry) {
   if (entry.sourceType === "anoboy" || entry.sourceType === "anoboy_api") {
     const res = await fetchJson("https://www.sankavollerei.web.id/anime/anoboy/home");
     const items = res.json?.anime_list || [];
-    for (const it of items.slice(0, 6)) {
+    for (const it of items.slice(0, 8)) {
       const ep = await fetchJson(`https://www.sankavollerei.web.id/anime/anoboy/episode/${it.slug}`);
+      const dls = [...(ep.json?.downloads || []), ...(ep.json?.data?.downloads || [])];
+      for (const d of dls) {
+        const inner = Array.isArray(d?.links) ? d.links : [d];
+        for (const l of inner) {
+          const u = String(l?.url || "");
+          const m = u.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9]+)/i);
+          if (m) {
+            const cand = `https://pixeldrain.com/api/file/${m[1]}`;
+            const probe = await verifyVideoDecode(cand);
+            if (probe.ok) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: cand, preVerified: probe };
+          }
+        }
+      }
       for (const s of [...(ep.json?.streams || []), ...(ep.json?.data?.streams || [])]) {
         const u = String(s.url || "");
         if (u.includes("blogger.com/video.g")) {
           const bh = await fetchText(u, "https://www.blogger.com/");
           const decoded = bh.text.replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\\u0026/g, "&").replace(/\\u003d/g, "=").replace(/\\\//g, "/");
-          const gv = (decoded.match(/https:\/\/[^"'\s\\]*googlevideo\.com\/videoplayback[^"'\s\\]*/) || [])[0];
-          if (gv) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: gv };
+          const gvs = decoded.match(/https:\/\/[^"'\s\\]*googlevideo\.com\/videoplayback[^"'\s\\]*/g) || [];
+          for (const gv of gvs) {
+            const probe = await verifyVideoDecode(gv);
+            if (probe.ok) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: gv, preVerified: probe };
+          }
         }
-      }
-      for (const d of [...(ep.json?.downloads || []), ...(ep.json?.data?.downloads || [])]) {
-        const u = String(d.url || "");
-        const m = u.match(/pixeldrain\.com\/(?:u|api\/file)\/([a-zA-Z0-9]+)/i);
-        if (m) return { metaOk: true, totalCount: items.length, ms: res.ms, sampleTitle: it.title, videoUrl: `https://pixeldrain.com/api/file/${m[1]}` };
       }
     }
     return { metaOk: false, totalCount: items.length, ms: res.ms, error: "No direct Anoboy stream sample" };

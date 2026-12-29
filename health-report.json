@@ -1,32 +1,75 @@
 {
   "version": "3.3.0",
   "archiveOrgExcluded": true,
-  "checkedAt": "2026-12-29T10:39:53.022Z",
+  "checkedAt": "2026-12-29T17:02:57.932Z",
   "verificationMethod": "ffprobe metadata + ffmpeg 1-frame decode",
   "totals": {
-    "activePlayable": 11,
-    "decodeVerified": 11,
+    "activePlayable": 24,
+    "decodeVerified": 24,
     "failed": 0,
     "distinctVideoHosts": [
+      "raw.githubusercontent.com",
       "www.loc.gov",
       "commons.wikimedia.org",
-      "raw.githubusercontent.com",
-      "video.blender.org"
+      "video.blender.org",
+      "www.sankavollerei.web.id",
+      "boot.pluto.tv",
+      "api.dailymotion.com",
+      "sepiasearch.org",
+      "www.animegg.org"
     ],
     "distinctSourceTypes": [
+      "curated_catalog",
       "loc_screening_room",
       "wikimedia_commons",
-      "curated_catalog",
+      "peertube_channel",
       "iptv_org",
-      "peertube_channel"
+      "anoboy",
+      "nimegami_winbu",
+      "samehadaku",
+      "pluto_vod",
+      "dailymotion",
+      "peertube_federated",
+      "donghua",
+      "aniraku"
     ],
     "byCategory": {
-      "anime": 5,
-      "film": 6,
-      "tokusatsu": 0
+      "anime": 11,
+      "film": 10,
+      "tokusatsu": 3
     }
   },
   "providers": [
+    {
+      "value": "aniraku",
+      "category": "anime",
+      "sourceType": "aniraku",
+      "sourceHost": "www.animegg.org",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 1450,
+      "totalCount": 1,
+      "sampleTitle": "AnimeGG Sample",
+      "latencyMs": 500,
+      "error": null
+    },
+    {
+      "value": "anoboy",
+      "category": "anime",
+      "sourceType": "anoboy",
+      "sourceHost": "www.sankavollerei.web.id",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "636x360",
+      "durationSec": 1426,
+      "totalCount": 15,
+      "sampleTitle": "Battle Spirits [Re]: Zekkai no Kuu Episode 12",
+      "latencyMs": 266,
+      "error": null
+    },
     {
       "value": "blenderOpenMovies",
       "category": "anime",
@@ -39,7 +82,7 @@
       "durationSec": 391,
       "totalCount": 23,
       "sampleTitle": "SINGULARITY - Painterly Space Adventure",
-      "latencyMs": 977,
+      "latencyMs": 1052,
       "error": null
     },
     {
@@ -54,7 +97,7 @@
       "durationSec": 70,
       "totalCount": 157,
       "sampleTitle": "OVERGROWN: a feature film project by Blender Studio",
-      "latencyMs": 1044,
+      "latencyMs": 1040,
       "error": null
     },
     {
@@ -73,6 +116,21 @@
       "error": null
     },
     {
+      "value": "donghua",
+      "category": "anime",
+      "sourceType": "donghua",
+      "sourceHost": "www.sankavollerei.web.id",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "852x480",
+      "durationSec": 1154,
+      "totalCount": 20,
+      "sampleTitle": "Yi Nian Yong Heng Season 4 Episode 26 Subtitle Indonesia",
+      "latencyMs": 303,
+      "error": null
+    },
+    {
       "value": "iptvAnimationLive",
       "category": "anime",
       "sourceType": "iptv_org",
@@ -84,7 +142,7 @@
       "durationSec": 0,
       "totalCount": 172,
       "sampleTitle": "3ABN Kids",
-      "latencyMs": 7164,
+      "latencyMs": 6446,
       "error": null
     },
     {
@@ -99,7 +157,52 @@
       "durationSec": 35,
       "totalCount": 25,
       "sampleTitle": "Cartoon--TR's arrival in Africa",
-      "latencyMs": 24,
+      "latencyMs": 58,
+      "error": null
+    },
+    {
+      "value": "nimegamiWinbu",
+      "category": "anime",
+      "sourceType": "nimegami_winbu",
+      "sourceHost": "www.sankavollerei.web.id",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 5740,
+      "totalCount": 25,
+      "sampleTitle": "keroro-gunsou-movie-3-tenkuu-daikessen-de-arimasu-sub-indo",
+      "latencyMs": 265,
+      "error": null
+    },
+    {
+      "value": "plutoVodAnime",
+      "category": "anime",
+      "sourceType": "pluto_vod",
+      "sourceHost": "boot.pluto.tv",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 5700,
+      "totalCount": 10,
+      "sampleTitle": "Naruto Shippuden: The Movie (English Dubbed)",
+      "latencyMs": 680,
+      "error": null
+    },
+    {
+      "value": "samehadaku",
+      "category": "anime",
+      "sourceType": "samehadaku",
+      "sourceHost": "www.sankavollerei.web.id",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "636x360",
+      "durationSec": 1416,
+      "totalCount": 30,
+      "sampleTitle": "One Piece",
+      "latencyMs": 569,
       "error": null
     },
     {
@@ -118,6 +221,21 @@
       "error": null
     },
     {
+      "value": "dailymotionFilm",
+      "category": "film",
+      "sourceType": "dailymotion",
+      "sourceHost": "api.dailymotion.com",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "512x288",
+      "durationSec": 4982,
+      "totalCount": 1000,
+      "sampleTitle": "HUTAN KERAMAT FULL FILM - FILM HORROR INDONESIA FULL MOVIE",
+      "latencyMs": 768,
+      "error": null
+    },
+    {
       "value": "iptvIndonesiaLive",
       "category": "film",
       "sourceType": "iptv_org",
@@ -129,7 +247,7 @@
       "durationSec": 0,
       "totalCount": 161,
       "sampleTitle": "Ahsan TV",
-      "latencyMs": 7122,
+      "latencyMs": 7441,
       "error": null
     },
     {
@@ -142,9 +260,9 @@
       "codec": "h264",
       "resolution": "640x360",
       "durationSec": 0,
-      "totalCount": 630,
+      "totalCount": 631,
       "sampleTitle": "00s Replay",
-      "latencyMs": 4139,
+      "latencyMs": 4934,
       "error": null
     },
     {
@@ -157,9 +275,39 @@
       "codec": "h264",
       "resolution": "1440x1080",
       "durationSec": 471,
-      "totalCount": 1289,
+      "totalCount": 1295,
       "sampleTitle": "Cicada",
-      "latencyMs": 229,
+      "latencyMs": 111,
+      "error": null
+    },
+    {
+      "value": "peertubeFilm",
+      "category": "film",
+      "sourceType": "peertube_federated",
+      "sourceHost": "sepiasearch.org",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "480x288",
+      "durationSec": 7320,
+      "totalCount": 2360,
+      "sampleTitle": "The Secret Life of Pets 2 [2019]Movie FULL#Free'HD1080p",
+      "latencyMs": 247,
+      "error": null
+    },
+    {
+      "value": "plutoVodFilm",
+      "category": "film",
+      "sourceType": "pluto_vod",
+      "sourceHost": "boot.pluto.tv",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 9766,
+      "totalCount": 10,
+      "sampleTitle": "Troy",
+      "latencyMs": 327,
       "error": null
     },
     {
@@ -174,7 +322,7 @@
       "durationSec": 5760,
       "totalCount": 20,
       "sampleTitle": "File:Chandidas, 1934.webm",
-      "latencyMs": 266,
+      "latencyMs": 268,
       "error": null
     },
     {
@@ -189,7 +337,67 @@
       "durationSec": 300,
       "totalCount": 1,
       "sampleTitle": "File:The Australians form the backbone of the Allied troops (1915) .webm",
-      "latencyMs": 224,
+      "latencyMs": 261,
+      "error": null
+    },
+    {
+      "value": "winbuFilm",
+      "category": "film",
+      "sourceType": "nimegami_winbu",
+      "sourceHost": "www.sankavollerei.web.id",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 5740,
+      "totalCount": 25,
+      "sampleTitle": "keroro-gunsou-movie-3-tenkuu-daikessen-de-arimasu-sub-indo",
+      "latencyMs": 362,
+      "error": null
+    },
+    {
+      "value": "dailymotionToku",
+      "category": "tokusatsu",
+      "sourceType": "dailymotion",
+      "sourceHost": "api.dailymotion.com",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "480x360",
+      "durationSec": 896,
+      "totalCount": 1000,
+      "sampleTitle": "Kamen Rider  Kamen Rider   Power Rangers",
+      "latencyMs": 918,
+      "error": null
+    },
+    {
+      "value": "peertubeToku",
+      "category": "tokusatsu",
+      "sourceType": "peertube_federated",
+      "sourceHost": "sepiasearch.org",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "854x480",
+      "durationSec": 1370,
+      "totalCount": 227,
+      "sampleTitle": "Kamen Rider Drive [Tập 48-48 - VIETSUB] - Tokuvn.Com",
+      "latencyMs": 920,
+      "error": null
+    },
+    {
+      "value": "plutoVodTokusatsu",
+      "category": "tokusatsu",
+      "sourceType": "pluto_vod",
+      "sourceHost": "boot.pluto.tv",
+      "status": "ACTIVE_PLAYBACK_VERIFIED",
+      "decodeVerified": true,
+      "codec": "h264",
+      "resolution": "640x360",
+      "durationSec": 1515,
+      "totalCount": 10,
+      "sampleTitle": "Ultraman Omega",
+      "latencyMs": 130,
       "error": null
     }
   ]

@@ -683,8 +683,12 @@ async function fetchProviderItems(provider, limit = 12, env, query = "") {
           if (!bh.ok) return null;
           const play = ((await bh.text()).match(/\/play\/\d+\/video\.mp4[^"'\s<>]*/) || [])[0];
           if (!play) return null;
-          const titleRaw = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || html.match(/<title>\s*(?:Watch\s+)?([^<]+?)(?:\s+Episodes)?\s*<\/title>/i)?.[1] || path.replace("/series/", "")).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-          const imgRaw = html.match(/property="og:image"\s+content="([^"]+)"/i)?.[1] || html.match(/<img[^>]+src="([^"]+(?:jpg|jpeg|png|webp)[^"]*)"/i)?.[1] || "";
+          const h1Title = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          const titleRaw = (h1Title.length >= 2 ? h1Title : "") ||
+            (html.match(/<title>\s*(?:Watch\s+)?([^<]+?)(?:\s+Episodes)?\s*<\/title>/i)?.[1] || "").trim() ||
+            path.replace("/series/", "").replace(/-/g, " ");
+          const imgs = [...html.matchAll(/<img[^>]+src="([^"]+)"/gi)].map((m) => m[1]).filter((u) => u && !/logo|favicon|avatar/i.test(u));
+          const imgRaw = imgs.find((u) => /vidcache|\/static\//i.test(u)) || imgs[0] || "";
           const img = imgRaw.startsWith("/") ? `https://www.animegg.org${imgRaw}` : imgRaw;
           return {
             id: `aniraku:${await shortHash(path)}`,

@@ -605,7 +605,7 @@ async function fetchProviderItems(provider, limit = 12, env, query = "") {
     const res = await fetch(apiUrl, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) throw new Error(`DM HTTP ${res.status}`);
     const list = (await res.json())?.list || [];
-    const filtered = list.filter((v) => !/unboxing|toy review|reaction|trailer|teaser|roblox|minecraft|gameplay|relaxing vibe/i.test(String(v?.title || "")));
+    const filtered = list.filter((v) => !/kimi\s*ai|k3\.1\s*pro|chatgpt|openai|smartwatch|ring\s*air|unboxing|toy\s*review|reaction|trailer|teaser|roblox|minecraft|gameplay|nintendo|game\s*boy|full\s*album|podcast|tutorial|alur\s+cerita|voyager:|\bnasa\b|relaxing\s*vibe/i.test(String(v?.title || "")));
     const resolved = await Promise.all(
       filtered.slice(0, Math.min(limit, 5)).map(async (v) => {
         try {
